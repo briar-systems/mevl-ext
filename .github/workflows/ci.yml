@@ -65,11 +65,19 @@ jobs:
           echo "$scope"
           echo "scope=$scope" >> "$GITHUB_OUTPUT"
 
+  # the one check the main branch requires
+  gate:
+    if: always()
+    needs: [entries]
+    runs-on: ubuntu-latest
+    steps:
+      - run: exit ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 1 || 0 }}
+
   # a change to one entry that starts nothing new merges itself once it passes, when the
   # repository variable AUTO_MERGE is true. anything else waits for a person
   merge:
     name: merge
-    needs: entries
+    needs: [entries, gate]
     if: needs.entries.outputs.scope == 'auto' && vars.AUTO_MERGE == 'true' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
     permissions:
