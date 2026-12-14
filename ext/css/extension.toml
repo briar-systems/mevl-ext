@@ -1,0 +1,5 @@
+id      = "css"
+name    = "CSS"
+version = "0.1.0"
+about   = "CSS: coloring"
+api     = 1

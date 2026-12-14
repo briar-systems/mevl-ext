@@ -1,0 +1,31 @@
+use mide.language
+
+language.add(language.spec{
+    id: "fish",
+    name: "Fish",
+    files: [".fish"],
+    firsts: ["fish"],
+    comment: "#",
+    syntax: language.syntax{
+        keywords: [
+            "and", "begin", "break", "builtin", "case", "command", "continue", "else", "end", "exec", "exit", "for",
+            "function", "if", "in", "not", "or", "return", "switch", "time", "while",
+        ],
+        constants: ["true", "false"],
+        functions: [
+            "abbr", "alias", "argparse", "bg", "bind", "cd", "commandline", "complete", "contains", "count", "dirs",
+            "disown", "echo", "emit", "eval", "fg", "fish_add_path", "funcsave", "functions", "history", "isatty",
+            "jobs", "math", "path", "popd", "printf", "pushd", "pwd", "random", "read", "realpath", "set",
+            "set_color", "source", "status", "string", "test", "type", "ulimit", "umask", "wait",
+        ],
+        regions: [
+            language.region{open: "#", class: "comment", apart: true},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'", escape: "\\"},
+        ],
+        marks: [language.mark{lead: "$"}],
+        # a dash is part of a word, so the set of --set and the path of --path are no builtins
+        extra: "-",
+        shouts: true,
+    },
+})

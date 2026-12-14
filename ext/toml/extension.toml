@@ -1,0 +1,5 @@
+id      = "toml"
+name    = "TOML"
+version = "0.1.0"
+about   = "TOML: coloring"
+api     = 1

@@ -1,0 +1,5 @@
+id      = "json"
+name    = "JSON"
+version = "0.1.0"
+about   = "JSON: coloring"
+api     = 1

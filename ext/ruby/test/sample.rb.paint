@@ -1,0 +1,146 @@
+#!/usr/bin/env ruby
+###################
+# frozen_string_literal: true
+#############################
+# a comment with a "quote" and a :symbol
+########################################
+
+
+=begin
+######
+A block comment runs on until its end,
+######################################
+with a "quote" and def and end inside.
+######################################
+=end
+####
+require "json"
+fffffff ssssss
+require_relative 'lib/shapes'
+ffffffffffffffff ssssssssssss
+
+
+module Geometry
+kkkkkk tttttttt
+  MAX_SIDES = 0xFF_FF + 0b1010 + 0o17
+  ccccccccc . nnnnnnn . nnnnnn . nnnn
+  RATE = 1_000.5e-3 + 2E+10 + 3r + 2i
+  cccc . nnnnnnnnnn . nnnnn . nn . nn
+  UNITS = %w[mm cm
+  ccccc . ssssssss
+             m km].freeze
+ssssssssssssssssss.
+  KINDS = %i(open closed) + %I[a#{1} b]
+  ccccc . sssssssssssssss . sssssssssss
+  SLUG = %r{^/shapes/(\d+)$}
+  cccc . sssssssssssssssssss
+  LIMIT = Float::INFINITY
+  ccccc . ttttttttttttttt
+
+
+  class Error < StandardError; end
+  kkkkk ttttt . ttttttttttttt. kkk
+
+
+  class Polygon < Shapes::Base
+  kkkkk ttttttt . tttttttttttt
+    include Comparable
+    fffffff tttttttttt
+    attr_reader :sides, :name
+    fffffffffff cccccc. ccccc
+    attr_accessor :unit
+    fffffffffffff ccccc
+    @@made = 0
+    aaaaaa . n
+
+
+    def initialize(sides, name: "shape", unit: :mm, **rest)
+    kkk ffffffffff.     . cccc. sssssss. cccc. ccc. ..    .
+      super(**rest)
+      kkkkk...    .
+      raise Error, "too many sides: #{sides}" if sides > MAX_SIDES
+      fffff ttttt. ssssssssssssssssssssssssss kk       . ccccccccc
+      @sides, @name, @unit = sides, name, unit
+      aaaaaa. aaaaa. aaaaa .      .     .
+      @@made += 1
+      aaaaaa .. n
+      $stderr.puts 'made \'one\' more' if $DEBUG
+      aaaaaaa.ffff sssssssssssssssssss kk aaaaaa
+    end
+    kkk
+
+
+    def regular?(tolerance = 1.5e-3) = angles.uniq.size == 1 && !tolerance.nil?
+    kkk ffffffff.          . nnnnnn. .       .    .     .. n .. .         .
+
+
+    def scale!(by)
+    kkk fffff..  .
+      @sides = @sides.map { |side| side * by }
+      aaaaaa . aaaaaa.    . .    .      .    .
+      self
+      kkkk
+    end
+    kkk
+
+
+    def <=>(other) = area <=> other.area
+    kkk ....     . .      ...      .
+
+
+    def to_h
+    kkk
+      { :name => @name, sides: @sides.size, "unit": @unit, kind: closed? ? :closed : :open }
+      . ccccc .. aaaaa. ccccc. aaaaaa.    . ssssss. aaaaa. cccc.           ccccccc . ccccc .
+    end
+    kkk
+
+
+    def self.parse(text)
+    kkk kkkk.fffff.    .
+      data = JSON.parse(text, symbolize_names: true)
+           . tttt.fffff.    . ccccccccccccccc. cccc.
+      return nil unless data in { sides: Array => sides, name: String => name }
+      kkkkkk ccc kkkkkk      kk . ccccc. ttttt ..      . cccc. tttttt ..      .
+      new(sides, name:, unit: data.fetch(:unit, :mm).to_sym)
+      fff.     . cccc.. cccc.     .fffff.ccccc. ccc..      .
+    rescue JSON::ParserError, ::KeyError => e
+    kkkkkk ttttttttttttttttt. tttttttttt ..
+      warn "bad shape (#{e.message}), see #{h["help"]}" and retry
+      ffff ssssssssssssssssssssssssssssssssssss    ssss kkk kkkkk
+    ensure
+    kkkkkk
+      yield self if block_given?
+      kkkkk kkkk kk ffffffffffff
+    end
+    kkk
+  end
+  kkk
+end
+kkk
+
+
+square = Geometry::Polygon.new([2, 2, 2, 2], name: %q(a "square"))
+       . ttttttttttttttttt.fff..n. n. n. n.. cccc. ssssssssssssss.
+label = square.sides.sum > 5 ? "big" : `uname -s`.chomp
+      .       .     .    . n   sssss . ssssssssss.
+(1..3).each_with_index do |n, index|
+.n..n..                kk . .      .
+  next if n.even? or not defined?(label)
+  kkkk kk  .      kk kkk kkkkkkkk.     .
+  printf("%d: %s\n", index, label * n)
+  ffffff.ssssssssss.      .       .  .
+end
+kkk
+puts <<~TEXT
+ffff ...cccc
+  A heredoc is read as code, so this text isn't a string
+  t                        .                 sssssssssss
+  and the words if and end are colored in it.
+  kkk           kk kkk kkk             kk   .
+TEXT
+cccc
+half = square.sides.size / 2 unless square.nil? || square.sides =~ /["#]/
+     .       .     .     . n kkkkkk       .     ..       .      .. ..ssss
+
+

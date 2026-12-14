@@ -1,0 +1,54 @@
+use mide.language
+
+language.add(language.spec{
+    id: "php",
+    name: "PHP",
+    files: [".php"],
+    comment: "//",
+    syntax: language.syntax{
+        keywords: [
+            "__halt_compiler", "abstract", "and", "as", "break", "case", "catch", "class", "clone", "const",
+            "continue", "declare", "default", "die", "do", "echo", "else", "elseif", "empty", "enddeclare", "endfor",
+            "endforeach", "endif", "endswitch", "endwhile", "enum", "eval", "exit", "extends", "final", "finally", "fn",
+            "for", "foreach", "function", "global", "goto", "if", "implements", "include", "include_once",
+            "instanceof", "insteadof", "interface", "isset", "list", "match", "namespace", "new", "or", "parent",
+            "print", "private", "protected", "public", "readonly", "require", "require_once", "return", "self",
+            "static", "switch", "throw", "trait", "try", "unset", "use", "var", "while", "xor", "yield",
+        ],
+        # PDO is all capitals, yet no constant
+        types: [
+            "array", "bool", "callable", "float", "int", "iterable", "mixed", "never", "object", "string", "void",
+            "PDO",
+        ],
+        constants: [
+            "true", "false", "null", "__CLASS__", "__DIR__", "__FILE__", "__FUNCTION__", "__LINE__", "__METHOD__",
+            "__NAMESPACE__", "__TRAIT__",
+        ],
+        functions: [
+            "array_filter", "array_key_exists", "array_keys", "array_map", "array_merge", "array_pop", "array_push",
+            "array_slice", "array_values", "count", "define", "defined", "explode", "file_get_contents",
+            "file_put_contents", "implode", "in_array", "intval", "is_array", "is_int", "is_null", "is_numeric",
+            "is_string", "json_decode", "json_encode", "preg_match", "preg_replace", "print_r", "printf", "sort",
+            "sprintf", "str_contains", "str_ends_with", "str_replace", "str_starts_with", "strlen", "strpos",
+            "strtolower", "strtoupper", "substr", "trim", "usort", "var_dump",
+        ],
+        regions: [
+            # longer than the # of a comment, so an attribute is not one
+            language.region{open: "#[", close: "]", class: "attribute"},
+            language.region{open: "#", class: "comment"},
+            language.region{open: "//", class: "comment"},
+            language.region{open: "/*", close: "*/", class: "comment", lines: true},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'", escape: "\\"},
+            language.region{open: "`", close: "`", escape: "\\"},
+        ],
+        marks: [
+            language.mark{lead: "$"},
+            # the <?php that opens a file
+            language.mark{lead: "<?", class: "comptime"},
+        ],
+        capitals: true,
+        shouts: true,
+        calls: true,
+    },
+})

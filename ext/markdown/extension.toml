@@ -1,0 +1,5 @@
+id      = "markdown"
+name    = "Markdown"
+version = "0.1.0"
+about   = "Markdown: coloring"
+api     = 1

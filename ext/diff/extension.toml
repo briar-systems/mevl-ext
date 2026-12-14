@@ -1,0 +1,5 @@
+id      = "diff"
+name    = "Diff"
+version = "0.1.0"
+about   = "Diff: coloring"
+api     = 1

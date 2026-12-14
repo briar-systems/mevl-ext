@@ -1,0 +1,23 @@
+use mide.language
+
+language.add(language.spec{
+    id: "dockerfile",
+    name: "Dockerfile",
+    files: ["Dockerfile", "Containerfile", ".dockerfile"],
+    comment: "#",
+    syntax: language.syntax{
+        keywords: [
+            "FROM", "AS", "RUN", "CMD", "ENTRYPOINT", "COPY", "ADD", "ENV", "ARG", "LABEL", "EXPOSE", "VOLUME",
+            "USER", "WORKDIR", "SHELL", "HEALTHCHECK", "STOPSIGNAL", "ONBUILD", "MAINTAINER",
+        ],
+        regions: [
+            language.region{open: "#", class: "comment", apart: true},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'"},
+            language.region{open: '${', close: "}", class: "constant"},
+        ],
+        marks: [
+            language.mark{lead: "$", class: "constant"},
+        ],
+    },
+})

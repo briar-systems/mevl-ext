@@ -1,0 +1,5 @@
+id      = "html"
+name    = "HTML"
+version = "0.1.0"
+about   = "HTML: coloring"
+api     = 1

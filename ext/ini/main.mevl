@@ -1,0 +1,21 @@
+use mide.language
+
+language.add(language.spec{
+    id: "ini",
+    name: "INI",
+    files: [".ini", ".conf", ".cfg", ".properties", ".editorconfig", ".gitconfig"],
+    comment: "#",
+    syntax: language.syntax{
+        constants: ["true", "false"],
+        regions: [
+            # only first on a line: further along, either mark may be part of a value, as a color's # is
+            language.region{open: "#", class: "comment", first: true},
+            language.region{open: ";", class: "comment", first: true},
+            language.region{open: "[", close: "]", class: "type", first: true},
+            language.region{open: "\"", close: "\"", escape: "\\", most: 255},
+        ],
+        follows: [language.follow{mark: "=", class: "attribute", blanks: true}],
+        fold: true,
+        extra: "-.",
+    },
+})

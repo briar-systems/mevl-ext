@@ -1,0 +1,5 @@
+id      = "ruby"
+name    = "Ruby"
+version = "0.1.0"
+about   = "Ruby: coloring"
+api     = 1

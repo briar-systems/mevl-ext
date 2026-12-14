@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+$$$$$$$$$$$$$$$
+<!-- the page of the sync tool:
+###############################
+     a comment over two lines -->
+#################################
+<html lang="en">
+kkkkk aaaasssss.
+<head>
+kkkkk.
+  <meta charset="utf-8">
+  kkkkk aaaaaaassssssss.
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  kkkkk aaaasssssssssss aaaaaaassssssssssssssssssssssssssssssssssssss.
+  <title>Sync &amp; Share &#8212; it's "quick"</title>
+  kkkkkk.     cccc.       cccccc.   .  .     .kkkkkkk.
+  <link rel="stylesheet" href="/css/site.css?v=3&amp;min=1">
+  kkkkk aaasssssssssssss aaaassssssssssssssssssssssssssssss.
+  <style>
+  kkkkkk.
+    body > main { margin: 0 auto; }
+         .      .         n     . .
+  </style>
+  kkkkkkk.
+</head>
+kkkkkk.
+<body class="page dark" data-build-id="1f3a">
+kkkkk aaaaassssssssssss aaaaaaaaaaaaasssssss.
+  <h1 id="top">Don't panic: 2 &lt; 3 &nbsp;&copy; 2024</h1>
+  kkk aassssss.   .         n ccc. n ccccc.ccccc. nnnnkkkk.
+  <p>AT&T said "hello", and R&D agreed; a < b and b > c.</p>
+  kk.  cc      .     ..      cc       .   .         .  .kkk.
+  <img src="logo.png" alt="the logo" width=120 height=40 />
+  kkkk aaasssssssssss aaasssssssssss aaaaa.nnn aaaaaa.nn ..
+  <input type="checkbox" name="keep" checked disabled>
+  kkkkkk aaaasssssssssss aaaasssssss                 .
+  <my-widget some-flag title="a value
+  kkkkkkkkkk           aaaaasssssssss
+      that runs over two lines">text</my-widget>
+sssssssssssssssssssssssssssssss.    kkkkkkkkkkk.
+  <a href="https://example.com/?a=1&amp;b=2#frag" target="_blank">a link</a>
+  kk aaaassssssssssssssssssssssssssssssssssssssss aaaaaasssssssss.      kkk.
+  <br/>
+  kkk..
+  <ul>
+  kkk.
+    <li>caf&eacute; au lait</li>
+    kkk.   ccccccc.        kkkk.
+    <li><button type="submit" onclick="save('now')">Save</button></li>
+    kkk.kkkkkkk aaaasssssssss aaaaaaassssssssssssss.    kkkkkkkk.kkkk.
+  </ul>
+  kkkk.
+  <script>
+  kkkkkkk.
+    if (a && b) { go(); }
+       .  ..  . .   ... .
+    for (var i=0; i<n; i++) { s = s + "<b>" + i; }
+        .    a.n.  kk.  ... .   .   . .kk.. .  . .
+  </script>
+  kkkkkkkk.
+</body>
+kkkkkk.
+</html>
+kkkkkk.
+
+

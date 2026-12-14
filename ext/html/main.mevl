@@ -1,0 +1,26 @@
+use mide.language
+
+language.add(language.spec{
+    id: "html",
+    name: "HTML",
+    files: [".html", ".htm", ".xml", ".svg", ".xhtml"],
+    syntax: language.syntax{
+        regions: [
+            language.region{open: "<!--", close: "-->", class: "comment", lines: true},
+            language.region{open: "<![CDATA[", close: "]]>", lines: true},
+            language.region{open: "<!", close: ">", class: "comptime"},
+            language.region{open: "<?", close: "?>", class: "comptime"},
+            # a value opens at its =, so a quote or an apostrophe in the text opens nothing
+            language.region{open: "=\"", close: "\"", lines: true},
+            language.region{open: "='", close: "'", lines: true},
+        ],
+        marks: [
+            language.mark{lead: "</", class: "keyword"},
+            language.mark{lead: "<", class: "keyword"},
+            language.mark{lead: "&#", class: "constant"},
+            language.mark{lead: "&", class: "constant"},
+        ],
+        follows: [language.follow{mark: "=", class: "attribute"}],
+        extra: "-:",
+    },
+})

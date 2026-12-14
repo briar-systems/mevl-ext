@@ -1,0 +1,5 @@
+id      = "python"
+name    = "Python"
+version = "0.1.0"
+about   = "Python: coloring"
+api     = 1

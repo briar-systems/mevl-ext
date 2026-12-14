@@ -1,0 +1,5 @@
+id      = "yaml"
+name    = "YAML"
+version = "0.1.0"
+about   = "YAML: coloring"
+api     = 1

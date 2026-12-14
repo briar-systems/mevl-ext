@@ -1,0 +1,53 @@
+# the package and how it is built
+title = "sync tool"
+version = "1.4.0"
+
+[package]
+name = "sync"                  # the name it is published under
+edition = '2021'
+build-backend = "hatchling.build"
+keywords = ["cli", 'sync']
+"quoted key" = true
+enabled = false
+
+[package.metadata.docs]        # a header with a note after it
+all-features = true
+target.x86_64.runner = "qemu"
+
+[[bin]]
+name = "sync"
+path = "src/main.rs"
+
+[[bin]]                        # a second one
+name = "syncd"
+
+[limits]
+retries = 3
+timeout = 2.5
+offset = -12
+drift = -0.25
+scale = 1e-3
+big = 1_000_000
+mask = 0xFF
+ceiling = +inf
+floor = -inf
+missing = nan
+released = 1979-05-27T07:32:00Z
+daily = 07:32:00.5
+
+[text]
+escaped = "a \"quoted\" word and a # that is no comment"
+literal = 'C:\Users\dev'
+long = """
+a text over lines, with a "quote" in it
+and an escaped \""" that does not end it """
+raw = '''
+nothing is escaped here: \
+'''
+
+[matrix]
+point = { x = 1, y = -2 }
+rows = [
+    [1, 2],
+    ["a", "b"],
+]

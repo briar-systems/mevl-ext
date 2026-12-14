@@ -1,0 +1,16 @@
+use mide.language
+
+language.add(language.spec{
+    id: "json",
+    name: "JSON",
+    files: [".json", ".jsonc", ".json5", ".prettierrc", ".eslintrc"],
+    syntax: language.syntax{
+        constants: ["true", "false", "null", "Infinity", "NaN"],
+        regions: [
+            language.region{open: "//", class: "comment"},
+            language.region{open: "/*", close: "*/", class: "comment", lines: true},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'", escape: "\\"},
+        ],
+    },
+})

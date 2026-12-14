@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24">
+kkkk aaaaasssssssssssssssssssssssssssss aaaaaaaaaaasssssssssssssssssssssssssssssss aaaaaaassssssssssss.
+  <defs>
+  kkkkk.
+    <style><![CDATA[
+    kkkkkk.sssssssss
+      .mark { fill: #ff00ff; } /* a < b in here is text */
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssss
+    ]]></style>
+ssssssskkkkkkk.
+  </defs>
+  kkkkkk.
+  <path class="mark" d="M 2 2
+  kkkkk aaaaasssssss asssssss
+                        L 22 22 Z" stroke-width="1.5"/>
+ssssssssssssssssssssssssssssssssss aaaaaaaaaaaassssss..
+  <use xlink:href="#dot" x="4" y="4"/>
+  kkkk aaaaaaaaaasssssss assss assss..
+  <svg:rect width="10" height="10"/>
+  kkkkkkkkk aaaaasssss aaaaaasssss..
+  <text x="2" y="20">1 &lt; 2 &#x2014; done</text>
+  kkkkk assss asssss.n ccc. n ccccccc.     kkkkkk.
+</svg>
+kkkkk.
+
+

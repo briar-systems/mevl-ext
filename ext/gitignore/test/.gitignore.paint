@@ -1,0 +1,80 @@
+# build output
+##############
+/build/
+
+/dist/
+
+*.o
+
+*.a
+
+*.so.[0-9]*
+
+out-*/
+
+
+
+# logs, but keep the one the tests read
+#######################################
+*.log
+
+logs/**/*.log.1
+
+!tests/fixtures/expected.log
+kkkkkkkkkkkkkkkkkkkkkkkkkkkk
+!/build/README
+kkkkkkkkkkkkkk
+
+
+# editors and the system
+########################
+.vscode/
+
+.idea/
+
+*.swp
+
+*~
+
+.DS_Store
+
+Thumbs.db
+
+
+
+# dependencies
+##############
+node_modules/
+
+vendor/3rdparty/
+
+3rdparty-cache/
+nnnnnnnn
+.venv/
+
+__pycache__/
+
+
+
+# secrets
+#########
+.env
+
+.env.*
+
+!.env.example
+kkkkkkkkkkkkk
+*.pem
+
+
+
+# a name that starts with a mark is written with a backslash
+############################################################
+\#notes#
+
+\!important.txt
+
+doc/draft #2.md
+          .n
+
+

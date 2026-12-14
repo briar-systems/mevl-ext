@@ -1,0 +1,47 @@
+use mide.language
+
+var regions: []language.region = [language.region{open: "#", class: "comment"}]
+
+# a prefix only colors its letters, the string ends the same with or without one
+for prefix in ["", "r", "R", "u", "U", "b", "B", "f", "F", "br", "bR", "Br", "BR", "rb", "rB", "Rb", "RB", "fr", "fR", "Fr", "FR", "rf", "rF", "Rf", "RF"] do
+    regions.push(language.region{open: prefix + "\"\"\"", close: "\"\"\"", escape: "\\", lines: true})
+    regions.push(language.region{open: prefix + "'''", close: "'''", escape: "\\", lines: true})
+    regions.push(language.region{open: prefix + "\"", close: "\"", escape: "\\"})
+    regions.push(language.region{open: prefix + "'", close: "'", escape: "\\"})
+end
+
+language.add(language.spec{
+    id: "python",
+    name: "Python",
+    files: [".py", ".pyi", ".pyw"],
+    firsts: ["python"],
+    comment: "#",
+    tab: 4,
+    indent: "spaces",
+    syntax: language.syntax{
+        keywords: [
+            "and", "as", "assert", "async", "await", "break", "class", "continue", "def", "del", "elif", "else",
+            "except", "finally", "for", "from", "global", "if", "import", "in", "is", "lambda", "nonlocal", "not",
+            "or", "pass", "raise", "return", "try", "while", "with", "yield",
+        ],
+        types: [
+            "bool", "bytearray", "bytes", "complex", "dict", "float", "frozenset", "int", "list", "memoryview",
+            "object", "set", "str", "tuple", "type",
+        ],
+        constants: ["True", "False", "None", "Ellipsis", "NotImplemented", "__debug__"],
+        functions: [
+            "abs", "aiter", "all", "anext", "any", "ascii", "bin", "breakpoint", "callable", "chr", "classmethod",
+            "compile", "delattr", "dir", "divmod", "enumerate", "eval", "exec", "filter", "format", "getattr",
+            "globals", "hasattr", "hash", "help", "hex", "id", "input", "isinstance", "issubclass", "iter", "len",
+            "locals", "map", "max", "min", "next", "oct", "open", "ord", "pow", "print", "property", "range", "repr",
+            "reversed", "round", "setattr", "slice", "sorted", "staticmethod", "sum", "super", "vars", "zip",
+            "__import__",
+        ],
+        regions: regions,
+        # only first on a line, so the @ of a @ b is no decorator
+        marks: [language.mark{lead: "@", first: true}],
+        capitals: true,
+        shouts: true,
+        calls: true,
+    },
+})

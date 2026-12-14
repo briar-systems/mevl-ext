@@ -1,0 +1,52 @@
+diff --git a/src/list.c b/src/list.c
+index 3f2a1bc..9d04e77 100644
+--- a/src/list.c
++++ b/src/list.c
+@@ -12,10 +12,11 @@ static int grow(struct list *l)
+ {
+     size_t cap = l->cap ? l->cap * 2 : 8;
+-    void *p = realloc(l->items, cap);
++    void *p = realloc(l->items, cap * sizeof *l->items);
++    if (p == NULL) return -1;
+     l->items = p;
+     l->cap = cap;
+     index = 0;
+     return 0;
+ }
+@@ -40,3 +41,5 @@
+ int list_len(const struct list *l) { return l->len; }
++
++/* the number of slots, used or not */
++int list_cap(const struct list *l) { return l->cap; }
+diff --git a/doc/notes.md b/doc/notes.md
+index 77aa001..c0ffee1 100644
+--- a/doc/notes.md
++++ b/doc/notes.md
+@@ -1,6 +1,6 @@
+ # Notes
+ 
+ - a list item that did not change
+-- an item that was taken out
+++ an item written with a plus
+ + a context line that starts with a plus
+ text with a - dash and a + plus in it
+\ No newline at end of file
+diff --git a/tools/run.sh b/tools/run.sh
+old mode 100644
+new mode 100755
+diff --git a/old.txt b/new.txt
+similarity index 100%
+rename from old.txt
+rename to new.txt
+diff --git a/logo.png b/logo.png
+new file mode 100644
+index 0000000..1a2b3c4
+Binary files /dev/null and b/logo.png differ
+diff --git a/gone.txt b/gone.txt
+deleted file mode 100644
+index 5d6e7f8..0000000
+--- a/gone.txt
++++ /dev/null
+@@ -1,2 +0,0 @@
+--- a line that held two dashes
+---

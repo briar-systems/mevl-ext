@@ -1,0 +1,74 @@
+; settings of the sync tool
+###########################
+# both marks start a comment
+############################
+root = true
+aaaa . cccc
+
+
+[core]
+tttttt
+name = sync
+aaaa .
+editor = "vim -u NONE"
+aaaaaa . sssssssssssss
+autocrlf = False
+aaaaaaaa . ccccc
+max-line-length = 120
+aaaaaaaaaaaaaaa . nnn
+retries=3
+aaaaaaa.n
+timeout = 2.5
+aaaaaaa . nnn
+offset = -1
+aaaaaa . .n
+
+
+[remote "origin"]
+ttttttttttttttttt
+url = https://example.com/team/sync.git
+aaa .      ...           .    .
+fetch = +refs/heads/*:refs/remotes/origin/*
+aaaaa . .    .     ...    .       .      ..
+
+
+[colors]
+tttttttt
+background = #1d1f21
+aaaaaaaaaa . .nnnnnn
+accent     = #ff00ff ; a note after a value is not colored
+aaaaaa     . .       .
+separator  = a;b;c
+aaaaaaaaa  .  . .
+
+
+[paths]
+ttttttt
+log.dir    = /var/log/sync
+aaaaaaa    . .   .   .
+cache.dir  = ~/.cache/sync
+aaaaaaaaa  . ..      .
+exclude    = *.tmp, build/, .git/
+aaaaaaa    . .    .      ..     .
+motto      = don't panic, it's "only" a 5" disk
+aaaaa      .    .       .   .  ssssss   n.
+
+
+[env]
+ttttt
+JAVA_OPTS = -Xmx512m -Dfile.encoding=UTF-8
+aaaaaaaaa .          aaaaaaaaaaaaaaa.
+display name = Sync Tool
+        aaaa .
+
+
+[*.md]
+tttttt
+indent_style = space
+aaaaaaaaaaaa .
+indent_size = 2
+aaaaaaaaaaa . n
+trim_trailing_whitespace = false
+aaaaaaaaaaaaaaaaaaaaaaaa . ccccc
+
+

@@ -1,0 +1,5 @@
+id      = "shell"
+name    = "Shell"
+version = "0.1.0"
+about   = "Shell: coloring"
+api     = 1

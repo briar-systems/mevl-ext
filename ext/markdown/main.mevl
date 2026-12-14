@@ -1,0 +1,29 @@
+use mide.language
+
+language.add(language.spec{
+    id: "markdown",
+    name: "Markdown",
+    files: [".md", ".markdown"],
+    syntax: language.syntax{
+        regions: [
+            language.region{open: "<!--", close: "-->", class: "comment", lines: true},
+            # a fence closes on as many marks as opened it, so a longer one can hold a shorter
+            language.region{open: "```%", close: "```%", lines: true, first: true, level: "`"},
+            language.region{open: "~~~%", close: "~~~%", lines: true, first: true, level: "~"},
+            # with most, these are taken only when their close is on the line
+            language.region{open: "``", close: "``", most: 255},
+            language.region{open: "`", close: "`", most: 255},
+            language.region{open: "**", close: "**", class: "constant", most: 255},
+        ],
+        marks: [
+            # a heading has a blank after its marks, which #1 and #tag have not
+            language.mark{lead: "# ", class: "keyword", first: true, line: true},
+            language.mark{lead: "## ", class: "keyword", first: true, line: true},
+            language.mark{lead: "### ", class: "keyword", first: true, line: true},
+            language.mark{lead: "#### ", class: "keyword", first: true, line: true},
+            language.mark{lead: "##### ", class: "keyword", first: true, line: true},
+            language.mark{lead: "###### ", class: "keyword", first: true, line: true},
+            language.mark{lead: ">", class: "comment", first: true, line: true},
+        ],
+    },
+})

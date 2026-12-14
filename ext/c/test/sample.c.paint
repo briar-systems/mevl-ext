@@ -103,7 +103,7 @@ ttt ffff.ttt     . tttt ..    .
     ring_t r = { .head = 0, .tail = 0 };
              . . .     . n. .     . n ..
     float f = 1.5e-3f + 0x1p-3 + 2.0f;
-    ttttt   . nnnnnnn . nnnn.n . nnnn.
+    ttttt   . nnnnnnn . nnnnnn . nnnn.
     unsigned long long n = 0xFFFFFFFFull + 077 + 42UL;
     tttttttt tttt tttt   . nnnnnnnnnnnnn . nnn . nnnn.
     FILE *out = argc > 1 ? fopen(argv[1], "w") : stdout;

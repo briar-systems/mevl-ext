@@ -1,0 +1,100 @@
+-- the schema of the sync tool
+##############################
+/* a block comment
+##################
+   over two lines */
+####################
+CREATE TABLE IF NOT EXISTS users (
+kkkkkk kkkkk kk kkk kkkkkk       .
+    id          BIGSERIAL PRIMARY KEY,
+                ttttttttt kkkkkkk kkk.
+    email       VARCHAR(255) NOT NULL UNIQUE,
+                ttttttt.nnn. kkk cccc kkkkkk.
+    name        text DEFAULT 'it''s unnamed',
+                tttt kkkkkkk sssssssssssssss.
+    balance     NUMERIC(10, 2) DEFAULT 0.00,
+                ttttttt.nn. n. kkkkkkk nnnn.
+    active      boolean NOT NULL DEFAULT TRUE,
+                ttttttt kkk cccc kkkkkkk cccc.
+    created_at  TIMESTAMP WITH TIME ZONE DEFAULT now()
+                ttttttttt kkkk tttt kkkk kkkkkkk fff..
+);
+..
+
+
+create table "order" (
+kkkkkk kkkkk         .
+    id       integer primary key autoincrement,
+             ttttttt kkkkkkk kkk kkkkkkkkkkkkk.
+    user_id  bigint references users(id) on delete cascade,
+             tttttt kkkkkkkkkk      .  . kk kkkkkk kkkkkkk.
+    "select" jsonb,
+             ttttt.
+    `from`   double precision,
+             tttttt ttttttttt.
+    total    decimal(12, 2) check (total >= 0)
+             ttttttt.nn. n. kkkkk .      .. n.
+);
+..
+
+
+CREATE UNIQUE INDEX idx_users_email ON users (lower(email));
+kkkkkk kkkkkk kkkkk                 kk       .fffff.     ...
+
+
+Select u.name, Count(o.id) As orders, coalesce(SUM(o.total), 0) AS spent
+kkkkkk  .    . fffff. .  . kk       . ffffffff.fff. .     .. n. kk
+FROM users u
+kkkk
+LEFT JOIN "order" o ON o.user_id = u.id -- a note after code
+kkkk kkkk           kk  .        .  .   ####################
+WHERE u.active IS NOT FALSE
+kkkkk  .       kk kkk ccccc
+  AND u.email LIKE '%@example.com'
+  kkk  .      kkkk sssssssssssssss
+  AND o.total BETWEEN 1.5e2 AND 9999
+  kkk  .      kkkkkkk nnnnn kkk nnnn
+  AND u.name <> 'a -- that is no comment'
+  kkk  .     .. sssssssssssssssssssssssss
+GROUP BY u.name
+kkkkk kk  .
+HAVING count(o.id) > 3
+kkkkkk fffff. .  . . n
+ORDER BY spent DESC NULLS LAST
+kkkkk kk       kkkk kkkkk kkkk
+LIMIT 10 OFFSET 20;
+kkkkk nn kkkkkk nn.
+
+
+INSERT INTO users (email, name) VALUES ('a@example.com', NULL)
+kkkkkk kkkk       .     .     . kkkkkk .sssssssssssssss. cccc.
+ON CONFLICT (email) DO UPDATE SET name = excluded.name
+kk kkkkkkkk .     . kk kkkkkk kkk      .         .
+RETURNING id, created_at::date;
+kkkkkkkkk   .           ..tttt.
+
+
+WITH RECURSIVE tree(id, depth) AS (
+kkkk kkkkkkkkk     .  .      . kk .
+    SELECT id, 0 FROM nodes WHERE parent IS NULL
+    kkkkkk   . n kkkk       kkkkk        kk cccc
+    UNION ALL
+    kkkkk kkk
+    SELECT n.id, t.depth + 1 FROM nodes n JOIN tree t ON n.parent = t.id
+    kkkkkk  .  .  .      . n kkkk         kkkk        kk  .       .  .
+)
+.
+SELECT * FROM tree WHERE depth < $1;
+kkkkkk . kkkk      kkkkk       . .n.
+
+
+PRAGMA foreign_keys = ON;
+kkkkkk              . kk.
+BEGIN; UPDATE users SET balance = balance - 10 WHERE id = 7; COMMIT;
+kkkkk. kkkkkk       kkk         .         . nn kkkkk    . n. kkkkkk.
+SELECT 'a text left open
+kkkkkk sssssssssssssssss
+over a line', updated_at FROM users;
+kkkk       sssssssssssssssssssssssss
+
+

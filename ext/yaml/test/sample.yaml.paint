@@ -1,0 +1,88 @@
+--- # the first document: a workflow
+kkk ################################
+name: build
+aaaa.
+on:
+aa.
+  push:
+  aaaa.
+    branches: ['main', 'release/*']
+    aaaaaaaa. .ssssss. sssssssssss.
+env:
+aaa.
+  NODE_ENV: production   # a note after a value
+  aaaaaaaa.              ######################
+  HOMEPAGE: https://example.com/sync#readme
+  aaaaaaaa.      ...       .   .    .
+  greeting: "hello \"world\" # still text"
+  aaaaaaaa. ssssssssssssssssssssssssssssss
+  motto: don't panic, it's fine
+  aaaaa.            .
+  retries: 3
+  aaaaaaa. n
+  ratio: 0.75
+  aaaaa. nnnn
+  offset: -12
+  aaaaaa. .nn
+  released: 2024-01-15
+  aaaaaaaa. nnnn.nn.nn
+  verbose: True
+  aaaaaaa. cccc
+  nothing: null
+  aaaaaaa. cccc
+  empty: ~
+  aaaaa. .
+  answer: yes
+  aaaaaa.
+jobs:
+aaaa.
+  test:
+  aaaa.
+    runs-on: ubuntu-latest
+    aaaaaaa.
+    timeout-minutes: 10
+    aaaaaaaaaaaaaaa. nn
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    aa. ... tttttttttt.. ..       .    .. sssssssssssssssss ..
+    steps:
+    aaaaa.
+      - uses: actions/checkout@v4
+      . aaaa.        .        .
+      - name: run the tests
+      . aaaa.
+        run: |
+        aaa. .
+          make test-unit ARGS="-v"
+                             .ssss
+          echo "done: $?"
+               ssssssssss
+...
+kkk
+---
+kkk
+defaults: &defaults
+aaaaaaaa. $$$$$$$$$
+  image: nginx:1.25-alpine
+  aaaaa.      .nnnn
+  restart: always
+  aaaaaaa.
+services:
+aaaaaaaa.
+  web:
+  aaa.
+    <<: *defaults
+    ... $$$$$$$$$
+    ports: ["8080:80", 127.0.0.1:9090:90]
+    aaaaa. .sssssssss. nnnnnnnnn.nnnn.nn.
+    volumes:
+    aaaaaaa.
+      - ./data:/var/lib/data
+      . ..    ..   .   .
+    depends_on: [db]
+    aaaaaaaaaa. .  .
+  db: { image: postgres:16, tag: !!str 16, kind: !Custom value }
+  aa. . aaaaa.         .nn. aaa. ttttt nn. aaaa. ttttttt       .
+    command: db.example.com:5432 -c a*b?x=1&y=2
+    aaaaaaa.   .       .   .nnnn     $$. .n$$.n
+
+

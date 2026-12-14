@@ -1,0 +1,110 @@
+#!/usr/bin/env fish
+###################
+# a comment with a "quote" and a 'tick'
+#######################################
+set -gx EDITOR nvim   # a comment after code
+fff     cccccc        ######################
+set -g fish_greeting
+fff
+set -l limit 1_000
+fff          nnnnn
+set -l mask (math "0xFF + 2" x 1.5e-3)
+fff         .ffff ssssssssss   nnnnnn.
+fish_add_path --prepend $HOME/.local/bin ~/go/bin
+fffffffffffff           aaaaa..     .    ..  .
+
+
+abbr --add gco git checkout
+ffff
+alias ll 'ls -la --color=auto'
+fffff    sssssssssssssssssssss
+
+
+function backup --description "copy a file beside itself, as it's \"named\"" --argument-names file suffix
+kkkkkkkk                      ssssssssssssssssssssssssssssssssssssssssssssss
+    if not test -f "$file"
+    kk kkk ffff    sssssss
+        echo "no such file: $file, status $status" >&2
+        ffff sssssssssssssssssssssssssssssssssssss ..n
+        return 1
+        kkkkkk n
+    else if test -z "$suffix"; or string match -rq '^\d+$' -- $suffix
+    kkkk kk ffff    sssssssss. kk ffffff           sssssss    aaaaaaa
+        set suffix (date +%Y%m%d)
+        fff        .     .. . . .
+    end
+    kkk
+    cp -- $file $file-old.$suffix
+          aaaaa aaaaaaaaa.aaaaaaa
+    and echo 'single quotes take \'this\' and a \\ but no $variable'
+    kkk ffff sssssssssssssssssssssssssssssssssssssssssssssssssssssss
+    echo issue#12 is no comment, nor is a#b
+    ffff      .nn              .         .
+end
+kkk
+
+
+function on-exit --on-event fish_exit
+kkkkkkkk
+    set_color --bold yellow; echo bye; set_color normal
+    fffffffff              . ffff    . fffffffff
+end
+kkk
+
+
+for dir in $argv[2..-1] {$HOME,/tmp}/cache
+kkk     kk aaaaa.n...n. .aaaaa..   ..
+    switch (path basename $dir)
+    kkkkkk .ffff          aaaa.
+        case '.*' node_modules
+        kkkk ssss
+            continue
+            kkkkkkkk
+        case '*'
+        kkkk sss
+            set -a seen $dir
+            fff         aaaa
+            set total (math (count $seen) + 0x1E - 1)
+            fff       .ffff .fffff aaaaa. . nnnn   n.
+    end
+    kkk
+    while test (count $seen) -gt $limit
+    kkkkk ffff .fffff aaaaa.     aaaaaa
+        set -e seen[1]
+        fff        .n.
+        break
+        kkkkk
+    end
+    kkk
+end
+kkk
+
+
+begin
+kkkkk
+    set -l IFS :
+    fff    ccc .
+    echo "a string that is left open at the end of its line
+    ffff ssssssssssssssssssssssssssssssssssssssssssssssssss
+    goes on in fish, but is read here as code with a stray quote"
+            kk     .        ffff                                s
+    command git status --short | string replace -ra '\s+' ' ' | read -l first rest
+    kkkkkkk     ffffff         . ffffff             sssss sss . ffff
+    builtin test $pipestatus[1] -eq 0; or exit 2
+    kkkkkkk ffff aaaaaaaaaaa.n.     n. kk kkkk n
+end
+kkk
+
+
+if status is-interactive; and not set -q TMUX
+kk ffffff               . kkk kkk fff    cccc
+    bind \cg 'commandline -f repaint'
+    ffff .   ssssssssssssssssssssssss
+    time exec tmux new-session -A -s main
+    kkkk kkkk
+end
+kkk
+true
+cccc
+
+

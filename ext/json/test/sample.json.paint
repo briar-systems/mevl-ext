@@ -1,0 +1,68 @@
+{
+.
+  // what the build reads, with comments as jsonc allows
+  ######################################################
+  "name": "sync-tool",
+  ssssss. sssssssssss.
+  "version": "1.4.0",
+  sssssssss. sssssss.
+  "private": true,
+  sssssssss. cccc.
+  "license": null,
+  sssssssss. cccc.
+  /* a block comment
+  ##################
+     over two lines */
+######################
+  "scripts": {
+  sssssssss. .
+    "build": "tsc -p . && node \"scripts/pack.js\"",
+    sssssss. ssssssssssssssssssssssssssssssssssssss.
+    "test": "node --test 'test/**/*.js'"
+    ssssss. ssssssssssssssssssssssssssss
+  },
+  ..
+  "homepage": "https://example.com/sync // not a comment",
+  ssssssssss. sssssssssssssssssssssssssssssssssssssssssss.
+  "retries": 3,
+  sssssssss. n.
+  "timeout": 2.5e3,
+  sssssssss. nnnnn.
+  "offset": -12,
+  ssssssss. .nn.
+  "ratio": 0.75,
+  sssssss. nnnn.
+  "mask": 0x1F,
+  ssssss. nnnn.
+  "limit": Infinity,
+  sssssss. cccccccc.
+  "enabled": false,
+  sssssssss. ccccc.
+  "tags": ["cli", "sync", 'single', 42, true, null],
+  ssssss. .sssss. ssssss. ssssssss. nn. cccc. cccc..
+  "nested": {
+  ssssssss. .
+    "empty": {},
+    sssssss. ...
+    "list": [],
+    ssssss. ...
+    "path": "C:\\Users\\dev\\sync",
+    ssssss. ssssssssssssssssssssss.
+    "unicode": "caf\u00e9 /* still text */"
+    sssssssss. ssssssssssssssssssssssssssss
+  },
+  ..
+  unquoted: "a json5 key", // trailing note
+          . sssssssssssss. ################
+  "last": [
+  ssssss. .
+    1, 2,
+    n. n.
+    3
+    n
+  ],
+  ..
+}
+.
+
+

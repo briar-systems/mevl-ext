@@ -1,0 +1,41 @@
+use mide.language
+
+language.add(language.spec{
+    id: "yaml",
+    name: "YAML",
+    files: [".yml", ".yaml"],
+    comment: "#",
+    tab: 2,
+    indent: "spaces",
+    syntax: language.syntax{
+        # with - in a word, the document mark and the dash of a list item are words
+        keywords: ["---"],
+        constants: ["true", "false", "null"],
+        others: [language.words{class: "punct", words: ["-"]}],
+        regions: [
+            language.region{open: "#", class: "comment", apart: true},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'", most: 255},
+        ],
+        marks: [
+            language.mark{lead: "...", class: "keyword", first: true, line: true},
+            language.mark{lead: "!!", class: "type"},
+            language.mark{lead: "!", class: "type"},
+            language.mark{lead: "&", class: "comptime"},
+            language.mark{lead: "*", class: "comptime"},
+        ],
+        follows: [
+            # a key has a blank or the line's end after its colon: not a url, a path or a port
+            language.follow{mark: ":/", class: "plain"},
+            language.follow{mark: ":0", class: "plain"}, language.follow{mark: ":1", class: "plain"},
+            language.follow{mark: ":2", class: "plain"}, language.follow{mark: ":3", class: "plain"},
+            language.follow{mark: ":4", class: "plain"}, language.follow{mark: ":5", class: "plain"},
+            language.follow{mark: ":6", class: "plain"}, language.follow{mark: ":7", class: "plain"},
+            language.follow{mark: ":8", class: "plain"}, language.follow{mark: ":9", class: "plain"},
+            language.follow{mark: ":", class: "attribute"},
+        ],
+        fold: true,
+        # a ' is part of a word, so the one in it's opens no text
+        extra: "-'",
+    },
+})

@@ -1,0 +1,43 @@
+use mide.language
+
+language.add(language.spec{
+    id: "javascript",
+    name: "JavaScript",
+    files: [".js", ".mjs", ".cjs", ".jsx"],
+    firsts: ["node"],
+    comment: "//",
+    syntax: language.syntax{
+        keywords: [
+            "as", "async", "await", "break", "case", "catch", "class", "const", "continue", "debugger", "default",
+            "delete", "do", "else", "enum", "export", "extends", "finally", "for", "function", "if", "implements",
+            "import", "in", "instanceof", "interface", "let", "new", "of", "package", "private", "protected", "public",
+            "return", "static", "super", "switch", "this", "throw", "try", "typeof", "var", "void", "while", "with",
+            "yield",
+        ],
+        # all capitals, yet no constants
+        types: ["JSON", "URL"],
+        constants: ["true", "false", "null", "undefined", "NaN", "Infinity"],
+        functions: [
+            "clearInterval", "clearTimeout", "decodeURI", "decodeURIComponent", "encodeURI", "encodeURIComponent",
+            "eval", "fetch", "isFinite", "isNaN", "parseFloat", "parseInt", "queueMicrotask", "require", "setInterval",
+            "setTimeout", "structuredClone",
+        ],
+        regions: [
+            language.region{open: "#!", class: "comment", first: true},
+            language.region{open: "//", class: "comment"},
+            language.region{open: "/*", close: "*/", class: "comment", lines: true},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'", escape: "\\"},
+            language.region{open: "`", close: "`", escape: "\\", lines: true},
+        ],
+        marks: [language.mark{lead: "@"}],
+        # the from before a module's name. listed, it would color the from of Array.from too
+        follows: [
+            language.follow{mark: " \"", class: "keyword"},
+            language.follow{mark: " '", class: "keyword"},
+        ],
+        capitals: true,
+        shouts: true,
+        calls: true,
+    },
+})

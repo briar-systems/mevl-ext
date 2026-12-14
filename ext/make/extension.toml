@@ -1,0 +1,5 @@
+id      = "make"
+name    = "Make"
+version = "0.1.0"
+about   = "Make: coloring"
+api     = 1

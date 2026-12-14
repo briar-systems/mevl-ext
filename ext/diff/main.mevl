@@ -1,0 +1,27 @@
+use mide.language
+
+language.add(language.spec{
+    id: "diff",
+    name: "Diff",
+    files: [".diff", ".patch"],
+    syntax: language.syntax{
+        marks: [
+            # the file headers come before + and -, which their leads start with
+            language.mark{lead: "+++ ", class: "type", first: true, line: true},
+            language.mark{lead: "--- ", class: "type", first: true, line: true},
+            language.mark{lead: "diff --", class: "type", first: true, line: true},
+            language.mark{lead: "new file mode ", class: "type", first: true, line: true},
+            language.mark{lead: "deleted file mode ", class: "type", first: true, line: true},
+            language.mark{lead: "old mode ", class: "type", first: true, line: true},
+            language.mark{lead: "new mode ", class: "type", first: true, line: true},
+            language.mark{lead: "similarity index ", class: "type", first: true, line: true},
+            language.mark{lead: "rename from ", class: "type", first: true, line: true},
+            language.mark{lead: "rename to ", class: "type", first: true, line: true},
+            language.mark{lead: "Binary files ", class: "type", first: true, line: true},
+            language.mark{lead: "@@", class: "attribute", first: true, line: true},
+            language.mark{lead: "\\ ", class: "comment", first: true, line: true},
+            language.mark{lead: "+", class: "string", first: true, line: true},
+            language.mark{lead: "-", class: "keyword", first: true, line: true},
+        ],
+    },
+})

@@ -1,0 +1,74 @@
+# syntax=docker/dockerfile:1
+############################
+# build the tool, then copy it into a small image
+#################################################
+ARG GO_VERSION=1.22
+kkk           .nnnn
+FROM golang:${GO_VERSION}-alpine AS build
+kkkk       .ccccccccccccc.       kk
+
+
+LABEL org.opencontainers.image.source="https://example.com/team/sync#readme"
+kkkkk    .              .     .      .ssssssssssssssssssssssssssssssssssssss
+LABEL maintainer='dev@example.com'
+kkkkk           .sssssssssssssssss
+
+
+ENV CGO_ENABLED=0 \
+kkk            .n .
+    GOFLAGS="-trimpath -mod=readonly"
+           .sssssssssssssssssssssssss
+WORKDIR /src
+kkkkkkk .
+
+
+COPY go.mod go.sum ./
+kkkk   .      .    ..
+RUN go mod download            # the modules are their own layer
+kkk                            #################################
+COPY . .
+kkkk . .
+RUN --mount=type=cache,target=/root/.cache/go-build \
+kkk ..     .    .     .      ..    ..     .  .      .
+    go build -ldflags "-s -w -X main.version=$VERSION" -o /out/sync ./cmd/sync \
+             .        ssssssssssssssssssssssssssssssss .  .   .     ..   .     .
+    && echo "built for $TARGETOS/${TARGETARCH:-amd64}" \
+    ..      ssssssssssssssssssssssssssssssssssssssssss .
+    && echo 'a $LITERAL in single quotes'
+    ..      sssssssssssssssssssssssssssss
+
+
+FROM alpine:3.19
+kkkk       .nnnn
+RUN apk add --no-cache ca-certificates tzdata && adduser -D -u 1000 sync
+kkk         ..  .        .                    ..         .  .  nnnn
+ENV USER=sync HOME=/home/$USER
+kkk kkkk.         ..    .ccccc
+COPY --from=build --chown=sync:sync /out/sync /usr/local/bin/sync
+kkkk ..    .      ..     .    .     .   .     .   .     .   .
+ADD https://example.com/ca.pem#pin /etc/ssl/extra.pem
+kkk      ...       .   .  .   .    .   .   .     .
+
+
+USER sync
+kkkk
+VOLUME ["/data"]
+kkkkkk .sssssss.
+EXPOSE 8080/tcp 9090
+kkkkkk nnnn.    nnnn
+STOPSIGNAL SIGTERM
+kkkkkkkkkk
+SHELL ["/bin/sh", "-c"]
+kkkkk .sssssssss. ssss.
+HEALTHCHECK --interval=30s --timeout=3s CMD wget -qO- http://localhost:8080/health || exit 1
+kkkkkkkkkkk ..        .nnn ..       .nn kkk      .  .     ...         .nnnn.       ..      n
+ONBUILD RUN echo "run as a base image"
+kkkkkkk kkk      sssssssssssssssssssss
+
+
+ENTRYPOINT ["/usr/local/bin/sync"]
+kkkkkkkkkk .sssssssssssssssssssss.
+CMD ["--listen", ":8080", "--data", "/data"]
+kkk .ssssssssss. sssssss. ssssssss. sssssss.
+
+

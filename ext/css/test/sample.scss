@@ -1,0 +1,16 @@
+// a line comment, as scss and less have
+$accent: #ff00ff;
+$gap: 4px !default;
+
+@mixin card($pad: 8px) {
+    padding: $pad;
+    border: 1px solid rgba(0, 0, 0, 0.2); // a note after code
+}
+
+.card {
+    @include card($gap * 2);
+    width: calc(100% - #{$gap});
+    &:hover { color: $accent; }
+    .title { font-weight: bold; }
+    @if $gap > 2px { margin: -$gap; } @else { margin: 0; }
+}

@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+###################
+# a comment with a "quote" and a `tick`
+#######################################
+set -euo pipefail
+fff
+shopt -s nullglob
+fffff
+
+
+readonly VERSION="1.2.0"   # a comment after code
+ffffffff ccccccc.sssssss   ######################
+export LOG_LEVEL=${LOG_LEVEL:-info} PATH="$HOME/bin:$PATH"
+ffffff ccccccccc.aaaaaaaaaaaaaaaaaa cccc.sssssssssssssssss
+declare -a files=()
+fffffff         ...
+count=0 mask=$((0xFF & 16#1f)) limit=1_000
+     .n     ....nnnn . nn.nn..      .nnnnn
+
+
+usage() {
+fffff.. .
+    echo "usage: $0 [-v] [--dry-run] <dir>...  it's \"quoted\" and costs \$5" >&2
+    ffff ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss ..n
+    printf '%s\n' 'single quotes take no escape \' "$#" args, not a comment: a#b $# ${#files[@]}
+    ffffff ssssss ssssssssssssssssssssssssssssssss ssss     .              .  .  .. aaaaaaaaaaaa
+    exit 2
+    kkkk n
+}
+.
+
+
+function log-line {
+kkkkkkkk          .
+    local level=$1 text=$'tab\there \'quoted\''; shift
+    fffff      .aa     .sssssssssssssssssssssss. fffff
+    [[ $level == debug && $LOG_LEVEL != debug ]] && return 0
+    .. aaaaaa ..       .. aaaaaaaaaa ..       .. .. kkkkkk n
+    echo "[$(date +%H:%M:%S)] ${level^^}: $*" `hostname` "last status $?"
+    ffff ssssssssssssssssssssssssssssssssssss ssssssssss ssssssssssssssss
+}
+.
+
+
+while getopts ":vn:" opt; do
+kkkkk fffffff ssssss    . kk
+    case "$opt" in
+    kkkk ssssss kk
+        v) verbose=true ;;
+         .        .cccc ..
+        n) count=$OPTARG ;;
+         .      .aaaaaaa ..
+        \?|*) usage ;;
+        .....       ..
+    esac
+    kkkk
+done
+kkkk
+shift $((OPTIND - 1))
+fffff ...cccccc   n..
+
+
+for dir in "$@" /tmp/cache-$USER $dir-old; do
+kkk     kk ssss .   .      aaaaa aaaaaaaa. kk
+    if [ ! -d "$dir" ] || test -z "${dir%/}"; then
+    kk . .    ssssss . .. ffff    ssssssssss. kkkk
+        log-line warn "skipping ${dir:-${PWD}}"; continue
+                      sssssssssssssssssssssssss. kkkkkkkk
+    elif (( count >= limit )); then
+    kkkk ..       ..       ... kkkk
+        break
+        kkkkk
+    fi
+    kk
+    files+=("$dir"/*.txt)
+         ...ssssss...   .
+    count=$((count+1)) rest=$((limit-count)) fallback=${dir:-${PWD}}
+         ....     .n..     ....           ..         .aaaaaaaaaaaaaa
+    find "$dir" -type f -name '*.log' -exec rm -- {} + 2>/dev/null || true
+         ssssss               sssssss             .. . n..   .     .. cccc
+    apt-get install --yes --no-install-recommends git-lfs > /dev/null 2>&1 &
+                                                          . .   .     n..n .
+done
+kkkk
+
+
+cat <<EOF > "$TMPDIR/report.txt"
+    ..ccc . ssssssssssssssssssss
+A heredoc is read as code, so this text isn't a string
+             ffff        .                 sssssssssss
+and for $count files the words if and done are colored.
+    kkk aaaaaa                 kk     kkkk            .
+EOF
+ccc
+
+
+until wait -n; do :; done
+kkkkk ffff   . kk .. kkkk
+time npm test -- --exit --coverage
+kkkk     ffff
+trap 'rm -f "$TMPDIR"/report.*; exit 130' INT TERM
+ffff ssssssssssssssssssssssssssssssssssss ccc cccc
+exec "${EDITOR:-vi}" "${files[@]}"
+ffff sssssssssssssss sssssssssssss
+
+

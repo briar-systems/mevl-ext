@@ -1,0 +1,26 @@
+use mide.language
+
+language.add(language.spec{
+    id: "css",
+    name: "CSS",
+    files: [".css", ".scss", ".less"],
+    syntax: language.syntax{
+        regions: [
+            language.region{open: "/*", close: "*/", class: "comment", lines: true},
+            # apart, so the // of url(http://x) is no comment
+            language.region{open: "//", class: "comment", apart: true},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'", escape: "\\"},
+        ],
+        marks: [
+            language.mark{lead: "@", class: "keyword"},
+            language.mark{lead: "!", class: "keyword"},
+            language.mark{lead: "#", class: "constant"},
+            language.mark{lead: "$", class: "constant"},
+        ],
+        # a property has a blank after its colon, which the a of a:hover has not
+        follows: [language.follow{mark: ": ", class: "attribute"}],
+        extra: "-",
+        calls: true,
+    },
+})

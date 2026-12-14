@@ -1,0 +1,106 @@
+# build the sync tool
+#####################
+CC       := gcc
+         ..
+CFLAGS   ?= -O2 -Wall -DVERSION=\"1.4\" --std=c11
+         ..                    ...nnn..      .
+LDLIBS   += -lm
+         ..
+PREFIX    = /usr/local
+          .
+SRC      := $(wildcard src/*.c)
+         .. ccccccccccccccccccc
+OBJ      := $(patsubst src/%.c,build/%.o,$(SRC))
+         .. cccccccccccccccccccccccccccccccccccc
+DOCS      = ${PREFIX}/share/doc
+          . ccccccccc
+URL:=https://example.com/sync#latest
+   ..     .                  .
+
+
+include config.mk
+kkkkkkk
+-include $(OBJ:.o=.d)
+kkkkkkkk cccccccccccc
+
+
+ifeq ($(OS),Windows_NT)
+kkkk .ccccc.          .
+EXE := .exe
+    ..
+else ifdef DEBUG
+kkkk kkkkk
+CFLAGS += -g
+       ..
+else
+kkkk
+EXE :=
+    ..
+endif
+kkkkk
+
+
+.PHONY: all clean install test-unit
+kkkkkk.
+.DEFAULT_GOAL := all
+kkkkkkkkkkkkk ..
+
+
+all: build/sync$(EXE)   # the default
+fff.           cccccc   #############
+
+
+build/sync$(EXE): $(OBJ) | build
+          cccccc. cccccc .
+	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
+	ccccc cccccccccc    cc cc ccccccccc
+
+
+build/%.o: src/%.c src/sync.h
+fffffffff.
+	@echo "compiling $< into $@ ($*)"
+	.     .          cc      cc .cc..
+	$(CC) $(CFLAGS) -Iinclude -MMD -c $< -o $@
+	ccccc ccccccccc                   cc    cc
+
+
+build:
+fffff.
+	mkdir -p $@
+	         cc
+
+
+test-unit: all
+fffffffff.
+	@for t in tests/*.sh; do sh $$t || exit $$?; done
+	.               .   .       ..  ..      ccc.
+	curl -fsS http://localhost:8080/health
+	              .           .nnnn
+
+
+install: all
+fffffff.
+	install -m 755 build/sync$(EXE) $(DESTDIR)$(PREFIX)/bin/
+	           nnn           cccccc ccccccccccccccccccc
+	scp build/sync deploy@host:/srv/bin
+	                     .    .
+
+
+clean::
+fffff..
+	rm -rf build   # everything made
+	               #################
+
+
+define banner
+kkkkkk
+  @echo "== $(1) =="
+  .     ... cccc ...
+endef
+kkkkk
+
+
+export PATH := $(CURDIR)/tools:$(PATH)
+kkkkkk      .. ccccccccc      .ccccccc
+
+

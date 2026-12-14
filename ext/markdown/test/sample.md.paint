@@ -1,0 +1,94 @@
+# Sync tool
+kkkkkkkkkkk
+
+
+A tool that keeps two folders the same. It's **quick**, and it doesn't need a server.
+                                      .   .  ccccccccc.             .               .
+
+
+<!-- a comment that the page does not show,
+###########################################
+     over two lines -->
+#######################
+
+
+## Install
+kkkkkkkkkk
+
+
+Run `make install`, or copy the binary by hand. A lone ` backtick is text,
+    ssssssssssssss.                           .        .                 .
+and ``a `tick` inside`` needs two. Issue #12 and the tag #sync are no headings.
+    sssssssssssssssssss          .       .nn             .                    .
+
+
+```sh
+sssss
+# this is a comment in a shell, not a heading
+sssssssssssssssssssssssssssssssssssssssssssss
+make install PREFIX=~/.local   # **not bold**
+sssssssssssssssssssssssssssssssssssssssssssss
+> out.txt
+sssssssss
+```
+sss
+
+
+~~~
+sss
+a fence of tildes
+sssssssssssssssss
+~~~
+sss
+
+
+````md
+ssssss
+a longer fence holds a shorter one:
+sssssssssssssssssssssssssssssssssss
+```
+sss
+still inside
+ssssssssssss
+```
+sss
+````
+ssss
+
+
+### Notes
+kkkkkkkkk
+
+
+> a quote with `code` and **bold** in it
+########################################
+> over two lines
+################
+
+
+* a bullet with *emphasis* in it
+.               .        .
+* 2 * 3 is 6, and snake_case_names stay whole
+. n . n    n.
+- a dash bullet, __init__ and _private are plain
+.              .
+1. a numbered item, **bold at its end**
+n.                . ccccccccccccccccccc
+
+
+| name | size |
+.      .      .
+|------|------|
+...............
+| a    | 10   |
+.      . nn   .
+
+
+A [link](https://example.com/a_b) and a lone ** that opens nothing.
+  .    ..     ...       .   .   .            ..                   .
+
+
+####### seven marks are no heading
+.......
+
+

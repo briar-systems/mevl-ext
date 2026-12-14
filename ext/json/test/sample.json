@@ -1,0 +1,33 @@
+{
+  // what the build reads, with comments as jsonc allows
+  "name": "sync-tool",
+  "version": "1.4.0",
+  "private": true,
+  "license": null,
+  /* a block comment
+     over two lines */
+  "scripts": {
+    "build": "tsc -p . && node \"scripts/pack.js\"",
+    "test": "node --test 'test/**/*.js'"
+  },
+  "homepage": "https://example.com/sync // not a comment",
+  "retries": 3,
+  "timeout": 2.5e3,
+  "offset": -12,
+  "ratio": 0.75,
+  "mask": 0x1F,
+  "limit": Infinity,
+  "enabled": false,
+  "tags": ["cli", "sync", 'single', 42, true, null],
+  "nested": {
+    "empty": {},
+    "list": [],
+    "path": "C:\\Users\\dev\\sync",
+    "unicode": "caf\u00e9 /* still text */"
+  },
+  unquoted: "a json5 key", // trailing note
+  "last": [
+    1, 2,
+    3
+  ],
+}

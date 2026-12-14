@@ -1,0 +1,80 @@
+/* the page: a block comment
+############################
+   over two lines */
+####################
+@charset "utf-8";
+kkkkkkkk sssssss.
+@import url("theme.css") screen;
+kkkkkkk fff.sssssssssss.       .
+
+
+:root {
+.     .
+    --accent: #ff00ff;
+    aaaaaaaa. ccccccc.
+    --gap: 0.75rem;
+    aaaaa. nnnnnnn.
+}
+.
+
+
+body, .page > main {
+    . .     .      .
+    margin: 0 auto;
+    aaaaaa. n     .
+    font-family: "Fira Sans", 'Helvetica Neue', sans-serif;
+    aaaaaaaaaaa. sssssssssss. ssssssssssssssss.           .
+    font-size: 16px;
+    aaaaaaaaa. nnnn.
+    line-height: 1.5;
+    aaaaaaaaaaa. nnn.
+    color: #333;
+    aaaaa. cccc.
+    background: url(https://example.com/img/bg.png) no-repeat;
+    aaaaaaaaaa. fff.     ...       .   .   .  .   .          .
+}
+.
+
+
+a:hover, li:nth-child(2n + 1)::before, input[type="text"]:focus {
+ .     .   .fffffffff.nn . n...      .      .    .ssssss..      .
+    color: var(--accent) !important;
+    aaaaa. fff.        . kkkkkkkkkk.
+    margin: -4px 10px .5em 100%;
+    aaaaaa. .nnn nnnn nnnn nnn..
+    transform: translate(-50%, 0) rotate(45deg);
+    aaaaaaaaa. fffffffff..nn.. n. ffffff.nnnnn..
+    transition: color 0.3s ease-in-out;
+    aaaaaaaaaa.       nnnn            .
+    content: "a \"quoted\" word /* no comment */";
+    aaaaaaa. ssssssssssssssssssssssssssssssssssss.
+}
+.
+
+
+#header .nav-item{color:red;z-index:-1}
+ccccccc .        .     .   .       ..n.
+
+
+@media (min-width: 600px) and (max-width: 1024px) {
+kkkkkk .aaaaaaaaa. nnnnn.     .aaaaaaaaa. nnnnnn. .
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+    .     . aaaaaaa.     . aaaaaaaaaaaaaaaaaaaaa. ffffff.n. nnn.. aaa. fff.     .. .
+}
+.
+
+
+@font-face {
+kkkkkkkkkk .
+    font-family: "Mono";
+    aaaaaaaaaaa. ssssss.
+    src: url('mono.woff2') format("woff2");
+    aaa. fff.ssssssssssss. ffffff.sssssss..
+}
+.
+
+
+@keyframes spin { from { opacity: 0; } to { opacity: 1; } }
+kkkkkkkkkk      .      . aaaaaaa. n. .    . aaaaaaa. n. . .
+
+

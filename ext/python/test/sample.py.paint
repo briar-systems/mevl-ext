@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+######################
+"""A module docstring
+sssssssssssssssssssss
+that runs over lines, with a "quote" and a # that is no comment."""
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss
+from __future__ import annotations
+kkkk            kkkkkk
+
+
+import re
+kkkkkk
+from dataclasses import dataclass, field
+kkkk             kkkkkk          .
+
+
+MAX_RETRIES = 3
+ccccccccccc . n
+MASK = 0xFF_FF & 0b1010 | 0o17
+cccc . nnnnnnn . nnnnnn . nnnn
+RATE = 1_000.5e-3 + 2.5E+10 + 10j + .5
+cccc . nnnnnnnnnn . nnnnnnn . nnn . nn
+SPAN = 0x1E+2
+cccc . nnnn.n
+
+
+
+
+@dataclass(frozen=True)
+aaaaaaaaaa.      .cccc.
+class Point:
+kkkkk ttttt.
+    '''A point, said in the other
+    sssssssssssssssssssssssssssss
+    kind of triple quote.'''
+ssssssssssssssssssssssssssss
+    x: float = 0.0
+     . ttttt . nnn
+    y: float = 0.0
+     . ttttt . nnn
+    tags: list[str] = field(default_factory=list)
+        . tttt.ttt. . fffff.               .tttt.
+
+
+    @property
+    aaaaaaaaa
+    def norm(self) -> float:
+    kkk ffff.    . .. ttttt.
+        return (self.x ** 2 + self.y ** 2) ** 0.5
+        kkkkkk .    .  .. n .     .  .. n. .. nnn
+
+
+    @staticmethod
+    aaaaaaaaaaaaa
+    def parse(text: str) -> "Point | None":
+    kkk fffff.    . ttt. .. ssssssssssssss.
+        found = re.match(r"(\d+),\s*(\d+)\"?", text)
+              .   .fffff.ssssssssssssssssssss.     .
+        if found is None or not text:
+        kk       kk cccc kk kkk     .
+            return None
+            kkkkkk cccc
+        return Point(float(found.group(1)), float(found[2]))
+        kkkkkk ttttt.ttttt.     .fffff.n... ttttt.     .n...
+
+
+
+
+def describe(p: Point, *, sep: str = ', ', raw: bytes = b'\x00\'') -> str:
+kkk ffffffff. . ttttt. ..    . ttt . ssss.    . ttttt . sssssssss. .. ttt.
+    path = R'C:\dir' + rb"\n" + Rb'''raw
+         . sssssssss . ssssss . ssssssss
+    bytes''' if raw else u"plain"
+ssssssssssss kk     kkkk ssssssss
+    label = f"{p.x!r}{sep}{p.y:>8.2f}" + F'{len(p.tags)} tags' + rf"\d{p.x}"
+          . ssssssssssssssssssssssssss . sssssssssssssssssssss . sssssssssss
+    inner = f"{d["key"]} is a quote inside a field"
+          . ssssss   ssssssssssssssssssssssssssssss
+    return label  # a comment after code, with a "quote"
+    kkkkkk        ######################################
+
+
+
+
+async def fetch(urls: dict[str, int]) -> list[bytes]:
+kkkkk kkk fffff.    . tttt.ttt. ttt.. .. tttt.ttttt..
+    out = []
+        . ..
+    async with open_session() as session:
+    kkkkk kkkk ffffffffffff.. kk        .
+        for url, tries in urls.items():
+        kkk    .       kk     .fffff...
+            try:
+            kkk.
+                out.append(await session.get(url, timeout=tries * 1.5))
+                   .ffffff.kkkkk        .fff.   .        .      . nnn..
+            except (TimeoutError, ValueError) as err:
+            kkkkkk .tttttttttttt. tttttttttt. kk    .
+                raise RuntimeError(f"failed {url}") from err
+                kkkkk tttttttttttt.sssssssssssssss. kkkk
+            finally:
+            kkkkkkk.
+                pass
+                kkkk
+    return sorted(out, key=lambda b: len(b))
+    kkkkkk ffffff.   .    .kkkkkk  . fff. ..
+
+
+
+
+def shape(command, grid, weights):
+kkk fffff.       .     .        ..
+    match command:
+                 .
+        case ["go", direction] if direction in {"n", "s"}:
+             .ssss.          . kk           kk .sss. sss..
+            kind = type(direction)
+                 . tttt.         .
+        case _:
+              .
+            kind = NotImplemented
+                 . cccccccccccccc
+    type Grid = list[list[int]]
+    tttt tttt . tttt.tttt.ttt..
+    total = grid @ weights
+          .      .
+    spread = grid@weights
+           .     .
+    lookup = {1: "one", **{k: v for k, v in enumerate("ab")}}
+           . .n. sssss. ... .   kkk  .   kk fffffffff.ssss...
+    assert isinstance(total, int) and total >= 0, 'never negative'
+    kkkkkk ffffffffff.     . ttt. kkk       .. n. ssssssssssssssss
+    global MAX_RETRIES
+    kkkkkk ccccccccccc
+    while (n := MAX_RETRIES - 1) > 0 and total is not None:
+    kkkkk .  .. ccccccccccc . n. . n kkk       kk kkk cccc.
+        del lookup[n]
+        kkk       . .
+        continue
+        kkkkkkkk
+    return kind, Ellipsis, True, lambda: (yield)
+    kkkkkk     . cccccccc. cccc. kkkkkk. .kkkkk.
+
+

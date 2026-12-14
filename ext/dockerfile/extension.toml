@@ -1,0 +1,5 @@
+id      = "dockerfile"
+name    = "Dockerfile"
+version = "0.1.0"
+about   = "Dockerfile: coloring"
+api     = 1

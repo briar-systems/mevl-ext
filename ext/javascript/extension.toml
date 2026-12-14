@@ -1,0 +1,5 @@
+id      = "javascript"
+name    = "JavaScript"
+version = "0.1.0"
+about   = "JavaScript: coloring"
+api     = 1

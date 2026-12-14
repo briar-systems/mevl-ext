@@ -1,0 +1,108 @@
+# the package and how it is built
+#################################
+title = "sync tool"
+aaaaa . sssssssssss
+version = "1.4.0"
+aaaaaaa . sssssss
+
+
+[package]
+ttttttttt
+name = "sync"                  # the name it is published under
+aaaa . ssssss                  ################################
+edition = '2021'
+aaaaaaa . ssssss
+build-backend = "hatchling.build"
+aaaaaaaaaaaaa . sssssssssssssssss
+keywords = ["cli", 'sync']
+aaaaaaaa . .sssss. ssssss.
+"quoted key" = true
+ssssssssssss . cccc
+enabled = false
+aaaaaaa . ccccc
+
+
+[package.metadata.docs]        # a header with a note after it
+ttttttttttttttttttttttt        ###############################
+all-features = true
+aaaaaaaaaaaa . cccc
+target.x86_64.runner = "qemu"
+aaaaaaaaaaaaaaaaaaaa . ssssss
+
+
+[[bin]]
+ttttttt
+name = "sync"
+aaaa . ssssss
+path = "src/main.rs"
+aaaa . sssssssssssss
+
+
+[[bin]]                        # a second one
+ttttttt                        ##############
+name = "syncd"
+aaaa . sssssss
+
+
+[limits]
+tttttttt
+retries = 3
+aaaaaaa . n
+timeout = 2.5
+aaaaaaa . nnn
+offset = -12
+aaaaaa . nnn
+drift = -0.25
+aaaaa . nnnnn
+scale = 1e-3
+aaaaa . nnnn
+big = 1_000_000
+aaa . nnnnnnnnn
+mask = 0xFF
+aaaa . nnnn
+ceiling = +inf
+aaaaaaa . .ccc
+floor = -inf
+aaaaa . nnnn
+missing = nan
+aaaaaaa . ccc
+released = 1979-05-27T07:32:00Z
+aaaaaaaa . nnnnnnnnnnnnn.nn.nnn
+daily = 07:32:00.5
+aaaaa . nn.nn.nnnn
+
+
+[text]
+tttttt
+escaped = "a \"quoted\" word and a # that is no comment"
+aaaaaaa . ssssssssssssssssssssssssssssssssssssssssssssss
+literal = 'C:\Users\dev'
+aaaaaaa . ssssssssssssss
+long = """
+aaaa . sss
+a text over lines, with a "quote" in it
+sssssssssssssssssssssssssssssssssssssss
+and an escaped \""" that does not end it """
+ssssssssssssssssssssssssssssssssssssssssssss
+raw = '''
+aaa . sss
+nothing is escaped here: \
+ssssssssssssssssssssssssss
+'''
+sss
+
+
+[matrix]
+tttttttt
+point = { x = 1, y = -2 }
+aaaaa . . a . n. a . nn .
+rows = [
+aaaa . .
+    [1, 2],
+    tttttt.
+    ["a", "b"],
+    tttttttttt.
+]
+.
+
+

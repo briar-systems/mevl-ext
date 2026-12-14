@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+###################
+// a line comment with a "quote" and a /* that opens nothing
+############################################################
+/* a block comment
+##################
+   that runs on, with a // inside */ import fs from "node:fs";
+#################################### kkkkkk    kkkk sssssssss.
+import { readFile as read, writeFile } from 'node:fs/promises';
+kkkkkk .          kk     .           . kkkk ssssssssssssssssss.
+import * as path from "node:path";
+kkkkkk . kk      kkkk sssssssssss.
+export * from './util.js';
+kkkkkk . kkkk sssssssssss.
+
+
+const MAX_SIZE = 0xFF_FF + 0b1010 + 0o17 + 1_000_000n;
+kkkkk cccccccc . nnnnnnn . nnnnnn . nnnn . nnnnnnnnnn.
+const RATE = 1.5e-3 + 2E+10 + .5 + 0x1E+2;
+kkkkk cccc . nnnnnn . nnnnn . nn . nnnn.n.
+let nothing = null ?? undefined, flags = [true, false, NaN, -Infinity];
+kkk         . cccc .. ccccccccc.       . .cccc. ccccc. ccc. .cccccccc..
+
+
+/**
+###
+ * A doc comment.
+#################
+ * @param {string} name
+#######################
+ */
+###
+export default async function greet(name = "world", ...rest) {
+kkkkkk kkkkkkk kkkkk kkkkkkkk fffff.     . sssssss. ...    . .
+  const text = `hello ${name},
+  kkkkk      . sssssssssssssss
+    a template runs over lines and holds a \` and a "quote"
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssssss
+    until here`, after = 1;
+sssssssssssssss.       . n.
+  const nested = `outer ${rest.map((r) => `inner ${r}`).join(", ")} end`;
+  kkkkk        . ssssssssssssssssssssssssss      .. .sssssssssssssssssss.
+  const word = name ? 'it\'s' : "say \"hi\"";
+  kkkkk      .      . sssssss . ssssssssssss.
+  const quoted = /["']/.test(name);
+  kkkkk        . ..ssssssssssssssss
+  return text.length / 2 + after / word.length;
+  kkkkkk     .       . n .       .     .      .
+}
+.
+
+
+function logged(target, context) {
+kkkkkkkk ffffff.      .        . .
+  return function (...args) { console.log(context.name); return target.apply(this, args); };
+  kkkkkk kkkkkkkk ....    . .        .fff.       .    .. kkkkkk       .fffff.kkkk.     .. ..
+}
+.
+
+
+class Counter extends EventTarget {
+kkkkk ttttttt kkkkkkk ttttttttttt .
+  static #made = 0;
+  kkkkkk .     . n.
+  #count = 0;
+  .      . n.
+  @logged
+  aaaaaaa
+  increment(by = 1) { this.#count += by; return this; }
+  fffffffff.   . n. . kkkk..      ..   . kkkkkk kkkk. .
+  get count() { return this.#count; }
+      fffff.. . kkkkkk kkkk..     . .
+  set count(value) { this.#count = Number(value); }
+      fffff.     . . kkkk..      . tttttt.     .. .
+  static of(value) { const c = new Counter(); c.count = value; Counter.#made++; return c; }
+  kkkkkk kk.     . . kkkkk   . kkk ttttttt...  .      .      . ttttttt..    ... kkkkkk  . .
+}
+.
+
+
+function* walk(tree) {
+kkkkkkkk. ffff.    . .
+  for (const node of tree.children ?? []) yield* walk(node);
+  kkk .kkkkk      kk     .         .. ... kkkkk. ffff.    ..
+  for (const key in tree) if (typeof tree[key] === "function") delete tree[key];
+  kkk .kkkkk     kk     . kk .kkkkkk     .   . ... ssssssssss. kkkkkk     .   ..
+  label: do { tree = tree.parent; continue label; } while (tree instanceof Node);
+       . kk .      .     .      . kkkkkkkk      . . kkkkk .     kkkkkkkkkk tttt..
+}
+.
+
+
+const cache = new Map(Array.from([["a", 1]], ([k, v]) => [k, v * 2]));
+kkkkk       . kkk ttt.ttttt.ffff...sss. n... .. .  .. .. . .   . n....
+cache.set("b", cache.get("a") ?? 0);
+     .fff.sss.      .fff.sss. .. n..
+const config = JSON.parse(await read(new URL("./config.json", import.meta.url), "utf8"));
+kkkkk        . tttt.fffff.kkkkk ffff.kkk ttt.sssssssssssssss. kkkkkk.    .   .. ssssss...
+const view = <Panel title="Counter" hidden={false}>It's {config.name}</Panel>;
+kkkkk      . .ttttt      .sssssssss       ..ccccc..ttsssssssssssssssssssssssss
+
+
+try {
+kkk .
+  if (!config.items?.length) throw new TypeError(`no items in ${path.basename(".")}`);
+  kk ..      .     ..      . kkkkk kkk ttttttttt.sssssssssssssssssssssssssssssssssss..
+  switch (config.mode) {
+  kkkkkk .      .    . .
+    case "fast": setTimeout(() => void greet(), 100); break;
+    kkkk ssssss. ffffffffff... .. kkkk fffff... nnn.. kkkkk.
+    default: debugger;
+    kkkkkkk. kkkkkkkk.
+  }
+  .
+} catch ({ message }) {
+. kkkkk ..         .. .
+  var failed = isNaN(parseInt(message, 10)) || message !== "";
+  kkk        . fffff.ffffffff.       . nn.. ..         ... ss.
+} finally {
+. kkkkkkk .
+  writeFile("out.txt", String(failed), { encoding: "utf8" });
+  fffffffff.sssssssss. tttttt.      .. .         . ssssss ...
+}
+.
+
+

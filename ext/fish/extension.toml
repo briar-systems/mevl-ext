@@ -1,0 +1,5 @@
+id      = "fish"
+name    = "Fish"
+version = "0.1.0"
+about   = "Fish: coloring"
+api     = 1

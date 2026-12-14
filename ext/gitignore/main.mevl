@@ -1,0 +1,19 @@
+use mide.language
+
+language.add(language.spec{
+    id: "gitignore",
+    name: "Ignore",
+    files: [".gitignore", ".dockerignore", ".ignore", ".gitattributes"],
+    comment: "#",
+    syntax: language.syntax{
+        regions: [
+            language.region{open: "#", class: "comment", first: true},
+        ],
+        marks: [
+            language.mark{lead: "!", class: "keyword", first: true, line: true},
+        ],
+        follows: [language.follow{mark: "=", class: "attribute"}],
+        # the bytes of a pattern are one word, so a digit inside one is no number
+        extra: "-./*?[]~!#\\",
+    },
+})

@@ -1,0 +1,5 @@
+id      = "ini"
+name    = "INI"
+version = "0.1.0"
+about   = "INI: coloring"
+api     = 1

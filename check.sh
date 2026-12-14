@@ -8,7 +8,7 @@ bad=0
 for dir in ${@:-$(ls ext)}; do
     dir=ext/${dir#ext/}
     "$mide" ext check "$dir" > /dev/null || { bad=1; continue; }
-    for sample in "$dir"/test/*; do
+    for sample in "$dir"/test/* "$dir"/test/.[!.]*; do
         case "$sample" in *.paint) continue ;; esac
         [ -f "$sample" ] || continue
         if [ ! -f "$sample.paint" ]; then

@@ -1,0 +1,43 @@
+--- # the first document: a workflow
+name: build
+on:
+  push:
+    branches: ['main', 'release/*']
+env:
+  NODE_ENV: production   # a note after a value
+  HOMEPAGE: https://example.com/sync#readme
+  greeting: "hello \"world\" # still text"
+  motto: don't panic, it's fine
+  retries: 3
+  ratio: 0.75
+  offset: -12
+  released: 2024-01-15
+  verbose: True
+  nothing: null
+  empty: ~
+  answer: yes
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: run the tests
+        run: |
+          make test-unit ARGS="-v"
+          echo "done: $?"
+...
+---
+defaults: &defaults
+  image: nginx:1.25-alpine
+  restart: always
+services:
+  web:
+    <<: *defaults
+    ports: ["8080:80", 127.0.0.1:9090:90]
+    volumes:
+      - ./data:/var/lib/data
+    depends_on: [db]
+  db: { image: postgres:16, tag: !!str 16, kind: !Custom value }
+    command: db.example.com:5432 -c a*b?x=1&y=2

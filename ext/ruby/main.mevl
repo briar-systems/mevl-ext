@@ -1,0 +1,64 @@
+use mide.language
+
+var regions: []language.region = [
+    language.region{open: "#", class: "comment"},
+    language.region{open: "=begin", close: "=end", class: "comment", lines: true, first: true},
+    language.region{open: "\"", close: "\"", escape: "\\"},
+    language.region{open: "'", close: "'", escape: "\\"},
+    language.region{open: "`", close: "`", escape: "\\"},
+    language.region{open: '%r{', close: "}", escape: "\\"},
+]
+
+# %w[words], %i[symbols] and %q(text), in each bracket
+for kind in ["w", "W", "i", "I", "q", "Q"] do
+    regions.push(language.region{open: "%" + kind + "[", close: "]", escape: "\\", lines: true})
+    regions.push(language.region{open: "%" + kind + "(", close: ")", escape: "\\", lines: true})
+    regions.push(language.region{open: "%" + kind + '{', close: "}", escape: "\\", lines: true})
+end
+
+language.add(language.spec{
+    id: "ruby",
+    name: "Ruby",
+    files: [".rb", ".rake", ".gemspec", "Rakefile", "Gemfile"],
+    firsts: ["ruby"],
+    comment: "#",
+    tab: 2,
+    indent: "spaces",
+    syntax: language.syntax{
+        keywords: [
+            "BEGIN", "END", "alias", "and", "begin", "break", "case", "class", "def", "defined?", "do", "else",
+            "elsif", "end", "ensure", "for", "if", "in", "module", "next", "not", "or", "redo", "rescue", "retry",
+            "return", "self", "super", "then", "undef", "unless", "until", "when", "while", "yield",
+        ],
+        # all capitals, yet no constants
+        types: ["CSV", "ERB", "IO", "JSON", "URI", "YAML"],
+        constants: ["nil", "true", "false", "__FILE__", "__LINE__", "__ENCODING__"],
+        functions: [
+            "abort", "alias_method", "at_exit", "attr", "attr_accessor", "attr_reader", "attr_writer", "binding",
+            "block_given?", "catch", "define_method", "exit", "extend", "fail", "gets", "include", "lambda", "loop",
+            "module_function", "pp", "prepend", "print", "printf", "private", "private_constant", "proc", "protected",
+            "public", "public_send", "putc", "puts", "raise", "rand", "refine", "require", "require_relative", "send",
+            "sleep", "sprintf", "srand", "throw", "using", "warn",
+        ],
+        regions: regions,
+        marks: [
+            language.mark{lead: "@@"},
+            language.mark{lead: "@"},
+            language.mark{lead: "$"},
+            # before the symbol, so the Bar of Foo::Bar is not one
+            language.mark{lead: "::", class: "type"},
+            language.mark{lead: ":", class: "constant"},
+        ],
+        follows: [
+            language.follow{mark: "::", class: "type"},
+            # a key of a hash is a symbol
+            language.follow{mark: ":", class: "constant"},
+            language.follow{mark: "!("},
+        ],
+        # a name may end in a ?, so the nil of nil? is no constant
+        extra: "?",
+        capitals: true,
+        shouts: true,
+        calls: true,
+    },
+})

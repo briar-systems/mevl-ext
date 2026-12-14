@@ -1,0 +1,5 @@
+id      = "sql"
+name    = "SQL"
+version = "0.1.0"
+about   = "SQL: coloring"
+api     = 1
