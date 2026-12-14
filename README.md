@@ -33,7 +33,8 @@ What a program can use is declared in `api/mide/`, one file for each module, wri
 
 ```
 ./entries.sh            every entry: its name, no links, and mevl check against api/
-./entries.sh main       only what changed since main, each with a new version
+./entries.sh main       what changed since main, each with a new version, or every entry when
+                        the change reaches past ext/
 ./check.sh              loads every entry in the editor and compares the coloring of its samples
 ./check.sh -w lua       writes the coloring of samples that have none yet
 ./scope.sh main ann     whether the change since main, by the account ann, may merge by itself

@@ -26,14 +26,16 @@ plain() {
     [ -z "$twice" ] || echo "$twice is given twice"
 }
 
+every=$(ls ext)
+ids=$every
 if [ -n "$base" ]; then
     # what the change did is told from where it left the base, not from the base as it is now
     base=$(git merge-base "$base" HEAD) || exit 2
     ids=$(git diff --name-only "$base" -- ext | cut -d/ -f2 | sort -u)
-else
-    ids=$(ls ext)
+    # only a change to what every entry is checked against is checked against every entry
+    [ -n "$(git diff --name-only "$base" | grep -v '^ext/')" ] || every=$ids
 fi
-for id in $ids; do
+for id in $every; do
     dir=ext/$id
     # an entry that was removed has nothing to check
     [ -d "$dir" ] || continue
@@ -45,7 +47,8 @@ for id in $ids; do
     grep -q "^id[[:space:]]*=[[:space:]]*\"$id\"" "$dir/extension.toml" || fail "$dir: its id is not its folder's name"
     [ -z "$(find "$dir" -type l)" ] || fail "$dir: an entry holds no links"
     "$mevl" check --use "$api" "$dir/main.mevl" || bad=1
-    if [ -n "$base" ] && git cat-file -e "$base:$dir/extension.toml" 2>/dev/null; then
+    # only an entry the change touched needs a new version
+    if [ -n "$base" ] && echo "$ids" | grep -qx "$id" && git cat-file -e "$base:$dir/extension.toml" 2>/dev/null; then
         was=$(git show "$base:$dir/extension.toml" | version)
         now=$(version < "$dir/extension.toml")
         [ "$was" != "$now" ] || fail "$dir: it changed, and its version is still $now"
