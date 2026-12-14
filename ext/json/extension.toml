@@ -1,5 +1,6 @@
 id      = "json"
 name    = "JSON"
 version = "0.1.0"
-about   = "JSON: coloring"
+about   = "JSON: coloring, the language server and format"
 api     = 1
+runs    = ["vscode-json-language-server", "prettier"]

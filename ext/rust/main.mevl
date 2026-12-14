@@ -1,4 +1,9 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["rust-analyzer"], mine: true})
+setting.add(setting.spec{key: "formatter", kind: "list", about: "the formatter's command line, the file read on its input, empty for none", list: ["rustfmt", "--edition", "2021"], mine: true})
+setting.add(setting.spec{key: "cargo", about: "cargo's command", text: "cargo", mine: true})
 
 language.add(language.spec{
     id: "rust",
@@ -54,4 +59,26 @@ language.add(language.spec{
         shouts: true,
         calls: true,
     },
+    roots: ["Cargo.toml"],
+    server: language.server{run: ['{server}']},
+    format: language.tool{run: ['{formatter}']},
+    build: language.tool{
+        run: ['{cargo}', "build", "--message-format=json"],
+        problems: language.reader{
+            json: true,
+            when: "reason=compiler-message",
+            file: "message.spans[is_primary=true].file_name",
+            line: "message.spans[is_primary=true].line_start",
+            column: "message.spans[is_primary=true].column_start",
+            end_line: "message.spans[is_primary=true].line_end",
+            end_column: "message.spans[is_primary=true].column_end",
+            level: "message.level",
+            message: "message.message",
+            code: "message.code.code",
+            manifest: "Cargo.toml",
+            built_when: "reason=compiler-artifact",
+            built: "executable",
+        },
+    },
+    test: language.tool{run: ['{cargo}', "test"]},
 })

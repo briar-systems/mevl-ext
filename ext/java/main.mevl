@@ -1,4 +1,7 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["jdtls"], mine: true})
 
 language.add(language.spec{
     id: "java",
@@ -29,4 +32,6 @@ language.add(language.spec{
         shouts: true,
         calls: true,
     },
+    roots: ["pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle"],
+    server: language.server{run: ['{server}']},
 })

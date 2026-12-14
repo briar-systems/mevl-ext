@@ -1,4 +1,5 @@
 use mide.language
+use mide.setting
 
 var regions: []language.region = [language.region{open: "#", class: "comment"}]
 
@@ -9,6 +10,10 @@ for prefix in ["", "r", "R", "u", "U", "b", "B", "f", "F", "br", "bR", "Br", "BR
     regions.push(language.region{open: prefix + "\"", close: "\"", escape: "\\"})
     regions.push(language.region{open: prefix + "'", close: "'", escape: "\\"})
 end
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["pyright-langserver", "--stdio"], mine: true})
+setting.add(setting.spec{key: "formatter", kind: "list", about: "the formatter's command line, the file read on its input, empty for none", list: ["ruff", "format", "--stdin-filename", '{file}', "-"], mine: true})
+setting.add(setting.spec{key: "python", about: "the interpreter's command", text: "python3", mine: true})
 
 language.add(language.spec{
     id: "python",
@@ -54,4 +59,9 @@ language.add(language.spec{
         shouts: true,
         calls: true,
     },
+    roots: ["pyproject.toml", "setup.py", "requirements.txt"],
+    server: language.server{run: ['{server}']},
+    format: language.tool{run: ['{formatter}']},
+    run: language.tool{run: ['{python}', '{file}', '{args}']},
+    test: language.tool{run: ['{python}', "-m", "pytest"]},
 })

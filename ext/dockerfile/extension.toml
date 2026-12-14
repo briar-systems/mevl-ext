@@ -1,5 +1,6 @@
 id      = "dockerfile"
 name    = "Dockerfile"
 version = "0.1.0"
-about   = "Dockerfile: coloring"
+about   = "Dockerfile: coloring and the language server"
 api     = 1
+runs    = ["docker-langserver"]

@@ -1,4 +1,9 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["lua-language-server"], mine: true})
+setting.add(setting.spec{key: "formatter", kind: "list", about: "the formatter's command line, the file read on its input, empty for none", list: ["stylua", "--stdin-filepath", '{file}', "-"], mine: true})
+setting.add(setting.spec{key: "lua", about: "the interpreter's command", text: "lua", mine: true})
 
 language.add(language.spec{
     id: "lua",
@@ -28,4 +33,8 @@ language.add(language.spec{
         leads: [language.lead{mark: "goto ", class: "attribute", blanks: true}],
         calls: true,
     },
+    roots: [".luarc.json", "stylua.toml", ".stylua.toml"],
+    server: language.server{run: ['{server}']},
+    format: language.tool{run: ['{formatter}']},
+    run: language.tool{run: ['{lua}', '{file}', '{args}']},
 })

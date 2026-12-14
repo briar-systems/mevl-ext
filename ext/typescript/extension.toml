@@ -1,5 +1,6 @@
 id      = "typescript"
 name    = "TypeScript"
 version = "0.1.0"
-about   = "TypeScript: coloring"
+about   = "TypeScript: coloring, the language server and format"
 api     = 1
+runs    = ["typescript-language-server", "prettier"]

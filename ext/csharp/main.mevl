@@ -1,4 +1,8 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["csharp-ls"], mine: true})
+setting.add(setting.spec{key: "dotnet", about: "the dotnet command", text: "dotnet", mine: true})
 
 language.add(language.spec{
     id: "csharp",
@@ -54,4 +58,11 @@ language.add(language.spec{
         capitals: true,
         calls: true,
     },
+    server: language.server{run: ['{server}']},
+    build: language.tool{
+        run: ['{dotnet}', "build", "--nologo"],
+        problems: language.reader{lines: ['{file}({line},{column}): {level} {code}: {message}']},
+    },
+    run: language.tool{run: ['{dotnet}', "run", "--", '{args}']},
+    test: language.tool{run: ['{dotnet}', "test"]},
 })

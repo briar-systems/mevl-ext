@@ -1,5 +1,6 @@
 id      = "yaml"
 name    = "YAML"
 version = "0.1.0"
-about   = "YAML: coloring"
+about   = "YAML: coloring, the language server and format"
 api     = 1
+runs    = ["yaml-language-server", "prettier"]

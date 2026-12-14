@@ -1,0 +1,34 @@
+# shapes: a small program that shows what the coloring knows
+use std.text
+use std.console
+
+var LIMIT: num = 0x10
+var ratio: num = 0.5
+
+def shape as {
+    name:  str
+    sides: num = 3
+    in:    bool    # a key named as a keyword is a name
+}
+
+fun area(s: shape, scale: num) num do
+    if s.sides < 3 do
+        fail "no such shape: {s.name}"
+    end
+    or s.sides == 4 do
+        ret scale * scale
+    end
+    ret scale * scale / 2
+end
+
+var all: []shape = [shape{name: "square", sides: 4}, shape{name: 'raw {text}', in: true}]
+for one in all do
+    var found: any = text.find(one.name, "a")
+    if found == nil and not one.in do
+        cnt
+    end
+    if one is shape do
+        ratio = ratio * 2
+    end
+    console.print("{one.name}: {area(one, LIMIT)}\n")
+end

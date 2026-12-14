@@ -1,5 +1,6 @@
 id      = "javascript"
 name    = "JavaScript"
 version = "0.1.0"
-about   = "JavaScript: coloring"
+about   = "JavaScript: coloring, the language server, run and format"
 api     = 1
+runs    = ["typescript-language-server", "prettier", "node"]

@@ -1,5 +1,6 @@
 id      = "lua"
 name    = "Lua"
 version = "0.1.0"
-about   = "Lua: coloring"
+about   = "Lua: coloring, the language server, run and format"
 api     = 1
+runs    = ["lua-language-server", "stylua", "lua"]

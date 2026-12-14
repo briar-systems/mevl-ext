@@ -1,0 +1,70 @@
+# shapes: a small program that shows what the coloring knows
+############################################################
+use std.text
+kkk    .
+use std.console
+kkk    .
+
+
+var LIMIT: num = 0x10
+kkk      . ttt . nnnn
+var ratio: num = 0.5
+kkk      . ttt . nnn
+
+
+def shape as {
+kkk ttttt kk .
+    name:  str
+        .  ttt
+    sides: num = 3
+         . ttt . n
+    in:    bool    # a key named as a keyword is a name
+      .    tttt    ####################################
+}
+.
+
+
+fun area(s: shape, scale: num) num do
+kkk ffff. .      .      . ttt. ttt kk
+    if s.sides < 3 do
+    kk  .      . n kk
+        fail "no such shape: {s.name}"
+        kkkk sssssssssssssssssssssssss
+    end
+    kkk
+    or s.sides == 4 do
+    kk  .      .. n kk
+        ret scale * scale
+        kkk       .
+    end
+    kkk
+    ret scale * scale / 2
+    kkk       .       . n
+end
+kkk
+
+
+var all: []shape = [shape{name: "square", sides: 4}, shape{name: 'raw {text}', in: true}]
+kkk    . ..      . .     .    . ssssssss.      . n..      .    . ssssssssssss.   . cccc..
+for one in all do
+kkk     kk     kk
+    var found: any = text.find(one.name, "a")
+    kkk      . ttt .     .ffff.   .    . sss.
+    if found == nil and not one.in do
+    kk       .. ccc kkk kkk    .   kk
+        cnt
+        kkk
+    end
+    kkk
+    if one is shape do
+    kk     kk       kk
+        ratio = ratio * 2
+              .       . n
+    end
+    kkk
+    console.print("{one.name}: {area(one, LIMIT)}\n")
+           .fffff.ssssssssssssssssssssssssssssssssss.
+end
+kkk
+
+

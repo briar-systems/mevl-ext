@@ -1,5 +1,6 @@
 id      = "python"
 name    = "Python"
 version = "0.1.0"
-about   = "Python: coloring"
+about   = "Python: coloring, the language server, run, test and format"
 api     = 1
+runs    = ["pyright-langserver", "ruff", "python3"]

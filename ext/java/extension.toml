@@ -1,5 +1,6 @@
 id      = "java"
 name    = "Java"
 version = "0.1.0"
-about   = "Java: coloring"
+about   = "Java: coloring and the language server"
 api     = 1
+runs    = ["jdtls"]

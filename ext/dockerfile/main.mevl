@@ -1,4 +1,7 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["docker-langserver", "--stdio"], mine: true})
 
 language.add(language.spec{
     id: "dockerfile",
@@ -27,4 +30,5 @@ language.add(language.spec{
         # the instruction an ONBUILD holds
         leads: [language.lead{mark: "ONBUILD ", class: "keyword", blanks: true}],
     },
+    server: language.server{run: ['{server}']},
 })

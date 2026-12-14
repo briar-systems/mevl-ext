@@ -1,5 +1,6 @@
 id      = "sql"
 name    = "SQL"
 version = "0.1.0"
-about   = "SQL: coloring"
+about   = "SQL: coloring and format"
 api     = 1
+runs    = ["sqlfluff"]

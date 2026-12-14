@@ -1,5 +1,6 @@
 id      = "html"
 name    = "HTML"
 version = "0.1.0"
-about   = "HTML: coloring"
+about   = "HTML: coloring, the language server and format"
 api     = 1
+runs    = ["vscode-html-language-server", "prettier"]

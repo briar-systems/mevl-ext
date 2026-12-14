@@ -1,5 +1,6 @@
 id      = "fish"
 name    = "Fish"
 version = "0.1.0"
-about   = "Fish: coloring"
+about   = "Fish: coloring, the language server, run and format"
 api     = 1
+runs    = ["fish-lsp", "fish_indent", "fish"]

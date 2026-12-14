@@ -1,4 +1,8 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["zls"], mine: true})
+setting.add(setting.spec{key: "zig", about: "the zig command", text: "zig", mine: true})
 
 language.add(language.spec{
     id: "zig",
@@ -37,4 +41,13 @@ language.add(language.spec{
         capitals: true,
         calls: true,
     },
+    roots: ["build.zig"],
+    server: language.server{run: ['{server}']},
+    build: language.tool{
+        run: ['{zig}', "build"],
+        problems: language.reader{lines: ['{file}:{line}:{column}: {level}: {message}']},
+    },
+    run: language.tool{run: ['{zig}', "build", "run", "--", '{args}']},
+    test: language.tool{run: ['{zig}', "build", "test"]},
+    format: language.tool{run: ['{zig}', "fmt", "--stdin"]},
 })

@@ -1,5 +1,6 @@
 id      = "css"
 name    = "CSS"
 version = "0.1.0"
-about   = "CSS: coloring"
+about   = "CSS: coloring, the language server and format"
 api     = 1
+runs    = ["vscode-css-language-server", "prettier"]

@@ -1,4 +1,5 @@
 use mide.language
+use mide.setting
 
 var regions: []language.region = [
     language.region{open: "#", class: "comment"},
@@ -15,6 +16,9 @@ for kind in ["w", "W", "i", "I", "q", "Q"] do
     regions.push(language.region{open: "%" + kind + "(", close: ")", escape: "\\", lines: true})
     regions.push(language.region{open: "%" + kind + '{', close: "}", escape: "\\", lines: true})
 end
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["ruby-lsp"], mine: true})
+setting.add(setting.spec{key: "ruby", about: "the interpreter's command", text: "ruby", mine: true})
 
 language.add(language.spec{
     id: "ruby",
@@ -74,4 +78,7 @@ language.add(language.spec{
         shouts: true,
         calls: true,
     },
+    roots: ["Gemfile"],
+    server: language.server{run: ['{server}']},
+    run: language.tool{run: ['{ruby}', '{file}', '{args}']},
 })

@@ -1,5 +1,6 @@
 id      = "c"
 name    = "C"
 version = "0.1.0"
-about   = "C: coloring"
+about   = "C: coloring, the language server and format"
 api     = 1
+runs    = ["clangd", "clang-format"]

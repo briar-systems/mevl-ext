@@ -1,5 +1,6 @@
 id      = "zig"
 name    = "Zig"
 version = "0.1.0"
-about   = "Zig: coloring"
+about   = "Zig: coloring, the language server, build, run, test and format"
 api     = 1
+runs    = ["zls", "zig"]

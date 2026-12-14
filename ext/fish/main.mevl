@@ -1,4 +1,9 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["fish-lsp", "start"], mine: true})
+setting.add(setting.spec{key: "formatter", kind: "list", about: "the formatter's command line, the file read on its input, empty for none", list: ["fish_indent"], mine: true})
+setting.add(setting.spec{key: "fish", about: "the shell that runs a file", text: "fish", mine: true})
 
 language.add(language.spec{
     id: "fish",
@@ -32,4 +37,7 @@ language.add(language.spec{
         extra: "-",
         shouts: true,
     },
+    server: language.server{run: ['{server}']},
+    format: language.tool{run: ['{formatter}']},
+    run: language.tool{run: ['{fish}', '{file}', '{args}']},
 })

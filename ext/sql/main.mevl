@@ -1,4 +1,7 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "formatter", kind: "list", about: "the formatter's command line, the file read on its input, empty for none", list: ["sqlfluff", "format", "-"], mine: true})
 
 language.add(language.spec{
     id: "sql",
@@ -62,4 +65,5 @@ language.add(language.spec{
         leads: [language.lead{mark: "."}],
         fold: true,
     },
+    format: language.tool{run: ['{formatter}']},
 })

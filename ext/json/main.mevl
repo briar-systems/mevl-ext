@@ -1,4 +1,8 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["vscode-json-language-server", "--stdio"], mine: true})
+setting.add(setting.spec{key: "formatter", kind: "list", about: "the formatter's command line, the file read on its input, empty for none", list: ["prettier", "--stdin-filepath", '{file}'], mine: true})
 
 language.add(language.spec{
     id: "json",
@@ -13,4 +17,6 @@ language.add(language.spec{
             language.region{open: "'", close: "'", escape: "\\"},
         ],
     },
+    server: language.server{run: ['{server}']},
+    format: language.tool{run: ['{formatter}']},
 })

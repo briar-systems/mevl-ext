@@ -1,4 +1,8 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["phpactor", "language-server"], mine: true})
+setting.add(setting.spec{key: "php", about: "the interpreter's command", text: "php", mine: true})
 
 language.add(language.spec{
     id: "php",
@@ -59,4 +63,7 @@ language.add(language.spec{
         shouts: true,
         calls: true,
     },
+    roots: ["composer.json"],
+    server: language.server{run: ['{server}']},
+    run: language.tool{run: ['{php}', '{file}', '{args}']},
 })

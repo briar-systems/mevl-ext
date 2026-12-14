@@ -1,4 +1,8 @@
 use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "server", kind: "list", about: "the language server's command line, empty for none", list: ["clangd"], mine: true})
+setting.add(setting.spec{key: "formatter", kind: "list", about: "the formatter's command line, the file read on its input, empty for none", list: ["clang-format", '--assume-filename={file}'], mine: true})
 
 language.add(language.spec{
     id: "c",
@@ -63,4 +67,7 @@ language.add(language.spec{
         shouts: true,
         calls: true,
     },
+    roots: ["compile_commands.json", "compile_flags.txt", ".clangd", "CMakeLists.txt", "meson.build", "Makefile"],
+    server: language.server{run: ['{server}']},
+    format: language.tool{run: ['{formatter}']},
 })

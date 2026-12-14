@@ -1,5 +1,6 @@
 id      = "ruby"
 name    = "Ruby"
 version = "0.1.0"
-about   = "Ruby: coloring"
+about   = "Ruby: coloring, the language server and run"
 api     = 1
+runs    = ["ruby-lsp", "ruby"]

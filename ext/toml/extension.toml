@@ -1,5 +1,6 @@
 id      = "toml"
 name    = "TOML"
 version = "0.1.0"
-about   = "TOML: coloring"
+about   = "TOML: coloring, the language server and format"
 api     = 1
+runs    = ["taplo"]
