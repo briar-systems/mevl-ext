@@ -1,0 +1,55 @@
+use mide.language
+use mide.setting
+
+setting.add(setting.spec{key: "compiler", about: "the compiler's command", text: "mach", mine: true})
+setting.add(setting.spec{key: "target", about: "the target built and run, empty for the manifest's default"})
+setting.add(setting.spec{key: "profile", about: "the profile built and run, empty for the manifest's default"})
+setting.add(setting.spec{key: "artifact", about: "the artifact built and run, empty for the manifest's default"})
+
+# what chooses the target, profile and artifact, each left out when its setting is empty
+var which: []any = [["-t", '{target}'], ["-p", '{profile}'], ["-a", '{artifact}']]
+
+language.add(language.spec{
+    id: "mach",
+    name: "Mach",
+    files: [".mach"],
+    comment: "#",
+    roots: ["mach.toml"],
+    syntax: language.syntax{
+        keywords: ["use", "fwd", "pub", "val", "var", "def", "rec", "uni", "tag", "fun", "ext", "test", "if", "or", "for", "brk", "cnt", "ret", "fin", "sel", "asm"],
+        types: ["u1", "u8", "u16", "u32", "u64", "u128", "u256", "u512", "i8", "i16", "i32", "i64", "i128", "i256", "i512", "f16", "f32", "f64", "ptr", "bool", "usize", "isize", "char", "str"],
+        constants: ["nil", "true", "false"],
+        regions: [
+            language.region{open: "#[", close: "]", class: "attribute"},
+            language.region{open: "#", class: "comment"},
+            language.region{open: "\\\\", class: "string"},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'", escape: "\\"},
+        ],
+        marks: [language.mark{lead: "$", class: "comptime"}],
+        capitals: true,
+        shouts: true,
+        calls: true,
+    },
+    server: language.server{run: ['{compiler}', "lsp"]},
+    build: language.tool{
+        run: ['{compiler}', "build", ".", "--report", "json", which[1], which[2], which[3]],
+        problems: language.reader{
+            json: true,
+            when: "record=diagnostic",
+            file: "primary.file",
+            line: "primary.line",
+            column: "primary.column",
+            end_line: "primary.end_line",
+            end_column: "primary.end_column",
+            level: "severity",
+            message: "message",
+            code: "code",
+            help: "help",
+            manifest: "mach.toml",
+            built_when: "record=summary",
+            built: "built[0].out",
+        },
+    },
+    test: language.tool{run: ['{compiler}', "test", ".", which[1], which[2], which[3]]},
+})

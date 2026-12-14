@@ -1,0 +1,5 @@
+id      = "java"
+name    = "Java"
+version = "0.1.0"
+about   = "Java: coloring"
+api     = 1

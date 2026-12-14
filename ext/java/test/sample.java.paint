@@ -1,0 +1,138 @@
+package dev.example.shapes;
+kkkkkkk    .       .      .
+
+
+import java.util.ArrayList;
+kkkkkk     .    .ttttttttt.
+import java.util.List;
+kkkkkk     .    .tttt.
+import java.util.Map;
+kkkkkk     .    .ttt.
+import java.util.function.Function;
+kkkkkk     .    .        .tttttttt.
+
+
+/**
+###
+ * Shapes and their areas.
+##########################
+ * A doc comment over lines, with a {@code tag}.
+################################################
+ */
+###
+public final class Shapes {
+kkkkkk kkkkk kkkkk tttttt .
+    public static final int MAX_SHAPES = 1_000_000;
+    kkkkkk kkkkkk kkkkk ttt cccccccccc . nnnnnnnnn.
+    private static final long MASK = 0xFFFF_FFFFL | 0b1010_1010 | 017;
+    kkkkkkk kkkkkk kkkkk tttt cccc . nnnnnnnnnnnn . nnnnnnnnnnn . nnn.
+    private static final double EPSILON = 1.5e-3 + 2.0f + 1e10d;
+    kkkkkkk kkkkkk kkkkk tttttt ccccccc . nnnnnn . nnnn . nnnnn.
+    private static final char[] QUOTES = { 'a', '\n', '\'', '\\', '"', '\u0041' };
+    kkkkkkk kkkkkk kkkkk tttt.. cccccc . . sss. ssss. ssss. ssss. sss. ssssssss ..
+
+
+    static final String USAGE = """
+    kkkkkk kkkkk tttttt ccccc . sss
+        usage: shapes [options]
+sssssssssssssssssssssssssssssss
+          -n "count"   how many \
+sssssssssssssssssssssssssssssssss
+        // not a comment
+ssssssssssssssssssssssss
+        """;
+sssssssssss.
+
+
+    @FunctionalInterface
+    aaaaaaaaaaaaaaaaaaaa
+    public interface Visitor<R> {
+    kkkkkk kkkkkkkkk ttttttt.t. .
+        R visit(Shape shape);
+        t fffff.ttttt      ..
+    }
+    .
+
+
+    public sealed interface Shape permits Circle, Square {}
+    kkkkkk kkkkkk kkkkkkkkk ttttt kkkkkkk tttttt. tttttt ..
+    public record Circle(double radius) implements Shape {}
+    kkkkkk        tttttt.tttttt       . kkkkkkkkkk ttttt ..
+    public record Square(double side) implements Shape {}
+    kkkkkk        tttttt.tttttt     . kkkkkkkkkk ttttt ..
+
+
+    @Retention(RetentionPolicy.RUNTIME)
+    aaaaaaaaaa.ttttttttttttttt.ccccccc.
+    public @interface Unit { String value() default "cm"; }
+    kkkkkk aaaaaaaaaa tttt . tttttt fffff.. kkkkkkk ssss. .
+
+
+    private final List<Shape> shapes = new ArrayList<>();
+    kkkkkkk kkkkk tttt.ttttt.        . kkk ttttttttt.....
+    private volatile boolean dirty; // set on every add
+    kkkkkkk kkkkkkkk ttttttt      . ###################
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    aaaaaaaaaaaaaaaaa..sssssssssss. ssssssssss..
+    public <T extends Shape> T add(T shape) {
+    kkkkkk .t kkkkkkk ttttt. t fff.t      . .
+        if (shapes.size() >= MAX_SHAPES) throw new IllegalStateException("full: " + shapes.size());
+        kk .      .ffff.. .. cccccccccc. kkkkk kkk ttttttttttttttttttttt.ssssssss .       .ffff....
+        shapes.add(shape);
+              .fff.     ..
+        dirty = true;
+              . cccc.
+        return shape;
+        kkkkkk      .
+    }
+    .
+
+
+    @Override
+    aaaaaaaaa
+    public String toString() {
+    kkkkkk tttttt ffffffff.. .
+        var out = new StringBuilder("shapes \"all\":");
+        kkk     . kkk ttttttttttttt.sssssssssssssssss..
+        for (Shape s : shapes) out.append(' ').append(area(s));
+        kkk .ttttt   .       .    .ffffff.sss..ffffff.ffff. ...
+        return out.toString();
+        kkkkkk    .ffffffff...
+    }
+    .
+
+
+    static double area(Shape shape) {
+    kkkkkk tttttt ffff.ttttt      . .
+        return switch (shape) {
+        kkkkkk kkkkkk .     . .
+            case Circle c when c.radius() > 0 -> Math.PI * c.radius() * c.radius();
+            kkkk tttttt         .ffffff.. . n .. tttt.cc .  .ffffff.. .  .ffffff...
+            case Circle c -> 0;
+            kkkk tttttt   .. n.
+            case Square s -> { double side = s.side(); yield side * side; }
+            kkkk tttttt   .. . tttttt      .  .ffff... kkkkk      .     . .
+        };
+        ..
+    }
+    .
+
+
+    public static void main(String[] args) throws Exception {
+    kkkkkk kkkkkk tttt ffff.tttttt..     . kkkkkk ttttttttt .
+        Function<Shape, Double> f = Shapes::area;
+        tttttttt.ttttt. tttttt.   . tttttt..    .
+        Map<String, Integer> counts = Map.of("circle", 1, "square", 2);
+        ttt.tttttt. ttttttt.        . ttt.ff.ssssssss. n. ssssssss. n..
+        int n = args.length > 0 ? Integer.parseInt(args[0]) : (int) (MASK >>> 28);
+        ttt   .     .       . n . ttttttt.ffffffff.    .n.. . .ttt. .cccc ... nn..
+        /* inline */ System.out.printf("%d %s %.2f%n", n, counts, f.apply(new Circle(1.5)));
+        ############ tttttt.   .ffffff.ssssssssssssss.  .       .  .fffff.kkk tttttt.nnn....
+    }
+    .
+}
+.
+
+

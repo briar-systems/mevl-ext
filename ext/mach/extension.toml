@@ -1,0 +1,6 @@
+id      = "mach"
+name    = "Mach"
+version = "0.1.0"
+about   = "Mach: coloring, the language server, build, run, test and debug"
+api     = 1
+runs    = ["mach"]

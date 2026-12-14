@@ -1,0 +1,55 @@
+use mide.language
+
+language.add(language.spec{
+    id: "rust",
+    name: "Rust",
+    files: [".rs"],
+    comment: "//",
+    syntax: language.syntax{
+        keywords: [
+            "as", "async", "await", "break", "const", "continue", "crate", "dyn", "else", "enum", "extern", "fn", "for",
+            "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref", "return", "self", "static",
+            "struct", "super", "trait", "type", "unsafe", "use", "where", "while",
+            "abstract", "become", "box", "do", "final", "gen", "macro", "override", "priv", "try", "typeof", "unsized",
+            "virtual", "yield",
+        ],
+        types: [
+            "bool", "char", "str", "u8", "u16", "u32", "u64", "u128", "usize", "i8", "i16", "i32", "i64", "i128", "isize",
+            "f16", "f32", "f64", "f128", "Self",
+        ],
+        constants: ["true", "false"],
+        others: [language.words{class: "comptime", words: ["macro_rules"]}],
+        regions: [
+            language.region{open: "/*", close: "*/", class: "comment", lines: true, nest: true},
+            language.region{open: "//", class: "comment"},
+            language.region{open: "\"", close: "\"", escape: "\\", lines: true},
+            language.region{open: "b\"", close: "\"", escape: "\\", lines: true},
+            language.region{open: "c\"", close: "\"", escape: "\\", lines: true},
+            language.region{open: "r%\"", close: "\"%", level: "#", lines: true},
+            language.region{open: "br%\"", close: "\"%", level: "#", lines: true},
+            language.region{open: "cr%\"", close: "\"%", level: "#", lines: true},
+            # a character is one byte or an escape. anything longer between two ' is lifetimes
+            language.region{open: "'\\'", close: "'", most: 1},
+            language.region{open: "'\\", close: "'", most: 9},
+            language.region{open: "'", close: "'", most: 1},
+            language.region{open: "b'", close: "'", escape: "\\", most: 4},
+        ],
+        marks: [
+            language.mark{lead: "#!["},
+            language.mark{lead: "#["},
+            language.mark{lead: "'"},
+            language.mark{lead: "$", class: "comptime"},
+            # a raw name is no keyword
+            language.mark{lead: "r#", class: "plain"},
+        ],
+        follows: [
+            language.follow{mark: "!(", class: "comptime"},
+            language.follow{mark: "![", class: "comptime"},
+            language.follow{mark: "!\{", class: "comptime"},
+            language.follow{mark: "! \{", class: "comptime"},
+        ],
+        capitals: true,
+        shouts: true,
+        calls: true,
+    },
+})

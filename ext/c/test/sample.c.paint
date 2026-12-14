@@ -1,0 +1,126 @@
+/* ring.c: a fixed ring of samples
+##################################
+ * with a block comment over lines */
+#####################################
+#include <stdint.h>
+$$$$$$$$ .      . .
+#include <stdio.h>
+$$$$$$$$ .     . .
+#include "ring.h"
+$$$$$$$$ ssssssss
+
+
+#define RING_CAP 64u
+$$$$$$$ cccccccc nnn
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+$$$$$$$ ccc. .  . .. . . . . . . . . . ..
+#define LOG(fmt, ...) fprintf(stderr, fmt __VA_OPT__(,) __VA_ARGS__)
+$$$$$$$ ccc.   . .... fffffff.      .     $$$$$$$$$$... $$$$$$$$$$$.
+#if defined(__GNUC__) && !defined(RING_NO_INLINE)
+$$$ $$$$$$$.        . .. .$$$$$$$.cccccccccccccc.
+#  define RING_INLINE static inline
+.         ccccccccccc kkkkkk kkkkkk
+#elif __has_include(<stdalign.h>)
+$$$$$ $$$$$$$$$$$$$..        . ..
+#warning no inline here, the ring's push will be a call
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+#else
+$$$$$
+#error this compiler isn't one we know
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+#endif
+$$$$$$
+
+
+typedef struct ring {
+kkkkkkk kkkkkk      .
+    uint32_t head, tail;
+    tttttttt     .     .
+    double   data[RING_CAP]; // newest at head
+    tttttt       .cccccccc.. #################
+} ring_t;
+.       .
+
+
+enum mode { MODE_OFF = 0, MODE_ON = 0x1F, MODE_MASK = 0b1010'1010 };
+kkkk      . cccccccc . n. ccccccc . nnnn. ccccccccc . nnnnnn.nnnn ..
+
+
+static const char *names[] = { "off", "on \"hot\"", u8"caf\xc3\xa9", L"wide" };
+kkkkkk kkkkk tttt .     .. . . sssss. ssssssssssss. sssssssssssssss. sssssss ..
+static const wchar_t wide = L'\x3b1';
+kkkkkk kkkkk ttttttt      . ssssssss.
+static const char16_t *utf16 = u"sixteen", bom = u'\xFEFF';
+kkkkkk kkkkk tttttttt .      . ssssssssss.     . sssssssss.
+static const char32_t *utf32 = U"thirty-two", face = U'\U0001F600', dash = u8'-';
+kkkkkk kkkkk tttttttt .      . sssssssssssss.      . sssssssssssss.      . sssss.
+constexpr size_t big = 1'000'000;
+kkkkkkkkk tttttt     . n.nnn.nnn.
+_Static_assert(sizeof(uint64_t) == 8, "u64 is 8 bytes");
+kkkkkkkkkkkkkk.kkkkkk.tttttttt. .. n. ssssssssssssssss..
+
+
+[[nodiscard]] static bool ring_push(ring_t *r, double v)
+aaaaaaaaaaa.. kkkkkk tttt fffffffff.       . . tttttt  .
+{
+.
+    if (r == NULL || r->head - r->tail >= RING_CAP) return false;
+    kk .  .. cccc ..  ..     .  ..     .. cccccccc. kkkkkk ccccc.
+    r->data[r->head++ % RING_CAP] = v;
+     ..    . ..    .. . cccccccc. .  .
+    return true;
+    kkkkkk cccc.
+}
+.
+
+
+static int classify(int c)
+kkkkkk ttt ffffffff.ttt  .
+{
+.
+    switch (c) {
+    kkkkkk . . .
+    case 'a': case '\n': case '\'': case '\\': return 1;
+    kkkk sss. kkkk ssss. kkkk ssss. kkkk ssss. kkkkkk n.
+    case '\x7f': case '\0': return 2;
+    kkkk ssssss. kkkk ssss. kkkkkk n.
+    default: goto out;
+    kkkkkkk. kkkk    .
+    }
+    .
+out:
+   .
+    return c == '"' ? 3 : 0;
+    kkkkkk   .. sss . n . n.
+}
+.
+
+
+int main(int argc, char **argv)
+ttt ffff.ttt     . tttt ..    .
+{
+.
+    ring_t r = { .head = 0, .tail = 0 };
+             . . .     . n. .     . n ..
+    float f = 1.5e-3f + 0x1p-3 + 2.0f;
+    ttttt   . nnnnnnn . nnnn.n . nnnn.
+    unsigned long long n = 0xFFFFFFFFull + 077 + 42UL;
+    tttttttt tttt tttt   . nnnnnnnnnnnnn . nnn . nnnn.
+    FILE *out = argc > 1 ? fopen(argv[1], "w") : stdout;
+    tttt .    .      . n . fffff.    .n.. sss. .       .
+    for (size_t i = 0; i < MAX(big, RING_CAP); i++) {
+    kkk .tttttt   . n.   . ccc.   . cccccccc..  ... .
+        if (!ring_push(&r, (double)i * f)) break;
+        kk ..fffffffff.. . .tttttt.  .  .. kkkkk.
+    }
+    .
+    fprintf(out, "%s:%d %s: %u of %llu\n", __FILE__, __LINE__, names[MODE_ON != 0], r.head, n);
+    fffffff.   . ssssssssssssssssssssssss. cccccccc. cccccccc.      .ccccccc .. n..  .    .  ..
+    /* closed */ fclose(out);
+    ############ ffffff.   ..
+    return 0;
+    kkkkkk n.
+}
+.
+
+

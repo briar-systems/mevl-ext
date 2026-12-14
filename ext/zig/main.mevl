@@ -1,0 +1,38 @@
+use mide.language
+
+language.add(language.spec{
+    id: "zig",
+    name: "Zig",
+    files: [".zig", ".zon"],
+    comment: "//",
+    syntax: language.syntax{
+        keywords: [
+            "addrspace", "align", "allowzero", "and", "anyframe", "anytype", "asm", "async", "await", "break", "callconv",
+            "catch", "comptime", "const", "continue", "defer", "else", "enum", "errdefer", "error", "export", "extern",
+            "fn", "for", "if", "inline", "linksection", "noalias", "noinline", "nosuspend", "opaque", "or", "orelse",
+            "packed", "pub", "resume", "return", "struct", "suspend", "switch", "test", "threadlocal", "try", "union",
+            "unreachable", "usingnamespace", "var", "volatile", "while",
+        ],
+        # an integer may have any width. these are the usual ones and those under a byte
+        types: [
+            "i8", "i16", "i32", "i64", "i128", "isize", "u8", "u16", "u32", "u64", "u128", "usize",
+            "u1", "u2", "u3", "u4", "u5", "u6", "u7", "u21",
+            "f16", "f32", "f64", "f80", "f128", "bool", "void", "noreturn", "type", "anyerror", "anyopaque",
+            "comptime_int", "comptime_float",
+            "c_char", "c_short", "c_ushort", "c_int", "c_uint", "c_long", "c_ulong", "c_longlong", "c_ulonglong",
+            "c_longdouble",
+        ],
+        constants: ["true", "false", "null", "undefined"],
+        regions: [
+            language.region{open: "//", class: "comment"},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'", escape: "\\"},
+            language.region{open: '\\'},
+            # a name written as text
+            language.region{open: "@\"", close: "\"", class: "plain", escape: "\\"},
+        ],
+        marks: [language.mark{lead: "@", class: "comptime"}],
+        capitals: true,
+        calls: true,
+    },
+})

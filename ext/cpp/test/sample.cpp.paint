@@ -1,0 +1,134 @@
+// cache.cpp: a small keyed cache
+#################################
+#include <concepts>
+$$$$$$$$ .        .
+#include <string>
+$$$$$$$$ .      .
+#include <unordered_map>
+$$$$$$$$ .             .
+#include "cache.hpp"
+$$$$$$$$ sssssssssss
+
+
+#define CACHE_LIMIT 1'000'000
+$$$$$$$ ccccccccccc n.nnn.nnn
+#if !defined(NDEBUG) && __cplusplus >= 202302L
+$$$ .$$$$$$$.cccccc. .. $$$$$$$$$$$ .. nnnnnnn
+#define TRACE(msg) std::println(stderr, "{}:{} {}", __FILE__, __LINE__, msg)
+$$$$$$$ fffff.   .    ..fffffff.      . ssssssssss. cccccccc. cccccccc.    .
+#elif __has_include(<format>)
+$$$$$ $$$$$$$$$$$$$..      ..
+#warning tracing is off, std::println isn't here
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+#else
+$$$$$
+#error this file needs C++23, don't build it without
+$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
+#endif
+$$$$$$
+
+
+/* a block comment
+##################
+   over two lines */
+####################
+namespace cache {
+kkkkkkkkk       .
+
+
+template <typename K>
+kkkkkkkk .kkkkkkkk t.
+concept Key = std::copyable<K> && requires(K k) { std::hash<K>{}(k); };
+kkkkkkk ttt .    ..        .t. .. kkkkkkkk.t  . .    ..    .t.... .. ..
+
+
+enum class Policy : std::uint8_t { Lru, Fifo = 0x1F, Mask = 0b1010'1010 };
+kkkk kkkkk tttttt .    ..ttttttt . ttt. tttt . nnnn. tttt . nnnnnn.nnnn ..
+
+
+template <Key K, typename V = std::string>
+kkkkkkkk .ttt t. kkkkkkkk t .    ..      .
+class Cache final : public Store<K, V> {
+kkkkk ttttt kkkkk . kkkkkk ttttt.t. t. .
+public:
+kkkkkk.
+    explicit Cache(std::size_t limit = CACHE_LIMIT) noexcept : limit_(limit) {}
+    kkkkkkkk fffff.   ..tttttt       . ccccccccccc. kkkkkkkk . ffffff.     . ..
+    ~Cache() override = default;
+    .fffff.. kkkkkkkk . kkkkkkk.
+
+
+    [[nodiscard]] constexpr auto size() const -> std::size_t { return items_.size(); }
+    aaaaaaaaaaa.. kkkkkkkkk kkkk ffff.. kkkkk ..    ..tttttt . kkkkkk       .ffff... .
+
+
+    V* Find(const K& key) {
+    t. ffff.kkkkk t.    . .
+        if (auto it = items_.find(key); it != items_.end()) [[likely]] return &it->second;
+        kk .kkkk    .       .ffff.   ..    ..       .fff... aaaaaaaa.. kkkkkk .  ..      .
+        return nullptr;
+        kkkkkk ccccccc.
+    }
+    .
+
+
+private:
+kkkkkkk.
+    std::size_t limit_;
+       ..tttttt       .
+    std::unordered_map<K, V> items_;
+       ..             .t. t.       .
+};
+..
+
+
+static const char* kUsage = R"(usage: cache [options]
+kkkkkk kkkkk tttt.        . sssssssssssssssssssssssss
+  -n "count"   how many (default 10)
+ssssssssssssssssssssssssssssssssssss
+)";
+ss.
+static const auto kPattern = LR"(\d+\.\d+)";
+kkkkkk kkkkk kkkk          . ssssssssssssss.
+static const wchar_t kTab = L'\t';
+kkkkkk kkkkk ttttttt      . sssss.
+static const auto kWide = std::tuple{L"wide", u"sixteen", U"thirty-two", u'x', U'\U0001F600', u8'-'};
+kkkkkk kkkkk kkkk       .    ..     .sssssss. ssssssssss. sssssssssssss. ssss. sssssssssssss. sssss..
+static const auto kRaws = std::tuple{u8R"(a "b")", uR"(c)", UR"(d)"};
+kkkkkk kkkkk kkkk       .    ..     .ssssssssssss. sssssss. sssssss..
+static const char8_t* kName = u8"caf\xc3\xa9";
+kkkkkk kkkkk ttttttt.       . sssssssssssssss.
+
+
+bool IsSpace(char c) { return c == ' ' || c == '\t' || c == '\'' || c == '\\' || c == '\x0b'; }
+tttt fffffff.tttt  . . kkkkkk   .. sss ..   .. ssss ..   .. ssss ..   .. ssss ..   .. ssssss. .
+
+
+} // namespace cache
+. ##################
+
+
+int main(int argc, char** argv) {
+ttt ffff.ttt     . tttt..     . .
+    using namespace std::literals;
+    kkkkk kkkkkkkkk    ..        .
+    cache::Cache<int> c{64uz};
+         ..ttttt.ttt.  .nnnn..
+    auto scale = 1.5e-3f * 0xFFull + 2.0 + 1'024;
+    kkkk       . nnnnnnn . nnnnnnn . nnn . n.nnn.
+    auto name = "label"s + std::string(1, '"');
+    kkkk      . sssssss  .    ..ffffff.n. sss..
+    auto twice = [&c, scale](int x) mutable -> double { return x * scale * 2; };
+    kkkk       . .. .      ..ttt  . kkkkkkk .. tttttt . kkkkkk   .       . n. ..
+    for (int i = 0; i < argc; ++i) {
+    kkk .ttt   . n.   .     . .. . .
+        if (auto* v = c.Find(i); v != nullptr && not v->empty()) TRACE(*v);
+        kk .kkkk.   .  .ffff. ..   .. ccccccc .. kkk  ..fffff... fffff.. ..
+    }
+    .
+    throw std::runtime_error(name + cache::kUsage);
+    kkkkk    ..fffffffffffff.     .      ..      ..
+}
+.
+
+

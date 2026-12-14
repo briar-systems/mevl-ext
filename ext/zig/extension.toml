@@ -1,0 +1,5 @@
+id      = "zig"
+name    = "Zig"
+version = "0.1.0"
+about   = "Zig: coloring"
+api     = 1

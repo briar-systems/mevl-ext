@@ -1,0 +1,30 @@
+use mide.language
+
+language.add(language.spec{
+    id: "java",
+    name: "Java",
+    files: [".java"],
+    comment: "//",
+    syntax: language.syntax{
+        keywords: [
+            "abstract", "assert", "break", "case", "catch", "class", "const", "continue", "default", "do", "else", "enum",
+            "extends", "final", "finally", "for", "goto", "if", "implements", "import", "instanceof", "interface", "native",
+            "new", "package", "private", "protected", "public", "return", "static", "strictfp", "super", "switch",
+            "synchronized", "this", "throw", "throws", "transient", "try", "volatile", "while",
+            "var", "yield", "sealed", "permits",
+        ],
+        types: ["boolean", "byte", "char", "short", "int", "long", "float", "double", "void"],
+        constants: ["true", "false", "null"],
+        regions: [
+            language.region{open: "/*", close: "*/", class: "comment", lines: true},
+            language.region{open: "//", class: "comment"},
+            language.region{open: "\"\"\"", close: "\"\"\"", escape: "\\", lines: true},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "'", close: "'", escape: "\\"},
+        ],
+        marks: [language.mark{lead: "@"}],
+        capitals: true,
+        shouts: true,
+        calls: true,
+    },
+})

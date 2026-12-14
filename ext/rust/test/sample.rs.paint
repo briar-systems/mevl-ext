@@ -1,0 +1,148 @@
+//! lexer.rs: split a line into tokens
+######################################
+#![allow(dead_code)]
+aaaaaaaa.         ..
+/* a block comment /* with one inside it */
+###########################################
+   that still runs on here */
+#############################
+use std::collections::HashMap;
+kkk    ..           ..ttttttt.
+use std::fmt::{self, Display};
+kkk    ..   ...kkkk. ttttttt..
+
+
+const MAX_DEPTH: usize = 1_000;
+kkkkk ccccccccc. ttttt . nnnnn.
+static GREETING: &str = "hello \"world\" \
+kkkkkk cccccccc. .ttt . ssssssssssssssssss
+    on a second line";
+sssssssssssssssssssss.
+const MASK: u32 = 0xFF_u32 | 0b1010_1010 | 0o17;
+kkkkk cccc. ttt . nnnnnnnn . nnnnnnnnnnn . nnnn.
+
+
+macro_rules! square {
+$$$$$$$$$$$.        .
+    ($x:expr) => { $x * $x };
+    .$$.    . .. . $$ . $$ ..
+}
+.
+
+
+thread_local! {
+$$$$$$$$$$$$. .
+    static DEPTH: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    kkkkkk ccccc.    ..    ..tttt.ttttt. . kkkkk .    ..    ..tttt..fff.n. ..
+}
+.
+
+
+#[derive(Debug, Clone, PartialEq)]
+aaaaaaaa.ttttt. ttttt. ttttttttt..
+pub enum Token<'a> {
+kkk kkkk ttttt.aa. .
+    Word(&'a str),
+    tttt..aa ttt..
+    Number(f64),
+    tttttt.ttt..
+    Quote(char),
+    ttttt.tttt..
+}
+.
+
+
+/// A lexer over one line.
+##########################
+pub struct Lexer<'src, T: Display + 'static> {
+kkk kkkkkk ttttt.aaaa. t. ttttttt . aaaaaaa. .
+    text: &'src str,
+        . .aaaa ttt.
+    seen: HashMap<&'src str, T>,
+        . ttttttt..aaaa ttt. t..
+}
+.
+
+
+impl<'src, T: Display + 'static> Lexer<'src, T> {
+kkkk.aaaa. t. ttttttt . aaaaaaa. ttttt.aaaa. t. .
+    pub fn new(text: &'src str) -> Self {
+    kkk kk fff.    . .aaaa ttt. .. tttt .
+        Self { text, seen: HashMap::new() }
+        tttt .     .     . ttttttt..fff.. .
+    }
+    .
+
+
+    fn longest<'a, 'b: 'a>(a: &'a str, b: &'b str) -> &'a str {
+    kk        .aa. aa. aa.. . .aa ttt.  . .aa ttt. .. .aa ttt .
+        if a.len() >= b.len() { a } else { b }
+        kk  .fff.. ..  .fff.. .   . kkkk .   .
+    }
+    .
+
+
+    pub fn next(&mut self) -> Option<Token<'src>> {
+    kkk kk ffff..kkk kkkk. .. tttttt.ttttt.aaaa.. .
+        let c = self.text.chars().next()?;
+        kkk   . kkkk.    .fffff...ffff....
+        let token = match c {
+        kkk       . kkkkk   .
+            'a'..='z' | 'A'..='Z' | '_' => Token::Word(self.text),
+            sss...sss . sss...sss . sss .. ttttt..tttt.kkkk.    ..
+            '\'' | '"' | '\\' | '\n' | '\x7f' | '\u{1F600}' => Token::Quote(c),
+            ssss . sss . ssss . ssss . ssssss . sssssssssss .. ttttt..ttttt. ..
+            _ if c.is_ascii_digit() => Token::Number(1.5e-3 + 2.0_f64 + square!(3) as f64),
+              kk  .ffffffffffffff.. .. ttttt..tttttt.nnnnnn . nnnnnnn . $$$$$$..n. kk ttt..
+            _ => return None,
+              .. kkkkkk tttt.
+        };
+        ..
+        Some(token)
+        tttt.     .
+    }
+    .
+}
+.
+
+
+#[cfg(test)]
+aaaaa.    ..
+mod tests {
+kkk       .
+    use super::*;
+    kkk kkkkk....
+
+
+    #[test]
+    aaaaaa.
+    fn raw_and_bytes() {
+    kk fffffffffffff.. .
+        let raw = r#"a "quoted" word"#;
+        kkk     . ssssssssssssssssssss.
+        let deep = r##"one "# is not
+        kkk      . sssssssssssssssss
+            the end"##;
+ssssssssssssssssssssss.
+        let bytes = (b"bytes\n", br"raw\bytes", c"nul", cr#"raw "nul""#, b'x', b'\'', b'\\');
+        kkk       . .ssssssssss. sssssssssssss. ssssss. sssssssssssssss. ssss. sssss. sssss..
+        let r#type = vec![1u8, 2, 3];
+        kkk        . $$$..nnn. n. n..
+        'outer: for i in 0..10 {
+        aaaaaa. kkk   kk n..nn .
+            if i == MAX_DEPTH { break 'outer; }
+            kk   .. ccccccccc . kkkkk aaaaaa. .
+        }
+        .
+        let text = format!{"{}", DEPTH.with(|d| d.get())};
+        kkk      . $$$$$$..ssss. ccccc.ffff.. .  .fff.....
+        assert_eq!(raw.len(), 15, "length of {raw} and {text}");
+        $$$$$$$$$..   .fff... nn. ssssssssssssssssssssssssssss..
+        println!("{:?} {deep} {bytes:?} {}", r#type, GREETING);
+        $$$$$$$..ssssssssssssssssssssssssss.       . cccccccc..
+    }
+    .
+}
+.
+
+

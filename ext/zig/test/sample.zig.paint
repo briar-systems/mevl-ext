@@ -1,0 +1,144 @@
+//! stack.zig: a growable stack and a few helpers
+#################################################
+const std = @import("std");
+kkkkk     . $$$$$$$.sssss..
+const builtin = @import("builtin");
+kkkkk         . $$$$$$$.sssssssss..
+const Allocator = std.mem.Allocator;
+kkkkk ttttttttt .    .   .ttttttttt.
+const assert = std.debug.assert;
+kkkkk        .    .     .      .
+
+
+/// The most items a stack may hold.
+####################################
+pub const max_items: usize = 1_000_000;
+kkk kkkkk          . ttttt . nnnnnnnnn.
+const mask: u32 = 0xFF00_00FF | 0b1010_1010 | 0o17;
+kkkkk     . ttt . nnnnnnnnnnn . nnnnnnnnnnn . nnnn.
+const ratio: f64 = 1.5e-3 + 0x1.8p3;
+kkkkk      . ttt . nnnnnn . nnnnnnn.
+
+
+const usage =
+kkkkk       .
+    \\usage: stack [options]
+    ssssssssssssssssssssssss
+    \\  -n "count"   how many // not a comment
+    ssssssssssssssssssssssssssssssssssssssssss
+    \\
+    ss
+;
+.
+
+
+pub const Error = error{ Overflow, Empty } || Allocator.Error;
+kkk kkkkk ttttt . kkkkk. tttttttt. ttttt . .. ttttttttt.ttttt.
+
+
+const Flags = packed struct(u8) { dirty: bool = false, kind: u3 = 0, _pad: u4 = 0 };
+kkkkk ttttt . kkkkkk kkkkkk.tt. .      . tttt . ccccc.     . tt . n.     . tt . n ..
+
+
+pub fn Stack(comptime T: type) type {
+kkk kk ttttt.kkkkkkkk t. tttt. tttt .
+    return struct {
+    kkkkkk kkkkkk .
+        const Self = @This();
+        kkkkk tttt . $$$$$...
+        items: []T = &.{},
+             . ..t . .....
+        len: usize = 0,
+           . ttttt . n.
+        gpa: Allocator,
+           . ttttttttt.
+
+
+        pub fn push(self: *Self, item: T) Error!void {
+        kkk kk ffff.    . .tttt.     . t. ttttt.tttt .
+            if (self.len >= max_items) return error.Overflow;
+            kk .    .    ..          . kkkkkk kkkkk.tttttttt.
+            if (self.len == self.items.len) {
+            kk .    .    ..     .     .   . .
+                const cap = @max(8, self.items.len * 2);
+                kkkkk     . $$$$.n.     .     .    . n..
+                self.items = try self.gpa.realloc(self.items, cap);
+                    .      . kkk     .   .fffffff.    .     .    ..
+            }
+            .
+            self.items[self.len] = item;
+                .     .    .   . .     .
+            self.len += 1;
+                .    .. n.
+        }
+        .
+
+
+        pub fn pop(self: *Self) ?T {
+        kkk kk fff.    . .tttt. .t .
+            if (self.len == 0) return null;
+            kk .    .    .. n. kkkkkk cccc.
+            defer self.len -= 1;
+            kkkkk     .    .. n.
+            return self.items[self.len - 1];
+            kkkkkk     .     .    .    . n..
+        }
+        .
+    };
+    ..
+}
+.
+
+
+fn classify(c: u8) u2 {
+kk ffffffff. . tt. tt .
+    return switch (c) {
+    kkkkkk kkkkkk . . .
+        'a'...'z', 'A'...'Z', '_' => 1,
+        sss...sss. sss...sss. sss .. n.
+        '\'', '"', '\\', '\n', '\x7f' => 2,
+        ssss. sss. ssss. ssss. ssssss .. n.
+        else => 0,
+        kkkk .. n.
+    };
+    ..
+}
+.
+
+
+export fn @"stack-version"() callconv(.c) c_int {
+kkkkkk kk                 .. kkkkkkkk.. . ttttt .
+    return @intCast(@typeInfo(Flags).@"struct".fields.len);
+    kkkkkk $$$$$$$$.$$$$$$$$$.ttttt..         .      .   ..
+}
+.
+
+
+test "push and pop" {
+kkkk ssssssssssssss .
+    var stack: Stack(i32) = .{ .gpa = std.testing.allocator };
+    kkk      . ttttt.ttt. . .. .    .    .       .          ..
+    defer stack.gpa.free(stack.items);
+    kkkkk      .   .ffff.     .     ..
+    const sum = blk: {
+    kkkkk     .    . .
+        var total: i64 = 0;
+        kkk      . ttt . n.
+        inline for (.{ 1, 2, 3 }) |n| total += n;
+        kkkkkk kkk ... n. n. n .. . .       ..  .
+        break :blk total;
+        kkkkk .         .
+    };
+    ..
+    try stack.push(@truncate(sum));
+    kkk      .ffff.$$$$$$$$$.   ...
+    try std.testing.expectEqual(@as(?i32, 6), stack.pop());
+    kkk    .       .fffffffffff.$$$..ttt. n..      .fff....
+    if (builtin.mode == .Debug) std.debug.print("{s}: {d}\n", .{ usage, classify('x') });
+    kk .       .     .. .ttttt.    .     .fffff.ssssssssssss. ..      . ffffffff.sss. ...
+    _ = undefined;
+      . ccccccccc.
+}
+.
+
+

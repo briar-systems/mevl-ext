@@ -1,0 +1,5 @@
+id      = "rust"
+name    = "Rust"
+version = "0.1.0"
+about   = "Rust: coloring"
+api     = 1

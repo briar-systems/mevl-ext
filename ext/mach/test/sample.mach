@@ -1,0 +1,16 @@
+# a sample for the colors
+use std.print;
+use std.types.size.usize;
+
+#[symbol("main")]
+pub fun main(argc: i64, argv: **u8) i64 {
+    val MAX: usize = 0x10;
+    var p: Point   = Point{x: 1, y: 2.5};
+    val s: str     =
+        \\two lines # not a comment
+        \\of text
+    ;
+    if (p.x > 0 && 'a' != '\'') { print.printlnf("{} \"q\"", p.x); }
+    $if ($size_of(usize) == 8) { ret nil::i64; }
+    ret 0;
+}

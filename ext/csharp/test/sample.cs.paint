@@ -1,0 +1,148 @@
+// Inventory.cs: stock on hand
+##############################
+#nullable enable
+$$$$$$$$$$$$$$$$
+#if DEBUG && !NET8_0
+$$$$$$$$$$$$$$$$$$$$
+#define TRACE_STOCK
+$$$$$$$$$$$$$$$$$$$
+#endif
+$$$$$$
+using System;
+kkkkk tttttt.
+using System.Collections.Generic;
+kkkkk tttttt.ttttttttttt.ttttttt.
+using System.Runtime.InteropServices;
+kkkkk tttttt.ttttttt.ttttttttttttttt.
+
+
+namespace Example.Inventory;
+kkkkkkkkk ttttttt.ttttttttt.
+
+
+/* a block comment
+##################
+   over two lines */
+####################
+[Flags]
+aaaaaa.
+public enum Kind : byte { None = 0, Fragile = 0x1, Cold = 0b0000_0010 }
+kkkkkk kkkk tttt . tttt . tttt . n. ttttttt . nnn. tttt . nnnnnnnnnnn .
+
+
+public record Item(string Name, decimal Price, Kind Kind = Kind.None);
+kkkkkk        ffff.tttttt tttt. ttttttt ttttt. tttt tttt . tttt.tttt..
+
+
+/// <summary>What is on the shelves.</summary>
+##############################################
+[Serializable]
+aaaaaaaaaaaaa.
+[StructLayout(LayoutKind.Sequential, Pack = 1)]
+aaaaaaaaaaaaa.tttttttttt.tttttttttt. tttt . n..
+public sealed class Stock<TKey> where TKey : notnull
+kkkkkk kkkkkk kkkkk ttttt.tttt. kkkkk tttt . kkkkkkk
+{
+.
+    #region Fields
+    $$$$$$$$$$$$$$
+    private const int MaxItems = 1_000_000;
+    kkkkkkk kkkkk ttt tttttttt . nnnnnnnnn.
+    private const ulong Mask = 0xFFFF_FFFFUL;
+    kkkkkkk kkkkk ttttt tttt . nnnnnnnnnnnnn.
+    private static readonly double Epsilon = 1.5e-3 + 2.0f + 100m;
+    kkkkkkk kkkkkk kkkkkkkk tttttt ttttttt . nnnnnn . nnnn . nnnn.
+    private readonly Dictionary<TKey, Item> items = new();
+    kkkkkkk kkkkkkkk tttttttttt.tttt. tttt.       . kkk...
+    private static readonly char[] Quotes = { 'a', '\n', '\'', '\\', '"', '\x41' };
+    kkkkkkk kkkkkk kkkkkkkk tttt.. tttttt . . sss. ssss. ssss. ssss. sss. ssssss ..
+    #endregion
+    $$$$$$$$$$
+
+
+    public int Count => items.Count;
+    kkkkkk ttt ttttt ..      .ttttt.
+    public required string Owner { get; init; }
+    kkkkkk kkkkkkkk tttttt ttttt . kkk. kkkk. .
+    public event EventHandler<Item>? Added;
+    kkkkkk kkkkk tttttttttttt.tttt.. ttttt.
+
+
+    public Item this[TKey key] => items.TryGetValue(key, out var item) ? item : throw new KeyNotFoundException();
+    kkkkkk tttt kkkk.tttt    . ..      .fffffffffff.   . kkk kkk     . .      . kkkkk kkk ffffffffffffffffffff...
+
+
+    [Obsolete("use TryAdd", error: false)]
+    aaaaaaaaa.ssssssssssss.      . ccccc..
+    public bool Add(TKey key, Item item)
+    kkkkkk tttt fff.tttt    . tttt     .
+    {
+    .
+        if (items.Count >= MaxItems || item is not { Price: > 0 }) return false;
+        kk .     .ttttt .. tttttttt ..      kk kkk . ttttt. . n .. kkkkkk ccccc.
+        items[key] = item with { Name = item.Name.Trim() };
+             .   . .      kkkk . tttt .     .tttt.ffff.. ..
+        Added?.Invoke(this, item);
+        ttttt..ffffff.kkkk.     ..
+        return true;
+        kkkkkk cccc.
+    }
+    .
+
+
+    public string Describe(TKey key, int @class = 0)
+    kkkkkk tttttt ffffffff.tttt    . ttt        . n.
+    {
+    .
+        var item = this[key];
+        kkk      . kkkk.   ..
+        string query = @"select name, price
+        tttttt       . ssssssssssssssssssss
+            from items where kind = 1";
+ssssssssssssssssssssssssssssssssssssss.
+        string path = @"C:\stock\""new""\list.txt";
+        tttttt      . ssssssssssssssssssssssssssss.
+        string line = $"{item.Name,-10} costs {item.Price:C2} in \"{@class}\"";
+        tttttt      . ssssssssssssssssssssssssssssssssssssssssssssssssssssssss.
+        string json = """
+        tttttt      . sss
+            { "name": "shelf", "count": 3 }
+sssssssssssssssssssssssssssssssssssssssssss
+            """;
+sssssssssssssss.
+        string deep = """" holds """ inside """";
+        tttttt      . ssssssssssssssssssssssssss.
+        string filled = $"""
+        tttttt        . ssss
+            {item.Name} is "here"
+sssssssssssssssssssssssssssssssss
+            """ + $$"""{"price": {{item.Price}}}""" + @$"{key}\";
+sssssssssssssss . sssssssssssssssssssssssssssssssss . ssssssssss.
+        return item.Kind switch
+        kkkkkk     .tttt kkkkkk
+        {
+        .
+            Kind.Fragile or Kind.Cold when item.Price > 100m => $@"{path}: {query} {line}",
+            tttt.ttttttt kk tttt.tttt kkkk     .ttttt . nnnn .. ssssssssssssssssssssssssss.
+            _ => nameof(Kind.None) + json + deep + filled,
+              .. kkkkkk.tttt.tttt. .      .      .       .
+        };
+        ..
+    }
+    .
+
+
+    public static async IAsyncEnumerable<int> CountAsync(int[] sizes)
+    kkkkkk kkkkkk kkkkk tttttttttttttttt.ttt. ffffffffff.ttt..      .
+    {
+    .
+        int[] more = [.. sizes, 1, 2];
+        ttt..      . ...      . n. n..
+        foreach (var n in more) { await Task.Delay(n); yield return n * (int)(Mask >> 28); }
+        kkkkkkk .kkk   kk     . . kkkkk tttt.fffff. .. kkkkk kkkkkk   . .ttt..tttt .. nn.. .
+    }
+    .
+}
+.
+
+

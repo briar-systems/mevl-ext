@@ -1,0 +1,65 @@
+use mide.language
+
+language.add(language.spec{
+    id: "cpp",
+    name: "C++",
+    files: [".cpp", ".cc", ".cxx", ".hpp", ".hh", ".hxx", ".C", ".ipp", ".tpp"],
+    comment: "//",
+    syntax: language.syntax{
+        keywords: [
+            "alignas", "alignof", "and", "and_eq", "asm", "auto", "bitand", "bitor", "break", "case", "catch", "class",
+            "compl", "concept", "const", "consteval", "constexpr", "constinit", "const_cast", "continue", "co_await",
+            "co_return", "co_yield", "decltype", "default", "delete", "do", "dynamic_cast", "else", "enum", "explicit",
+            "export", "extern", "final", "for", "friend", "goto", "if", "import", "inline", "mutable", "namespace", "new",
+            "noexcept", "not", "not_eq", "operator", "or", "or_eq", "override", "private", "protected", "public",
+            "register", "reinterpret_cast", "requires", "return", "sizeof", "static", "static_assert", "static_cast",
+            "struct", "switch", "template", "this", "thread_local", "throw", "try", "typedef", "typeid", "typename",
+            "union", "using", "virtual", "volatile", "while", "xor", "xor_eq",
+        ],
+        types: [
+            "bool", "char", "char8_t", "char16_t", "char32_t", "double", "float", "int", "long", "short", "signed",
+            "unsigned", "void", "wchar_t",
+            "size_t", "ssize_t", "ptrdiff_t", "intptr_t", "uintptr_t", "intmax_t", "uintmax_t",
+            "int8_t", "int16_t", "int32_t", "int64_t", "uint8_t", "uint16_t", "uint32_t", "uint64_t",
+            "nullptr_t", "max_align_t", "va_list", "FILE",
+        ],
+        constants: ["true", "false", "nullptr", "NULL", "__FILE__", "__LINE__", "__DATE__", "__TIME__", "__func__"],
+        others: [
+            language.words{class: "comptime", words: ["defined", "__has_include", "__has_cpp_attribute", "__cplusplus", "__VA_ARGS__", "__VA_OPT__"]},
+        ],
+        regions: [
+            language.region{open: "/*", close: "*/", class: "comment", lines: true},
+            language.region{open: "//", class: "comment"},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "u8\"", close: "\"", escape: "\\"},
+            language.region{open: "u\"", close: "\"", escape: "\\"},
+            language.region{open: "U\"", close: "\"", escape: "\\"},
+            language.region{open: "L\"", close: "\"", escape: "\\"},
+            # a raw string with no delimiter. one with a delimiter cannot be told
+            language.region{open: "R\"(", close: ")\"", lines: true},
+            language.region{open: "u8R\"(", close: ")\"", lines: true},
+            language.region{open: "uR\"(", close: ")\"", lines: true},
+            language.region{open: "UR\"(", close: ")\"", lines: true},
+            language.region{open: "LR\"(", close: ")\"", lines: true},
+            # a character is one byte or an escape, so the ' between digits is not one
+            language.region{open: "'\\'", close: "'", most: 1},
+            language.region{open: "'\\", close: "'", most: 9},
+            language.region{open: "'", close: "'", most: 1},
+            language.region{open: "u8'", close: "'", escape: "\\", most: 10},
+            language.region{open: "u'", close: "'", escape: "\\", most: 10},
+            language.region{open: "U'", close: "'", escape: "\\", most: 10},
+            language.region{open: "L'", close: "'", escape: "\\", most: 10},
+        ],
+        marks: [
+            language.mark{lead: "#error", class: "comptime", line: true, first: true},
+            language.mark{lead: "#warning", class: "comptime", line: true, first: true},
+            language.mark{lead: "#", class: "comptime", first: true},
+            language.mark{lead: "[["},
+        ],
+        # a Capitalized name that is called is a function before it is a type
+        follows: [language.follow{mark: "("}],
+        capitals: true,
+        shouts: true,
+        calls: true,
+    },
+})

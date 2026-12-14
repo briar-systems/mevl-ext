@@ -1,0 +1,5 @@
+id      = "csharp"
+name    = "C#"
+version = "0.1.0"
+about   = "C#: coloring"
+api     = 1

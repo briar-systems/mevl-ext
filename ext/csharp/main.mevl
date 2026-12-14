@@ -1,0 +1,50 @@
+use mide.language
+
+language.add(language.spec{
+    id: "csharp",
+    name: "C#",
+    files: [".cs"],
+    comment: "//",
+    syntax: language.syntax{
+        keywords: [
+            "abstract", "as", "base", "break", "case", "catch", "checked", "class", "const", "continue", "default",
+            "delegate", "do", "else", "enum", "event", "explicit", "extern", "finally", "fixed", "for", "foreach", "goto",
+            "if", "implicit", "in", "interface", "internal", "is", "lock", "namespace", "new", "operator", "out",
+            "override", "params", "private", "protected", "public", "readonly", "ref", "return", "sealed", "sizeof",
+            "stackalloc", "static", "struct", "switch", "this", "throw", "try", "typeof", "unchecked", "unsafe", "using",
+            "virtual", "volatile", "while",
+            "and", "async", "await", "get", "global", "init", "nameof", "not", "notnull", "or", "partial", "required",
+            "set", "unmanaged", "var", "when", "where", "with", "yield",
+        ],
+        types: [
+            "bool", "byte", "sbyte", "char", "decimal", "double", "float", "int", "uint", "long", "ulong", "short", "ushort",
+            "nint", "nuint", "object", "string", "void", "dynamic",
+        ],
+        constants: ["true", "false", "null"],
+        regions: [
+            language.region{open: "/*", close: "*/", class: "comment", lines: true},
+            language.region{open: "//", class: "comment"},
+            language.region{open: "\"", close: "\"", escape: "\\"},
+            language.region{open: "$\"", close: "\"", escape: "\\"},
+            language.region{open: "@\"", close: "\"", lines: true},
+            language.region{open: "$@\"", close: "\"", lines: true},
+            language.region{open: "@$\"", close: "\"", lines: true},
+            # a raw string of three quotes or more, closed by as many
+            language.region{open: "\"\"\"%", close: "\"\"\"%", level: "\"", lines: true},
+            language.region{open: "$\"\"\"%", close: "\"\"\"%", level: "\"", lines: true},
+            language.region{open: "$$\"\"\"%", close: "\"\"\"%", level: "\"", lines: true},
+            language.region{open: "'", close: "'", escape: "\\"},
+        ],
+        marks: [
+            language.mark{lead: "#", class: "comptime", line: true, first: true},
+            # an attribute, told from an index only by standing first on its line
+            language.mark{lead: "[", first: true},
+            # a name with @ before it is no keyword
+            language.mark{lead: "@", class: "plain"},
+        ],
+        # a method is Capitalized, and is a function before it is a type
+        follows: [language.follow{mark: "("}],
+        capitals: true,
+        calls: true,
+    },
+})

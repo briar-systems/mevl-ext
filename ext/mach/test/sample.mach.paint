@@ -1,0 +1,34 @@
+# a sample for the colors
+#########################
+use std.print;
+kkk    .     .
+use std.types.size.usize;
+kkk    .     .    .ttttt.
+
+
+#[symbol("main")]
+aaaaaaaaaaaaaaaaa
+pub fun main(argc: i64, argv: **u8) i64 {
+kkk kkk ffff.    . ttt.     . ..tt. ttt .
+    val MAX: usize = 0x10;
+    kkk ccc. ttttt . nnnn.
+    var p: Point   = Point{x: 1, y: 2.5};
+    kkk  . ttttt   . ttttt. . n.  . nnn..
+    val s: str     =
+    kkk  . ttt     .
+        \\two lines # not a comment
+        sssssssssssssssssssssssssss
+        \\of text
+        sssssssss
+    ;
+    .
+    if (p.x > 0 && 'a' != '\'') { print.printlnf("{} \"q\"", p.x); }
+    kk . .  . n .. sss .. ssss. .      .ffffffff.ssssssssss.  . .. .
+    $if ($size_of(usize) == 8) { ret nil::i64; }
+    $$$ .$$$$$$$$.ttttt. .. n. . kkk ccc..ttt. .
+    ret 0;
+    kkk n.
+}
+.
+
+
