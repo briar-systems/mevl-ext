@@ -1,0 +1,287 @@
+# git: what changed in the folder, in a panel, and the commands that act on it
+#
+# every git command is run apart from the editor and its answer taken when it ends, so
+# nothing here waits. what the panel shows is what `git status` last said.
+
+use mide.command
+use mide.editor
+use mide.event
+use mide.menu
+use mide.process
+use mide.setting
+use mide.view
+use std.text
+
+var PANEL: str = "git.changes"
+
+setting.add(setting.spec{key: "untracked", kind: "flag", flag: true, about: "list the files git does not track"})
+setting.add(setting.spec{key: "poll", kind: "number", number: 5, least: 0, most: 3600, about: "the seconds between looks at the folder while the panel is on screen, 0 for never"})
+
+var branch: str = ""     # the branch, or what stands in for one
+var far: str = ""        # how it stands to what it follows, as "ahead 2"
+var busy: bool = false   # a status is being read, and another is not started over it
+var again: bool = false  # something changed while one was read
+
+# run git in the folder and give what it wrote to a function
+fun git(args: []str, then: fun(num, str, str), input: str = "") do
+    var line: []str = ["git", "-c", "core.quotepath=false"]
+    for a in args do line.push(a) end
+    process.run(process.spec{run: line, input: input, done: then})
+end
+
+# how a letter of git's status colors a file
+fun tone(letter: str) str do
+    if letter == "A" or letter == "?" do ret "added" end
+    if letter == "D" do ret "removed" end
+    if letter == "U" do ret "error" end
+    ret "changed"
+end
+
+fun head(title: str, n: num) view.row do
+    ret view.row{text: title, detail: "{n}", head: true}
+end
+
+fun section(rows: []view.row, title: str, of: []view.row) do
+    if of.len == 0 do ret end
+    rows.push(head(title, of.len))
+    for r in of do rows.push(r) end
+end
+
+# read the first line of a status, which names the branch and how far it is from what it follows
+fun where(line: str) do
+    var rest: str = line[4..line.len]
+    far = ""
+    var at: num = text.find(rest, " [")
+    if at != nil do
+        far = rest[at + 2..rest.len - 1]
+        rest = rest[1..at - 1]
+    end
+    at = text.find(rest, "...")
+    if at != nil do rest = rest[1..at - 1] end
+    branch = rest
+end
+
+# read a status into the rows of the panel
+fun shown(out: str) do
+    var staged: []view.row = []
+    var changed: []view.row = []
+    var fresh: []view.row = []
+    var clash: []view.row = []
+    for l in text.split(out, "\n") do
+        if l.len < 4 do cnt end
+        if text.starts(l, "## ") do
+            where(l)
+            cnt
+        end
+        var x: str = l[1]
+        var y: str = l[2]
+        var path: str = l[4..l.len]
+        var name: str = path
+        # a file renamed is told as old -> new, and the new one is the one there is
+        var to: num = text.find(path, " -> ")
+        if to != nil do name = path[to + 4..path.len] end
+        if x == "?" do
+            fresh.push(view.row{id: "new:{name}", text: path, mark: "?", tone: "added"})
+            cnt
+        end
+        if x == "U" or y == "U" or (x == "A" and y == "A") or (x == "D" and y == "D") do
+            clash.push(view.row{id: "clash:{name}", text: path, mark: "!", tone: "error"})
+            cnt
+        end
+        if x != " " do staged.push(view.row{id: "staged:{name}", text: path, mark: x, tone: tone(x)}) end
+        if y != " " do changed.push(view.row{id: "changed:{name}", text: path, mark: y, tone: tone(y)}) end
+    end
+    if not setting.get("untracked") do fresh = [] end
+
+    var rows: []view.row = []
+    var at: str = branch
+    if far != "" do at = "{branch}  {far}" end
+    rows.push(view.row{text: at, mark: "@", tone: "muted"})
+    section(rows, "Conflicts", clash)
+    section(rows, "Staged", staged)
+    section(rows, "Changes", changed)
+    section(rows, "Untracked", fresh)
+    view.rows(PANEL, rows)
+
+    var n: num = clash.len + staged.len + changed.len + fresh.len
+    var title: str = "Git"
+    if n > 0 do title = "Git {n}" end
+    view.title(PANEL, title)
+    var status: str = branch
+    if far != "" do status = "{branch} ({far})" end
+    editor.status(status)
+end
+
+fun refresh() do
+    if busy do
+        again = true
+        ret
+    end
+    busy = true
+    git(["status", "--porcelain=v1", "--branch"], fun(code: num, out: str, said: str) do
+        busy = false
+        if code == 0 do
+            shown(out)
+        end
+        or do
+            view.rows(PANEL, [])
+            view.title(PANEL, "Git")
+            editor.status("")
+        end
+        if again do
+            again = false
+            refresh()
+        end
+    end)
+end
+
+# run a git command that changes something, say what went wrong, and read the status again
+fun act(args: []str, good: str = "", input: str = "") do
+    git(args, fun(code: num, out: str, said: str) do
+        if code != 0 do
+            editor.warn(text.trim(said))
+        end
+        or good != "" do
+            editor.say(good)
+        end
+        refresh()
+    end, input)
+end
+
+# the kind and the file of the row the panel is on: "staged", "changed", "new" or "clash"
+fun parts(id: str) []str do
+    var at: num = text.find(id, ":")
+    if at == nil do ret ["", ""] end
+    ret [id[1..at - 1], id[at + 1..id.len]]
+end
+
+fun stage() do
+    var r: []str = parts(view.picked(PANEL))
+    if r[1] == "staged" or r[1] == "" do ret end
+    act(["add", "--", r[2]])
+end
+
+fun unstage() do
+    var r: []str = parts(view.picked(PANEL))
+    if r[1] != "staged" do ret end
+    act(["restore", "--staged", "--", r[2]])
+end
+
+fun discard() do
+    var r: []str = parts(view.picked(PANEL))
+    if r[1] == "changed" do
+        editor.confirm("discard the changes to {r[2]}?", fun() do act(["restore", "--", r[2]]) end)
+    end
+    or r[1] == "new" do
+        editor.confirm("delete the untracked file {r[2]}?", fun() do act(["clean", "-f", "--", r[2]]) end)
+    end
+end
+
+fun commit() do
+    editor.ask("Commit message", "", fun(message: str) do
+        act(["commit", "-F", "-"], "committed", message)
+    end)
+end
+
+fun amend() do
+    git(["log", "-1", "--format=%B"], fun(code: num, out: str, said: str) do
+        if code != 0 do
+            editor.warn(text.trim(said))
+            ret
+        end
+        editor.ask("Amend the last commit", text.trim(out), fun(message: str) do
+            act(["commit", "--amend", "-F", "-"], "amended", message)
+        end)
+    end)
+end
+
+fun switch() do
+    git(["branch", "--format=%(refname:short)"], fun(code: num, out: str, said: str) do
+        var items: []editor.item = []
+        for b in text.split(out, "\n") do
+            if b != "" and b != branch do items.push(editor.item{id: b, label: b}) end
+        end
+        editor.pick("Switch to branch", items, fun(to: str) do
+            act(["switch", to], "on {to}")
+        end)
+    end)
+end
+
+fun create() do
+    editor.ask("New branch", "", fun(name: str) do
+        act(["switch", "-c", name], "on {name}")
+    end)
+end
+
+# show what changed in a file of the panel
+fun open(id: str) do
+    var r: []str = parts(id)
+    if r[1] == "" do ret end
+    if r[1] == "new" or r[1] == "clash" do
+        editor.open(r[2])
+        ret
+    end
+    var args: []str = ["diff", "--", r[2]]
+    if r[1] == "staged" do args = ["diff", "--cached", "--", r[2]] end
+    git(args, fun(code: num, out: str, said: str) do
+        if code != 0 do
+            editor.warn(text.trim(said))
+            ret
+        end
+        editor.show(editor.page{name: "git.diff", title: "{r[2]} ({r[1]})", text: out, like: ".diff"})
+    end)
+end
+
+fun file() do
+    var r: []str = parts(view.picked(PANEL))
+    if r[2] != "" do editor.open(r[2]) end
+end
+
+view.add(view.spec{
+    name:  PANEL,
+    title: "Git",
+    side:  "left",
+    empty: "nothing to show: the folder is in no git repository",
+    pick:  open
+})
+
+command.add(command.spec{name: "git.show", title: "Git: Show the Panel", keys: "ctrl+shift+g", run: fun() do
+    view.show(PANEL)
+    refresh()
+end})
+command.add(command.spec{name: "git.refresh", title: "Git: Read the Status Again", run: refresh})
+command.add(command.spec{name: "git.stage", title: "Git: Stage the File", keys: "s", at: PANEL, hint: "stage", run: stage})
+command.add(command.spec{name: "git.unstage", title: "Git: Unstage the File", keys: "u", at: PANEL, hint: "unstage", run: unstage})
+command.add(command.spec{name: "git.stage_all", title: "Git: Stage Everything", keys: "a", at: PANEL, hint: "stage all", run: fun() do act(["add", "-A"]) end})
+command.add(command.spec{name: "git.unstage_all", title: "Git: Unstage Everything", keys: "shift+u", at: PANEL, run: fun() do act(["reset", "-q"]) end})
+command.add(command.spec{name: "git.discard", title: "Git: Discard the File's Changes", keys: "d", at: PANEL, hint: "discard", run: discard})
+command.add(command.spec{name: "git.commit", title: "Git: Commit What Is Staged", keys: "c", at: PANEL, hint: "commit", run: commit})
+command.add(command.spec{name: "git.amend", title: "Git: Amend the Last Commit", run: amend})
+command.add(command.spec{name: "git.file", title: "Git: Open the File", keys: "o", at: PANEL, hint: "open", run: file})
+command.add(command.spec{name: "git.switch", title: "Git: Switch Branch", keys: "b", at: PANEL, hint: "branch", run: switch})
+command.add(command.spec{name: "git.branch", title: "Git: New Branch", keys: "n", at: PANEL, run: create})
+command.add(command.spec{name: "git.push", title: "Git: Push", keys: "shift+p", at: PANEL, run: fun() do act(["push"], "pushed") end})
+command.add(command.spec{name: "git.pull", title: "Git: Pull", run: fun() do act(["pull", "--ff-only"], "pulled") end})
+command.add(command.spec{name: "git.fetch", title: "Git: Fetch", run: fun() do act(["fetch", "--prune"], "fetched") end})
+
+menu.add(menu.spec{at: "pane", command: "git.show", label: "Git"})
+
+event.on("save", fun(path: str) do refresh() end)
+event.watch(".git/index", fun(path: str) do refresh() end)
+event.watch(".git/HEAD", fun(path: str) do refresh() end)
+
+# what changes in the folder from outside is seen by looking, while there is someone to see it
+var looking: num = 0
+event.on("settings", fun(path: str) do
+    event.stop(looking)
+    looking = 0
+    var poll: num = setting.get("poll")
+    if poll > 0 do
+        looking = event.every(poll, fun() do
+            if view.shown(PANEL) do refresh() end
+        end)
+    end
+    refresh()
+end)
+
+refresh()
