@@ -60,7 +60,17 @@ language.add(language.spec{
         calls: true,
     },
     roots: ["Cargo.toml"],
-    server: language.server{run: ['{server}']},
+    server: language.server{
+        run: ['{server}'],
+        # the kinds rust-analyzer has beside the ones every server has
+        colors: [
+            "const=constant", "static=constant", "constParameter=constant", "boolean=constant", "escapeSequence=constant",
+            "formatSpecifier=constant", "builtinType=type", "typeAlias=type", "union=type", "selfTypeKeyword=type",
+            "selfKeyword=keyword", "lifetime=attribute", "label=attribute", "attribute=attribute",
+            "builtinAttribute=attribute", "derive=attribute", "deriveHelper=attribute", "macroBang=comptime",
+            "procMacro=comptime", "character=string",
+        ],
+    },
     format: language.tool{run: ['{formatter}']},
     build: language.tool{
         run: ['{cargo}', "build", "--message-format=json"],
