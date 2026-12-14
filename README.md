@@ -36,11 +36,13 @@ What a program can use is declared in `api/mide/`, one file for each module, wri
 ./entries.sh main       only what changed since main, each with a new version
 ./check.sh              loads every entry in the editor and compares the coloring of its samples
 ./check.sh -w lua       writes the coloring of samples that have none yet
-./scope.sh main         whether the change since main may merge by itself
+./scope.sh main ann     whether the change since main, by the account ann, may merge by itself
 ```
 
 `entries.sh` needs `mevl` on the PATH, or `MEVL` naming it. `check.sh` needs the editor, as `mide` or `MIDE`.
 
 ## Pull requests
 
-A pull request is held to `entries.sh`, run from the main branch's own copy over the pull request's files, so a pull request cannot change what it is held to. `scope.sh` then says whether it may merge with no person reading it: it changes one entry and nothing else, and the entry lists no program it did not list before. With the repository variable `AUTO_MERGE` set to `true` such a pull request is put in the merge queue once it passes, and lands when the queue has checked it on top of `main`. A new program in `runs`, a change to more than one entry, and anything outside `ext/` wait for a person.
+A pull request is held to `entries.sh`, run from the main branch's own copy over the pull request's files, so a pull request cannot change what it is held to. A manifest is written one plain way, which `entries.sh` says when it is not: one of `id`, `name`, `version`, `about`, `api` and `runs` at the start of a line, each once, texts in double quotes with no backslash, and `runs` on one line.
+
+An entry's program does what its author likes with the programs the entry lists and with the files open in the editor, so a change is read by a person unless it is by someone the entry is trusted to. `owners` names them: a line is an entry's name and then the accounts that own it. `scope.sh` says a pull request may merge with no person reading it when it is by one of the entry's owners, changes that one entry and nothing else, and lists no program the entry did not list before. With the repository variable `AUTO_MERGE` set to `true` such a pull request is put in the merge queue once it passes, and lands when the queue has checked it on top of `main`. A new entry, an entry with no owner, a new program in `runs`, a change to more than one entry, and anything outside `ext/` wait for a person. So does a change to `owners`.

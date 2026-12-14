@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # the mevl release the entries are checked with, the first that has check --use
+  # the mevl release the entries are checked with. 0.3.0 is the first that has check --use
   MEVL_VERSION: 0.3.0
 
 jobs:
@@ -65,8 +65,9 @@ jobs:
         working-directory: change
         env:
           BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
-          scope=$(sh "$GITHUB_WORKSPACE/base/scope.sh" "$BASE")
+          scope=$(sh "$GITHUB_WORKSPACE/base/scope.sh" "$BASE" "$AUTHOR" "$GITHUB_WORKSPACE/base/owners")
           echo "$scope"
           echo "scope=$scope" >> "$GITHUB_OUTPUT"
 
@@ -78,8 +79,9 @@ jobs:
     steps:
       - run: exit ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 1 || 0 }}
 
-  # a change to one entry that starts nothing new is put in the merge queue once it passes,
-  # when the repository variable AUTO_MERGE is true. anything else waits for a person
+  # a change by an entry's owner to that one entry, which starts nothing new, is put in the
+  # merge queue once it passes, when the repository variable AUTO_MERGE is true. anything
+  # else waits for a person
   merge:
     name: merge
     needs: [entries, gate]

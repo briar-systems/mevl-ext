@@ -12,6 +12,20 @@ bad=0
 fail() { echo "$1"; bad=1; }
 version() { sed -n 's/^version[[:space:]]*=[[:space:]]*"\(.*\)"/\1/p' | head -n 1; }
 
+# a manifest is written one way, so that these scripts read of it what the editor does: each
+# line a comment or one of six keys at the line's start, each key once, a text with no
+# backslash in it, and runs a list of such texts on its one line
+text='"[^"\\]*"'
+plain() {
+    odd=$(grep -Ev -e '^[[:space:]]*(#.*)?$' \
+        -e "^(id|name|version|about)[[:space:]]*=[[:space:]]*$text[[:space:]]*\$" \
+        -e '^api[[:space:]]*=[[:space:]]*[0-9]+[[:space:]]*$' \
+        -e "^runs[[:space:]]*=[[:space:]]*\\[[[:space:]]*($text([[:space:]]*,[[:space:]]*$text)*)?[[:space:]]*\\][[:space:]]*\$" "$1" | head -n 1)
+    [ -z "$odd" ] || { echo "a line the registry does not take: $odd"; return; }
+    twice=$(sed -n 's/^\([a-z]*\)[[:space:]]*=.*/\1/p' "$1" | sort | uniq -d | head -n 1)
+    [ -z "$twice" ] || echo "$twice is given twice"
+}
+
 if [ -n "$base" ]; then
     ids=$(git diff --name-only "$base" -- ext | cut -d/ -f2 | sort -u)
 else
@@ -24,6 +38,8 @@ for id in $ids; do
     case "$id" in *[!a-z0-9-]*) fail "$dir: a name is lowercase letters, digits and dashes"; continue ;; esac
     [ -f "$dir/extension.toml" ] || { fail "$dir: no extension.toml"; continue; }
     [ -f "$dir/main.mevl" ] || { fail "$dir: no main.mevl"; continue; }
+    why=$(plain "$dir/extension.toml")
+    [ -z "$why" ] || { fail "$dir/extension.toml: $why"; continue; }
     grep -q "^id[[:space:]]*=[[:space:]]*\"$id\"" "$dir/extension.toml" || fail "$dir: its id is not its folder's name"
     [ -z "$(find "$dir" -type l)" ] || fail "$dir: an entry holds no links"
     "$mevl" check --use "$api" "$dir/main.mevl" || bad=1
