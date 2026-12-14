@@ -27,6 +27,8 @@ plain() {
 }
 
 if [ -n "$base" ]; then
+    # what the change did is told from where it left the base, not from the base as it is now
+    base=$(git merge-base "$base" HEAD) || exit 2
     ids=$(git diff --name-only "$base" -- ext | cut -d/ -f2 | sort -u)
 else
     ids=$(ls ext)

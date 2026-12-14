@@ -12,6 +12,7 @@
 base=$1
 author=$2
 owners=${3:-owners}
+base=$(git merge-base "$base" HEAD) || { echo "review: the change does not come from the base"; exit 0; }
 runs() { sed -n 's/^runs[[:space:]]*=[[:space:]]*\[\(.*\)\]/\1/p' | tr ',' '\n' | tr -d ' "' | sed '/^$/d' | sort -u; }
 
 paths=$(git diff --name-only "$base")
