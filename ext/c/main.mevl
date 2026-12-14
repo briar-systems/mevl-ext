@@ -67,7 +67,7 @@ language.add(language.spec{
         shouts: true,
         calls: true,
     },
-    roots: ["compile_commands.json", "compile_flags.txt", ".clangd", "CMakeLists.txt", "meson.build", "Makefile"],
+    roots: ["compile_commands.json", "compile_flags.txt", ".clangd", "CMakeLists.txt", "meson.build"],
     server: language.server{run: ['{server}']},
     format: language.tool{run: ['{formatter}']},
 })
