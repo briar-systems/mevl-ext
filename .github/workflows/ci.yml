@@ -3,6 +3,8 @@ name: CI
 # every pull request has the entries it changes checked: named as their folders are, no
 # links, a new version, and a program mevl accepts against what the editor declares.
 #
+# a merge group is checked the same way before it lands, by the scripts of what it is put on.
+#
 # the checks are this branch's own and never the pull request's: the scripts and api/ come
 # from the base, and the pull request's files are only read. nothing of a pull request is
 # run, as mevl check compiles a program and does not start it. so a pull request cannot
@@ -11,12 +13,13 @@ name: CI
 on:
   pull_request_target:
     types: [opened, synchronize, reopened, ready_for_review]
+  merge_group:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.event.pull_request.number }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 env:
@@ -33,12 +36,14 @@ jobs:
       - name: the base, whose checks these are
         uses: actions/checkout@v4
         with:
+          # for a merge group, what the group is put on. for a pull request, main as it is
+          ref: ${{ github.event.merge_group.base_sha }}
           path: base
           persist-credentials: false
-      - name: the pull request, to be read
+      - name: the change, to be read
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
           path: change
           fetch-depth: 0
           persist-credentials: false
@@ -53,13 +58,13 @@ jobs:
         working-directory: change
         env:
           API: ${{ github.workspace }}/base/api
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: sh "$GITHUB_WORKSPACE/base/entries.sh" "$BASE"
       - name: scope
         id: scope
         working-directory: change
         env:
-          BASE: ${{ github.event.pull_request.base.sha }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
         run: |
           scope=$(sh "$GITHUB_WORKSPACE/base/scope.sh" "$BASE")
           echo "$scope"
@@ -73,12 +78,12 @@ jobs:
     steps:
       - run: exit ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 1 || 0 }}
 
-  # a change to one entry that starts nothing new merges itself once it passes, when the
-  # repository variable AUTO_MERGE is true. anything else waits for a person
+  # a change to one entry that starts nothing new is put in the merge queue once it passes,
+  # when the repository variable AUTO_MERGE is true. anything else waits for a person
   merge:
     name: merge
     needs: [entries, gate]
-    if: needs.entries.outputs.scope == 'auto' && vars.AUTO_MERGE == 'true' && !github.event.pull_request.draft
+    if: github.event_name == 'pull_request_target' && needs.entries.outputs.scope == 'auto' && vars.AUTO_MERGE == 'true' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
     permissions:
       contents: write
