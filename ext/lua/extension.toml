@@ -1,0 +1,5 @@
+id      = "lua"
+name    = "Lua"
+version = "0.1.0"
+about   = "Lua: coloring"
+api     = 1
