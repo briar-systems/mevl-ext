@@ -65,7 +65,7 @@ ssssssssssssssssss.
       @@made += 1
       aaaaaa .. n
       $stderr.puts 'made \'one\' more' if $DEBUG
-      aaaaaaa.ffff sssssssssssssssssss kk aaaaaa
+      aaaaaaa.     sssssssssssssssssss kk aaaaaa
     end
     kkk
 
@@ -89,9 +89,17 @@ ssssssssssssssssss.
 
 
     def to_h
-    kkk
+    kkk ffff
       { :name => @name, sides: @sides.size, "unit": @unit, kind: closed? ? :closed : :open }
       . ccccc .. aaaaa. ccccc. aaaaaa.    . ssssss. aaaaa. cccc.           ccccccc . ccccc .
+    end
+    kkk
+
+
+    def tag(range = 3..8)
+    kkk fff.      . n..n.
+      li name, class: "shape", if: range.begin <= sides.size && sides.size <= range.end
+             . ccccc. sssssss. cc.      .      ..      .     ..      .     ..      .
     end
     kkk
 
@@ -140,6 +148,8 @@ ffff ...cccc
   kkk           kk kkk kkk             kk   .
 TEXT
 cccc
+abort $!.message if $! && !$?.success?
+fffff aa.        kk aa .. .aa.
 half = square.sides.size / 2 unless square.nil? || square.sides =~ /["#]/
      .       .     .     . n kkkkkk       .     ..       .      .. ..ssss
 

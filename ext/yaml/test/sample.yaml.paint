@@ -13,7 +13,7 @@ aaa.
   NODE_ENV: production   # a note after a value
   aaaaaaaa.              ######################
   HOMEPAGE: https://example.com/sync#readme
-  aaaaaaaa.      ...       .   .    .
+  aaaaaaaa.      .                  .
   greeting: "hello \"world\" # still text"
   aaaaaaaa. ssssssssssssssssssssssssssssss
   motto: don't panic, it's fine
@@ -28,12 +28,18 @@ aaa.
   aaaaaaaa. nnnn.nn.nn
   verbose: True
   aaaaaaa. cccc
+  ceiling: .inf
+  aaaaaaa. cccc
   nothing: null
   aaaaaaa. cccc
   empty: ~
-  aaaaa. .
+  aaaaa. c
   answer: yes
   aaaaaa.
+  cache: ~/.cache/sync
+  aaaaa.
+  note: turn it on, no questions asked
+  aaaa.           .
 jobs:
 aaaa.
   test:
@@ -43,11 +49,11 @@ aaaa.
     timeout-minutes: 10
     aaaaaaaaaaaaaaa. nn
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
-    aa. ... tttttttttt.. ..       .    .. sssssssssssssssss ..
+    aa. ... tttttttttt.. ..            .. sssssssssssssssss ..
     steps:
     aaaaa.
       - uses: actions/checkout@v4
-      . aaaa.        .        .
+      . aaaa.                 .
       - name: run the tests
       . aaaa.
         run: |
@@ -66,6 +72,16 @@ aaaaaaaa. $$$$$$$$$
   aaaaa.      .nnnn
   restart: always
   aaaaaaa.
+labels:
+aaaaaa.
+  app.kubernetes.io/name: sync
+  aaaaaaaaaaaaaaaaaaaaaa.
+  version: v1.4.0
+  aaaaaaa.
+  true: enabled
+  aaaa.
+  null: unknown
+  aaaa.
 services:
 aaaaaaaa.
   web:
@@ -77,12 +93,12 @@ aaaaaaaa.
     volumes:
     aaaaaaa.
       - ./data:/var/lib/data
-      . ..    ..   .   .
+      .       .
     depends_on: [db]
     aaaaaaaaaa. .  .
   db: { image: postgres:16, tag: !!str 16, kind: !Custom value }
   aa. . aaaaa.         .nn. aaa. ttttt nn. aaaa. ttttttt       .
     command: db.example.com:5432 -c a*b?x=1&y=2
-    aaaaaaa.   .       .   .nnnn     $$. .n$$.n
+    aaaaaaa.               .nnnn     . . .n. .n
 
 

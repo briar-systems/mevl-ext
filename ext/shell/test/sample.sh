@@ -28,6 +28,9 @@ while getopts ":vn:" opt; do
     esac
 done
 shift $((OPTIND - 1))
+[ $# -gt 0 ] || { usage; exit $?; }
+sleep 30 & echo $! > /tmp/watch.$$
+docker exec -i cache sh -c 'rm -rf /var/cache/*' || kill $! $@
 
 for dir in "$@" /tmp/cache-$USER $dir-old; do
     if [ ! -d "$dir" ] || test -z "${dir%/}"; then

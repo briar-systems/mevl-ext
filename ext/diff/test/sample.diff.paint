@@ -1,7 +1,7 @@
 diff --git a/src/list.c b/src/list.c
 tttttttttttttttttttttttttttttttttttt
 index 3f2a1bc..9d04e77 100644
-      nnnnnnn..nnnnnnn nnnnnn
+ttttttttttttttttttttttttttttt
 --- a/src/list.c
 tttttttttttttttt
 +++ b/src/list.c
@@ -11,7 +11,7 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
  {
  .
      size_t cap = l->cap ? l->cap * 2 : 8;
-                .  ..    .  ..    . n . n.
+                .  ..    .  ..    .   .  .
 -    void *p = realloc(l->items, cap);
 kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
 +    void *p = realloc(l->items, cap * sizeof *l->items);
@@ -23,9 +23,9 @@ ssssssssssssssssssssssssssssss
      l->cap = cap;
       ..    .    .
      index = 0;
-           . n.
+           .  .
      return 0;
-            n.
+             .
  }
  .
 @@ -40,3 +41,5 @@
@@ -41,7 +41,7 @@ ssssssssssssssssssssssssssssssssssssssssssssssssssssss
 diff --git a/doc/notes.md b/doc/notes.md
 tttttttttttttttttttttttttttttttttttttttt
 index 77aa001..c0ffee1 100644
-      nnnnnnn..        nnnnnn
+ttttttttttttttttttttttttttttt
 --- a/doc/notes.md
 tttttttttttttttttt
 +++ b/doc/notes.md
@@ -53,13 +53,13 @@ aaaaaaaaaaaaaaa
  
 
  - a list item that did not change
- kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk
+ .
 -- an item that was taken out
 kkkkkkkkkkkkkkkkkkkkkkkkkkkkk
 ++ an item written with a plus
 ssssssssssssssssssssssssssssss
  + a context line that starts with a plus
- ssssssssssssssssssssssssssssssssssssssss
+ .
  text with a - dash and a + plus in it
              .            .
 \ No newline at end of file
@@ -83,7 +83,7 @@ tttttttttttttttttttttttttttttttt
 new file mode 100644
 tttttttttttttttttttt
 index 0000000..1a2b3c4
-      nnnnnnn..nnnnnnn
+tttttttttttttttttttttt
 Binary files /dev/null and b/logo.png differ
 tttttttttttttttttttttttttttttttttttttttttttt
 diff --git a/gone.txt b/gone.txt
@@ -91,7 +91,7 @@ tttttttttttttttttttttttttttttttt
 deleted file mode 100644
 tttttttttttttttttttttttt
 index 5d6e7f8..0000000
-      nnnnnnn..nnnnnnn
+tttttttttttttttttttttt
 --- a/gone.txt
 tttttttttttttt
 +++ /dev/null

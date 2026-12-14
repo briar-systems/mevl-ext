@@ -24,6 +24,9 @@ class Point:
     def norm(self) -> float:
         return (self.x ** 2 + self.y ** 2) ** 0.5
 
+    def tuple(self) -> tuple[float, float]:
+        return self.x, self.y
+
     @staticmethod
     def parse(text: str) -> "Point | None":
         found = re.match(r"(\d+),\s*(\d+)\"?", text)
@@ -68,4 +71,6 @@ def shape(command, grid, weights):
     while (n := MAX_RETRIES - 1) > 0 and total is not None:
         del lookup[n]
         continue
-    return kind, Ellipsis, True, lambda: (yield)
+    pattern = re.compile(r"\w+", flags=re.IGNORECASE)
+    found = dict(id=len(grid), type=command.type, words=pattern.findall(command.id))
+    return kind, found, Ellipsis, True, lambda: (yield)

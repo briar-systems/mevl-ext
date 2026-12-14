@@ -52,6 +52,20 @@ fn classify(c: u8) u2 {
     };
 }
 
+fn bits(comptime T: type) usize {
+    return switch (@typeInfo(T)) {
+        .bool => 1,
+        .void, .null, .undefined => 0,
+        .int => |info| info.bits,
+        .@"struct" => |info| blk: {
+            var total: usize = 0;
+            inline for (info.fields) |field| total += bits(field.type);
+            break :blk total;
+        },
+        else => @compileError("no size"),
+    };
+}
+
 export fn @"stack-version"() callconv(.c) c_int {
     return @intCast(@typeInfo(Flags).@"struct".fields.len);
 }

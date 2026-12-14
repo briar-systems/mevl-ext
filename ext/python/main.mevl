@@ -29,6 +29,8 @@ language.add(language.spec{
             "object", "set", "str", "tuple", "type",
         ],
         constants: ["True", "False", "None", "Ellipsis", "NotImplemented", "__debug__"],
+        # keywords where they start a line, and names anywhere else
+        others: [language.words{class: "keyword", words: ["match", "case"], first: true}],
         functions: [
             "abs", "aiter", "all", "anext", "any", "ascii", "bin", "breakpoint", "callable", "chr", "classmethod",
             "compile", "delattr", "dir", "divmod", "enumerate", "eval", "exec", "filter", "format", "getattr",
@@ -40,6 +42,14 @@ language.add(language.spec{
         regions: regions,
         # only first on a line, so the @ of a @ b is no decorator
         marks: [language.mark{lead: "@", first: true}],
+        leads: [
+            # a function's name where it is made, though it is named as a builtin
+            language.lead{mark: "def ", class: "function", blanks: true},
+            # an attribute is no builtin, though it is named as one: node.type, user.id
+            language.lead{mark: ".", shapes: true},
+        ],
+        # an argument given by name is no builtin either: type=int
+        follows: [language.follow{mark: "=", class: "plain", over: true}],
         capitals: true,
         shouts: true,
         calls: true,

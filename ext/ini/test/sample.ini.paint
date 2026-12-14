@@ -32,12 +32,20 @@ fetch = +refs/heads/*:refs/remotes/origin/*
 aaaaa . .    .     ...    .       .      ..
 
 
+[alias]
+ttttttt
+	lg = log --graph --format=%h -n 20
+	aa .                     ..     nn
+	st = status --short
+	aa .
+
+
 [colors]
 tttttttt
 background = #1d1f21
-aaaaaaaaaa . .nnnnnn
+aaaaaaaaaa . ccccccc
 accent     = #ff00ff ; a note after a value is not colored
-aaaaaa     . .       .
+aaaaaa     . ccccccc .
 separator  = a;b;c
 aaaaaaaaa  .  . .
 
@@ -57,9 +65,9 @@ aaaaa      .    .       .   .  ssssss   n.
 [env]
 ttttt
 JAVA_OPTS = -Xmx512m -Dfile.encoding=UTF-8
-aaaaaaaaa .          aaaaaaaaaaaaaaa.
+aaaaaaaaa .                         .
 display name = Sync Tool
-        aaaa .
+             .
 
 
 [*.md]

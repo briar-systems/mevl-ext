@@ -32,6 +32,8 @@ language.add(language.spec{
             language.region{open: "@\"", close: "\"", class: "plain", escape: "\\"},
         ],
         marks: [language.mark{lead: "@", class: "comptime"}],
+        # a field or a tag is no type, though it is named as one: .bool, .type, .null, .Debug
+        leads: [language.lead{mark: ".", shapes: true}],
         capitals: true,
         calls: true,
     },

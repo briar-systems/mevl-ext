@@ -88,6 +88,20 @@ SELECT * FROM tree WHERE depth < $1;
 kkkkkk . kkkk      kkkkk       . .n.
 
 
+SELECT e.type, e.key, o.user, t.date, s.index AS "a ""quoted"" name"
+kkkkkk  .    .  .   .  .    .  .    .  .      kk
+FROM events e JOIN orders o ON o.event = e.id
+kkkk          kkkk          kk  .      .  .
+WHERE e.note = 'it''s a text
+kkkkk  .     . sssssssssssss
+  over two lines, and it''s one text' AND o.count > 0;
+sssssssssssssssssssssssssssssssssssss kkk  .      . n.
+
+
+SELECT E'it\'s escaped', name FROM users WHERE name LIKE '10\%' ESCAPE '\';
+kkkkkk ssssssssssssssss.      kkkk       kkkkk      kkkk ssssss kkkkkk sss.
+
+
 PRAGMA foreign_keys = ON;
 kkkkkk              . kk.
 BEGIN; UPDATE users SET balance = balance - 10 WHERE id = 7; COMMIT;
@@ -95,6 +109,6 @@ kkkkk. kkkkkk       kkk         .         . nn kkkkk    . n. kkkkkk.
 SELECT 'a text left open
 kkkkkk sssssssssssssssss
 over a line', updated_at FROM users;
-kkkk       sssssssssssssssssssssssss
+ssssssssssss.            kkkk      .
 
 

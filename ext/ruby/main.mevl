@@ -44,15 +44,28 @@ language.add(language.spec{
         marks: [
             language.mark{lead: "@@"},
             language.mark{lead: "@"},
+            # the globals that are a mark and no name
+            language.mark{lead: "$!", lone: true},
+            language.mark{lead: "$~", lone: true},
+            language.mark{lead: "$$", lone: true},
+            language.mark{lead: "$&", lone: true},
             language.mark{lead: "$"},
             # before the symbol, so the Bar of Foo::Bar is not one
             language.mark{lead: "::", class: "type"},
             language.mark{lead: ":", class: "constant"},
         ],
+        leads: [
+            # a method's name where it is made, with no ( after it or with self before it
+            language.lead{mark: "def self.", class: "function"},
+            language.lead{mark: "def ", class: "function", blanks: true, under: true},
+            # a method is no keyword, though it is named as one: range.end, thing.class
+            language.lead{mark: "."},
+        ],
         follows: [
-            language.follow{mark: "::", class: "type"},
-            # a key of a hash is a symbol
-            language.follow{mark: ":", class: "constant"},
+            # over a listed word too, so the JSON of JSON::ParserError is no key
+            language.follow{mark: "::", class: "type", over: true},
+            # a key of a hash is a symbol, though it is named as a keyword: if:, class:
+            language.follow{mark: ":", class: "constant", over: true},
             language.follow{mark: "!("},
         ],
         # a name may end in a ?, so the nil of nil? is no constant

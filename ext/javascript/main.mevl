@@ -31,7 +31,13 @@ language.add(language.spec{
             language.region{open: "`", close: "`", escape: "\\", lines: true},
         ],
         marks: [language.mark{lead: "@"}],
-        # the from before a module's name. listed, it would color the from of Array.from too
+        leads: [
+            # a member is no keyword and no type: promise.catch, items.delete, event.default
+            language.lead{mark: ".", shapes: true},
+            # a function's name where it is made, though it is Capitalized
+            language.lead{mark: "function ", class: "function", blanks: true},
+        ],
+        # the from before a module's name. listed, it would color a variable named from too
         follows: [
             language.follow{mark: " \"", class: "keyword"},
             language.follow{mark: " '", class: "keyword"},

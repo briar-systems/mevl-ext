@@ -49,6 +49,8 @@ public sealed class Stock<TKey> where TKey : notnull
         var item = this[key];
         string query = @"select name, price
             from items where kind = 1";
+        string named = @"select ""name"", price
+            from ""items"" order by ""name""";
         string path = @"C:\stock\""new""\list.txt";
         string line = $"{item.Name,-10} costs {item.Price:C2} in \"{@class}\"";
         string json = """
@@ -61,13 +63,18 @@ public sealed class Stock<TKey> where TKey : notnull
         return item.Kind switch
         {
             Kind.Fragile or Kind.Cold when item.Price > 100m => $@"{path}: {query} {line}",
-            _ => nameof(Kind.None) + json + deep + filled,
+            _ => nameof(Kind.None) + json + deep + filled + named,
         };
     }
 
     public static async IAsyncEnumerable<int> CountAsync(int[] sizes)
     {
         int[] more = [.. sizes, 1, 2];
+        int[][] pairs =
+        [
+            [1, 2],
+            [3, new Random().Next(MaxItems)],
+        ];
         foreach (var n in more) { await Task.Delay(n); yield return n * (int)(Mask >> 28); }
     }
 }

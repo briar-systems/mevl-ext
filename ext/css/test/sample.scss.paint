@@ -1,5 +1,7 @@
 // a line comment, as scss and less have
 ########################################
+@use "sass:math";
+kkkk sssssssssss.
 $accent: #ff00ff;
 ccccccc. ccccccc.
 $gap: 4px !default;
@@ -17,7 +19,7 @@ kkkkkk ffff.cccc. nnn. .
 
 
 .card {
-.     .
+.tttt .
     @include card($gap * 2);
     kkkkkkkk ffff.cccc . n..
     width: calc(100% - #{$gap});
@@ -25,7 +27,9 @@ kkkkkk ffff.cccc. nnn. .
     &:hover { color: $accent; }
     ..      . aaaaa. ccccccc. .
     .title { font-weight: bold; }
-    .      . aaaaaaaaaaa.     . .
+    .ttttt . aaaaaaaaaaa.     . .
+    &.active { width: math.div(100%, 3); }
+    ..tttttt . aaaaa.     .ttt.nnn.. n.. .
     @if $gap > 2px { margin: -$gap; } @else { margin: 0; }
     kkk cccc . nnn . aaaaaa.  cccc. . kkkkk . aaaaaa. n. .
 }

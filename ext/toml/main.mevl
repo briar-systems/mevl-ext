@@ -6,7 +6,8 @@ language.add(language.spec{
     files: [".toml"],
     comment: "#",
     syntax: language.syntax{
-        constants: ["true", "false", "inf", "nan"],
+        # - is part of a word for the keys, so a signed word is listed with its sign
+        constants: ["true", "false", "inf", "nan", "-inf", "-nan"],
         regions: [
             language.region{open: "#", class: "comment"},
             language.region{open: "\"\"\"", close: "\"\"\"", escape: "\\", lines: true},
@@ -16,10 +17,6 @@ language.add(language.spec{
             # a header ends at its bracket, so a comment after it is still one
             language.region{open: "[[", close: "]]", class: "type", first: true},
             language.region{open: "[", close: "]", class: "type", first: true},
-        ],
-        marks: [
-            # - is part of a word for the keys, so a sign and the rest of a date are led here
-            language.mark{lead: "-", class: "number"},
         ],
         follows: [language.follow{mark: "=", class: "attribute", blanks: true}],
         extra: "-.",

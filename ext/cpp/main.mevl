@@ -41,7 +41,7 @@ language.add(language.spec{
             language.region{open: "uR\"(", close: ")\"", lines: true},
             language.region{open: "UR\"(", close: ")\"", lines: true},
             language.region{open: "LR\"(", close: ")\"", lines: true},
-            # a character is one byte or an escape, so the ' between digits is not one
+            # a character literal is one character or an escape, so the ' between digits is not one
             language.region{open: "'\\'", close: "'", most: 1},
             language.region{open: "'\\", close: "'", most: 9},
             language.region{open: "'", close: "'", most: 1},
@@ -53,11 +53,29 @@ language.add(language.spec{
         marks: [
             language.mark{lead: "#error", class: "comptime", line: true, first: true},
             language.mark{lead: "#warning", class: "comptime", line: true, first: true},
-            language.mark{lead: "#", class: "comptime", first: true},
+            # blanks may stand after the #, as in #  define
+            language.mark{lead: "#", class: "comptime", first: true, blanks: true},
             language.mark{lead: "[["},
         ],
-        # a Capitalized name that is called is a function before it is a type
-        follows: [language.follow{mark: "("}],
+        leads: [
+            # a member is no type and no constant, whatever its capitals
+            language.lead{mark: "."},
+            language.lead{mark: "->"},
+            # what is made with new is a type, though a ( follows it
+            language.lead{mark: "new ", class: "type"},
+            # the name of a struct, class or union, though it is not Capitalized
+            language.lead{mark: "struct ", class: "type", blanks: true},
+            language.lead{mark: "class ", class: "type", blanks: true},
+            language.lead{mark: "union ", class: "type", blanks: true},
+            # a label where it is gone to
+            language.lead{mark: "goto ", class: "attribute", blanks: true},
+        ],
+        follows: [
+            # a Capitalized name that is called is a function before it is a type
+            language.follow{mark: "("},
+            # a label where it is set
+            language.follow{mark: ": ", class: "attribute", first: true},
+        ],
         capitals: true,
         shouts: true,
         calls: true,

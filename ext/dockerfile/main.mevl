@@ -6,9 +6,14 @@ language.add(language.spec{
     files: ["Dockerfile", "Containerfile", ".dockerfile"],
     comment: "#",
     syntax: language.syntax{
-        keywords: [
-            "FROM", "AS", "RUN", "CMD", "ENTRYPOINT", "COPY", "ADD", "ENV", "ARG", "LABEL", "EXPOSE", "VOLUME",
-            "USER", "WORKDIR", "SHELL", "HEALTHCHECK", "STOPSIGNAL", "ONBUILD", "MAINTAINER",
+        # these stand inside a line: the AS of a FROM and the CMD of a HEALTHCHECK
+        keywords: ["AS", "CMD"],
+        others: [
+            # an instruction starts its line, so the USER of ENV USER=sync is a name
+            language.words{class: "keyword", first: true, words: [
+                "FROM", "RUN", "ENTRYPOINT", "COPY", "ADD", "ENV", "ARG", "LABEL", "EXPOSE", "VOLUME",
+                "USER", "WORKDIR", "SHELL", "HEALTHCHECK", "STOPSIGNAL", "ONBUILD", "MAINTAINER",
+            ]},
         ],
         regions: [
             language.region{open: "#", class: "comment", apart: true},
@@ -19,5 +24,7 @@ language.add(language.spec{
         marks: [
             language.mark{lead: "$", class: "constant"},
         ],
+        # the instruction an ONBUILD holds
+        leads: [language.lead{mark: "ONBUILD ", class: "keyword", blanks: true}],
     },
 })

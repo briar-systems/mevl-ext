@@ -13,7 +13,8 @@ language.add(language.spec{
             language.mark{lead: "!", class: "keyword", first: true, line: true},
         ],
         follows: [language.follow{mark: "=", class: "attribute"}],
-        # the bytes of a pattern are one word, so a digit inside one is no number
+        # a pattern holds no numbers, and its bytes are one word, so an attribute's name is whole
+        numbers: false,
         extra: "-./*?[]~!#\\",
     },
 })

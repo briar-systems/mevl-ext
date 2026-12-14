@@ -28,7 +28,7 @@ language.add(language.spec{
             language.region{open: "r%\"", close: "\"%", level: "#", lines: true},
             language.region{open: "br%\"", close: "\"%", level: "#", lines: true},
             language.region{open: "cr%\"", close: "\"%", level: "#", lines: true},
-            # a character is one byte or an escape. anything longer between two ' is lifetimes
+            # a character literal is one character or an escape. anything longer between two ' is lifetimes
             language.region{open: "'\\'", close: "'", most: 1},
             language.region{open: "'\\", close: "'", most: 9},
             language.region{open: "'", close: "'", most: 1},
@@ -42,6 +42,8 @@ language.add(language.spec{
             # a raw name is no keyword
             language.mark{lead: "r#", class: "plain"},
         ],
+        # a function's name where it is made, though a < follows it and no (
+        leads: [language.lead{mark: "fn ", class: "function", blanks: true}],
         follows: [
             language.follow{mark: "!(", class: "comptime"},
             language.follow{mark: "![", class: "comptime"},

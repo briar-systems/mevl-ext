@@ -123,7 +123,7 @@ sssssssssss.
     public static void main(String[] args) throws Exception {
     kkkkkk kkkkkk tttt ffff.tttttt..     . kkkkkk ttttttttt .
         Function<Shape, Double> f = Shapes::area;
-        tttttttt.ttttt. tttttt.   . tttttt..    .
+        tttttttt.ttttt. tttttt.   . tttttt..ffff.
         Map<String, Integer> counts = Map.of("circle", 1, "square", 2);
         ttt.tttttt. ttttttt.        . ttt.ff.ssssssss. n. ssssssss. n..
         int n = args.length > 0 ? Integer.parseInt(args[0]) : (int) (MASK >>> 28);

@@ -47,6 +47,10 @@ module Geometry
       { :name => @name, sides: @sides.size, "unit": @unit, kind: closed? ? :closed : :open }
     end
 
+    def tag(range = 3..8)
+      li name, class: "shape", if: range.begin <= sides.size && sides.size <= range.end
+    end
+
     def self.parse(text)
       data = JSON.parse(text, symbolize_names: true)
       return nil unless data in { sides: Array => sides, name: String => name }
@@ -69,4 +73,5 @@ puts <<~TEXT
   A heredoc is read as code, so this text isn't a string
   and the words if and end are colored in it.
 TEXT
+abort $!.message if $! && !$?.success?
 half = square.sides.size / 2 unless square.nil? || square.sides =~ /["#]/

@@ -14,7 +14,12 @@ language.add(language.spec{
             language.region{open: "[", close: "]", class: "type", first: true},
             language.region{open: "\"", close: "\"", escape: "\\", most: 255},
         ],
-        follows: [language.follow{mark: "=", class: "attribute", blanks: true}],
+        marks: [
+            # a color. a # with a blank after it leads no word, so it stays as it is
+            language.mark{lead: "#", class: "constant", apart: true},
+        ],
+        # first, so the = inside a value makes no key of the word before it
+        follows: [language.follow{mark: "=", class: "attribute", blanks: true, first: true}],
         fold: true,
         extra: "-.",
     },

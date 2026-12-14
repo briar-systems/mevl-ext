@@ -49,6 +49,11 @@ cache.set("b", cache.get("a") ?? 0);
 const config = JSON.parse(await read(new URL("./config.json", import.meta.url), "utf8"));
 const view = <Panel title="Counter" hidden={false}>It's {config.name}</Panel>;
 
+function Panel({ title }) {
+  const loaded = import(`./panels/${title}.js`).then((mod) => mod.default);
+  return loaded.catch(console.error).finally(() => cache.delete(title));
+}
+
 try {
   if (!config.items?.length) throw new TypeError(`no items in ${path.basename(".")}`);
   switch (config.mode) {

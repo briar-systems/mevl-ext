@@ -2,6 +2,7 @@
 CC       := gcc
 CFLAGS   ?= -O2 -Wall -DVERSION=\"1.4\" --std=c11
 LDLIBS   += -lm
+override CFLAGS += -fPIC
 PREFIX    = /usr/local
 SRC      := $(wildcard src/*.c)
 OBJ      := $(patsubst src/%.c,build/%.o,$(SRC))
@@ -41,6 +42,13 @@ test-unit: all
 install: all
 	install -m 755 build/sync$(EXE) $(DESTDIR)$(PREFIX)/bin/
 	scp build/sync deploy@host:/srv/bin
+
+check: all
+	@if [ -x build/sync$(EXE) ]; then echo "ok: $<"; else exit 1; fi
+	@echo "built on $$(date) for $(PREFIX), newer: $?"
+
+tags : $(SRC)
+	ctags $+
 
 clean::
 	rm -rf build   # everything made

@@ -8,9 +8,8 @@ language.add(language.spec{
     tab: 2,
     indent: "spaces",
     syntax: language.syntax{
-        # with - in a word, the document mark and the dash of a list item are words
-        keywords: ["---"],
-        constants: ["true", "false", "null"],
+        # with - and ~ in a word, the dash of a list item and the ~ of nothing are words
+        constants: ["true", "false", "null", "~", ".inf", "-.inf", ".nan"],
         others: [language.words{class: "punct", words: ["-"]}],
         regions: [
             language.region{open: "#", class: "comment", apart: true},
@@ -18,24 +17,22 @@ language.add(language.spec{
             language.region{open: "'", close: "'", most: 255},
         ],
         marks: [
-            language.mark{lead: "...", class: "keyword", first: true, line: true},
-            language.mark{lead: "!!", class: "type"},
-            language.mark{lead: "!", class: "type"},
-            language.mark{lead: "&", class: "comptime"},
-            language.mark{lead: "*", class: "comptime"},
+            language.mark{lead: "---", class: "keyword", flush: true, lone: true},
+            language.mark{lead: "...", class: "keyword", flush: true, lone: true},
+            # apart, so the marks inside a value, as those of a*b?x=1&y=2, lead nothing
+            language.mark{lead: "!!", class: "type", apart: true},
+            language.mark{lead: "!", class: "type", apart: true},
+            language.mark{lead: "&", class: "comptime", apart: true},
+            language.mark{lead: "*", class: "comptime", apart: true},
         ],
         follows: [
-            # a key has a blank or the line's end after its colon: not a url, a path or a port
-            language.follow{mark: ":/", class: "plain"},
-            language.follow{mark: ":0", class: "plain"}, language.follow{mark: ":1", class: "plain"},
-            language.follow{mark: ":2", class: "plain"}, language.follow{mark: ":3", class: "plain"},
-            language.follow{mark: ":4", class: "plain"}, language.follow{mark: ":5", class: "plain"},
-            language.follow{mark: ":6", class: "plain"}, language.follow{mark: ":7", class: "plain"},
-            language.follow{mark: ":8", class: "plain"}, language.follow{mark: ":9", class: "plain"},
-            language.follow{mark: ":", class: "attribute"},
+            # a key has a blank or the line's end after its colon: not a url, a path or a port.
+            # over, so true: is a key though true is listed
+            language.follow{mark: ": ", class: "attribute", over: true},
         ],
         fold: true,
-        # a ' is part of a word, so the one in it's opens no text
-        extra: "-'",
+        # a ' is part of a word, so the one in it's opens no text.
+        # so are . and /, so a path, a version and a key with dots in it are each one word
+        extra: "-'./~",
     },
 })

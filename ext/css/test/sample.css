@@ -27,6 +27,12 @@ a:hover, li:nth-child(2n + 1)::before, input[type="text"]:focus {
 
 #header .nav-item{color:red;z-index:-1}
 
+ul.menu > li.active a, .btn.btn-primary:not(.disabled) {
+    padding: 1.5em .25em -.5em;
+    background-image: url(img/sprite.png);
+    mask: url("data:image/svg+xml,<svg><path transform='rotate(45)'/></svg>");
+}
+
 @media (min-width: 600px) and (max-width: 1024px) {
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 }

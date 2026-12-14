@@ -43,7 +43,7 @@ kkkk       .nnnn
 RUN apk add --no-cache ca-certificates tzdata && adduser -D -u 1000 sync
 kkk         ..  .        .                    ..         .  .  nnnn
 ENV USER=sync HOME=/home/$USER
-kkk kkkk.         ..    .ccccc
+kkk     .         ..    .ccccc
 COPY --from=build --chown=sync:sync /out/sync /usr/local/bin/sync
 kkkk ..    .      ..     .    .     .   .     .   .     .   .
 ADD https://example.com/ca.pem#pin /etc/ssl/extra.pem

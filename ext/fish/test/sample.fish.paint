@@ -16,12 +16,14 @@ fffffffffffff           aaaaa..     .    ..  .
 
 abbr --add gco git checkout
 ffff
+abbr --add gsw git switch
+ffff
 alias ll 'ls -la --color=auto'
 fffff    sssssssssssssssssssss
 
 
 function backup --description "copy a file beside itself, as it's \"named\"" --argument-names file suffix
-kkkkkkkk                      ssssssssssssssssssssssssssssssssssssssssssssss
+kkkkkkkk ffffff               ssssssssssssssssssssssssssssssssssssssssssssss
     if not test -f "$file"
     kk kkk ffff    sssssss
         echo "no such file: $file, status $status" >&2
@@ -45,7 +47,7 @@ kkk
 
 
 function on-exit --on-event fish_exit
-kkkkkkkk
+kkkkkkkk fffffff
     set_color --bold yellow; echo bye; set_color normal
     fffffffff              . ffff    . fffffffff
 end

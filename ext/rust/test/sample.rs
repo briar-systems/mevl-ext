@@ -45,6 +45,7 @@ impl<'src, T: Display + 'static> Lexer<'src, T> {
         let token = match c {
             'a'..='z' | 'A'..='Z' | '_' => Token::Word(self.text),
             '\'' | '"' | '\\' | '\n' | '\x7f' | '\u{1F600}' => Token::Quote(c),
+            'é' | '→' => Token::Quote(c),
             _ if c.is_ascii_digit() => Token::Number(1.5e-3 + 2.0_f64 + square!(3) as f64),
             _ => return None,
         };

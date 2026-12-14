@@ -19,7 +19,7 @@ $$$$$$$ ccc.   . .... fffffff.      .     $$$$$$$$$$... $$$$$$$$$$$.
 #if defined(__GNUC__) && !defined(RING_NO_INLINE)
 $$$ $$$$$$$.        . .. .$$$$$$$.cccccccccccccc.
 #  define RING_INLINE static inline
-.         ccccccccccc kkkkkk kkkkkk
+$$$$$$$$$ ccccccccccc kkkkkk kkkkkk
 #elif __has_include(<stdalign.h>)
 $$$$$ $$$$$$$$$$$$$..        . ..
 #warning no inline here, the ring's push will be a call
@@ -33,7 +33,7 @@ $$$$$$
 
 
 typedef struct ring {
-kkkkkkk kkkkkk      .
+kkkkkkk kkkkkk tttt .
     uint32_t head, tail;
     tttttttt     .     .
     double   data[RING_CAP]; // newest at head
@@ -43,7 +43,7 @@ kkkkkkk kkkkkk      .
 
 
 enum mode { MODE_OFF = 0, MODE_ON = 0x1F, MODE_MASK = 0b1010'1010 };
-kkkk      . cccccccc . n. ccccccc . nnnn. ccccccccc . nnnnnn.nnnn ..
+kkkk tttt . cccccccc . n. ccccccc . nnnn. ccccccccc . nnnnnn.nnnn ..
 
 
 static const char *names[] = { "off", "on \"hot\"", u8"caf\xc3\xa9", L"wide" };
@@ -74,6 +74,30 @@ aaaaaaaaaaa.. kkkkkk tttt fffffffff.       . . tttttt  .
 .
 
 
+/* the registers of a timer, named as its datasheet names them */
+#################################################################
+struct timer { volatile uint32_t CTRL, COUNT; };
+kkkkkk ttttt . kkkkkkkk tttttttt cccc. ccccc. ..
+union word { uint32_t u; float f; };
+kkkkk tttt . tttttttt  . ttttt  . ..
+
+
+static uint32_t timer_restart(struct timer *t, union word seed)
+kkkkkk tttttttt fffffffffffff.kkkkkk ttttt . . kkkkk tttt     .
+{
+.
+    uint32_t was = t->COUNT;
+    tttttttt     .  ..     .
+    t->CTRL |= MODE_ON;
+     ..     .. ccccccc.
+    t->COUNT = seed.u;
+     ..      .     . .
+    return was;
+    kkkkkk    .
+}
+.
+
+
 static int classify(int c)
 kkkkkk ttt ffffffff.ttt  .
 {
@@ -85,11 +109,11 @@ kkkkkk ttt ffffffff.ttt  .
     case '\x7f': case '\0': return 2;
     kkkk ssssss. kkkk ssss. kkkkkk n.
     default: goto out;
-    kkkkkkk. kkkk    .
+    kkkkkkk. kkkk aaa.
     }
     .
 out:
-   .
+aaa.
     return c == '"' ? 3 : 0;
     kkkkkk   .. sss . n . n.
 }

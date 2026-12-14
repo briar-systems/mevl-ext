@@ -1,21 +1,23 @@
 # build the sync tool
 #####################
 CC       := gcc
-         ..
+cc       ..
 CFLAGS   ?= -O2 -Wall -DVERSION=\"1.4\" --std=c11
-         ..                    ...nnn..      .
+cccccc   ..                    ...nnn..      .
 LDLIBS   += -lm
-         ..
+cccccc   ..
+override CFLAGS += -fPIC
+kkkkkkkk cccccc ..
 PREFIX    = /usr/local
-          .
+cccccc    .
 SRC      := $(wildcard src/*.c)
-         .. ccccccccccccccccccc
+ccc      .. ccccccccccccccccccc
 OBJ      := $(patsubst src/%.c,build/%.o,$(SRC))
-         .. cccccccccccccccccccccccccccccccccccc
+ccc      .. cccccccccccccccccccccccccccccccccccc
 DOCS      = ${PREFIX}/share/doc
-          . ccccccccc
+cccc      . ccccccccc
 URL:=https://example.com/sync#latest
-   ..     .                  .
+ccc..     .                  .
 
 
 include config.mk
@@ -27,15 +29,15 @@ kkkkkkkk cccccccccccc
 ifeq ($(OS),Windows_NT)
 kkkk .ccccc.          .
 EXE := .exe
-    ..
+ccc ..
 else ifdef DEBUG
-kkkk kkkkk
+kkkk kkkkk ccccc
 CFLAGS += -g
-       ..
+cccccc ..
 else
 kkkk
 EXE :=
-    ..
+ccc ..
 endif
 kkkkk
 
@@ -73,7 +75,7 @@ fffff.
 test-unit: all
 fffffffff.
 	@for t in tests/*.sh; do sh $$t || exit $$?; done
-	.               .   .       ..  ..      ccc.
+	.               .   .       ..  ..      ....
 	curl -fsS http://localhost:8080/health
 	              .           .nnnn
 
@@ -86,6 +88,20 @@ fffffff.
 	                     .    .
 
 
+check: all
+fffff.
+	@if [ -x build/sync$(EXE) ]; then echo "ok: $<"; else exit 1; fi
+	.   .              cccccc ..           .  . cc..           n.
+	@echo "built on $$(date) for $(PREFIX), newer: $?"
+	.     .         ...    .     ccccccccc.      . cc.
+
+
+tags : $(SRC)
+ffff . cccccc
+	ctags $+
+	      cc
+
+
 clean::
 fffff..
 	rm -rf build   # everything made
@@ -93,7 +109,7 @@ fffff..
 
 
 define banner
-kkkkkk
+kkkkkk cccccc
   @echo "== $(1) =="
   .     ... cccc ...
 endef
@@ -101,6 +117,6 @@ kkkkk
 
 
 export PATH := $(CURDIR)/tools:$(PATH)
-kkkkkk      .. ccccccccc      .ccccccc
+kkkkkk cccc .. ccccccccc      .ccccccc
 
 

@@ -23,6 +23,8 @@ language.add(language.spec{
             language.region{open: "'", close: "'", escape: "\\"},
         ],
         marks: [language.mark{lead: "@"}],
+        # a method named and not called
+        leads: [language.lead{mark: "::", class: "function"}],
         capitals: true,
         shouts: true,
         calls: true,

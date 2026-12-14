@@ -7,6 +7,7 @@ set -l mask (math "0xFF + 2" x 1.5e-3)
 fish_add_path --prepend $HOME/.local/bin ~/go/bin
 
 abbr --add gco git checkout
+abbr --add gsw git switch
 alias ll 'ls -la --color=auto'
 
 function backup --description "copy a file beside itself, as it's \"named\"" --argument-names file suffix

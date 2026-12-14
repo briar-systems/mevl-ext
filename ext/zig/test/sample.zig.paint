@@ -106,6 +106,34 @@ kk ffffffff. . tt. tt .
 .
 
 
+fn bits(comptime T: type) usize {
+kk ffff.kkkkkkkk t. tttt. ttttt .
+    return switch (@typeInfo(T)) {
+    kkkkkk kkkkkk .$$$$$$$$$.t.. .
+        .bool => 1,
+        .     .. n.
+        .void, .null, .undefined => 0,
+        .    . .    . .          .. n.
+        .int => |info| info.bits,
+        .    .. .    .     .    .
+        .@"struct" => |info| blk: {
+        .          .. .    .    . .
+            var total: usize = 0;
+            kkk      . ttttt . n.
+            inline for (info.fields) |field| total += bits(field.type);
+            kkkkkk kkk .    .      . .     .       .. ffff.     .    ..
+            break :blk total;
+            kkkkk .         .
+        },
+        ..
+        else => @compileError("no size"),
+        kkkk .. $$$$$$$$$$$$$.sssssssss..
+    };
+    ..
+}
+.
+
+
 export fn @"stack-version"() callconv(.c) c_int {
 kkkkkk kk                 .. kkkkkkkk.. . ttttt .
     return @intCast(@typeInfo(Flags).@"struct".fields.len);

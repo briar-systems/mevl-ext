@@ -49,11 +49,17 @@ language.add(language.spec{
         regions: [
             language.region{open: "--", class: "comment"},
             language.region{open: "/*", close: "*/", class: "comment", lines: true},
-            language.region{open: "'", close: "'"},
+            # a quote written twice is a quote inside, so a text can run over lines and end where it does
+            language.region{open: "'", close: "'", lines: true, twice: true},
+            # postgres's text with escapes, where \' is a quote inside too
+            language.region{open: "E'", close: "'", escape: "\\", lines: true, twice: true},
+            language.region{open: "e'", close: "'", escape: "\\", lines: true, twice: true},
             # a quoted name is a name, and no word inside it is a keyword
-            language.region{open: "\"", close: "\"", class: "plain"},
-            language.region{open: "`", close: "`", class: "plain"},
+            language.region{open: "\"", close: "\"", class: "plain", twice: true},
+            language.region{open: "`", close: "`", class: "plain", twice: true},
         ],
+        # a name stands after a dot, so the key of t.key is no keyword
+        leads: [language.lead{mark: "."}],
         fold: true,
     },
 })

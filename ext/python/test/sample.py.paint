@@ -50,6 +50,12 @@ ssssssssssssssssssssssssssss
         kkkkkk .    .  .. n .     .  .. n. .. nnn
 
 
+    def tuple(self) -> tuple[float, float]:
+    kkk fffff.    . .. ttttt.ttttt. ttttt..
+        return self.x, self.y
+        kkkkkk     . .     .
+
+
     @staticmethod
     aaaaaaaaaaaaa
     def parse(text: str) -> "Point | None":
@@ -111,13 +117,13 @@ kkkkk kkk fffff.    . tttt.ttt. ttt.. .. tttt.ttttt..
 def shape(command, grid, weights):
 kkk fffff.       .     .        ..
     match command:
-                 .
+    kkkkk        .
         case ["go", direction] if direction in {"n", "s"}:
-             .ssss.          . kk           kk .sss. sss..
+        kkkk .ssss.          . kk           kk .sss. sss..
             kind = type(direction)
                  . tttt.         .
         case _:
-              .
+        kkkk  .
             kind = NotImplemented
                  . cccccccccccccc
     type Grid = list[list[int]]
@@ -138,7 +144,11 @@ kkk fffff.       .     .        ..
         kkk       . .
         continue
         kkkkkkkk
-    return kind, Ellipsis, True, lambda: (yield)
-    kkkkkk     . cccccccc. cccc. kkkkkk. .kkkkk.
+    pattern = re.compile(r"\w+", flags=re.IGNORECASE)
+            .   .fffffff.ssssss.      .  .cccccccccc.
+    found = dict(id=len(grid), type=command.type, words=pattern.findall(command.id))
+          . tttt.  .fff.    ..     .       .    .      .       .fffffff.       .  ..
+    return kind, found, Ellipsis, True, lambda: (yield)
+    kkkkkk     .      . cccccccc. cccc. kkkkkk. .kkkkk.
 
 

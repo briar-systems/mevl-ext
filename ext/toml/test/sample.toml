@@ -26,6 +26,7 @@ retries = 3
 timeout = 2.5
 offset = -12
 drift = -0.25
+tier-2 = -1
 scale = 1e-3
 big = 1_000_000
 mask = 0xFF

@@ -18,6 +18,10 @@ local deep = [==[ with ]] inside ]==]
 kkkkk      . ssssssssssssssssssssssss
 local n = 0x1F + 1.5e-3 + 10
 kkkkk   . nnnn . nnnnnn . nn
+local limit <const> = 3
+kkkkk       aaaaaaa . n
+local log <close> = io.open("greet.log", "a")
+kkkkk     aaaaaaa .   .ffff.sssssssssss. sss.
 
 
 local function greet(name)
@@ -33,9 +37,9 @@ kkkkk kkkkkkkk fffff.    .
   end
   kkk
   for i = 1, 3 do goto done end
-  kkk   . n. n kk kkkk      kkk
+  kkk   . n. n kk kkkk aaaa kkk
   ::done::
-  ..    ..
+  aaaaaa..
   return true
   kkkkkk cccc
 end

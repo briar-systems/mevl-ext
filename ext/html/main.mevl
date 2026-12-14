@@ -15,10 +15,11 @@ language.add(language.spec{
             language.region{open: "='", close: "'", lines: true},
         ],
         marks: [
-            language.mark{lead: "</", class: "keyword"},
-            language.mark{lead: "<", class: "keyword"},
+            # named, as a tag and an entity start with a letter, which the 10 of n<10 and the 1 of n&1 do not
+            language.mark{lead: "</", class: "keyword", named: true},
+            language.mark{lead: "<", class: "keyword", named: true},
             language.mark{lead: "&#", class: "constant"},
-            language.mark{lead: "&", class: "constant"},
+            language.mark{lead: "&", class: "constant", named: true},
         ],
         follows: [language.follow{mark: "=", class: "attribute"}],
         extra: "-:",

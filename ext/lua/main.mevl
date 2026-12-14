@@ -17,6 +17,15 @@ language.add(language.spec{
             language.region{open: "\"", close: "\"", escape: "\\"},
             language.region{open: "'", close: "'", escape: "\\"},
         ],
+        marks: [
+            # a label where it is set
+            language.mark{lead: "::"},
+            # what a local is declared as
+            language.mark{lead: "<const>", lone: true},
+            language.mark{lead: "<close>", lone: true},
+        ],
+        # a label where it is gone to
+        leads: [language.lead{mark: "goto ", class: "attribute", blanks: true}],
         calls: true,
     },
 })

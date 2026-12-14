@@ -55,6 +55,11 @@ final class Polygon extends Base implements Shape, Measured
         return $total / 2 * $this->unit->factor();
     }
 
+    public function list(?callable $match = null): array
+    {
+        return $match ? array_filter($this->sides, $match) : $this->parent->list();
+    }
+
     public static function parse(string $json, bool $strict = TRUE): ?static
     {
         $data = json_decode($json, true, flags: JSON_THROW_ON_ERROR) ?? [];
@@ -75,3 +80,4 @@ EOT;
 echo sprintf("%s: %05.2f\n", Polygon::KIND, (new Polygon([1.5, 2]))->area()), PHP_EOL;
 ?>
 <p class="note">After the closing tag the page is read as PHP still.</p>
+<p><?= $text ?></p>

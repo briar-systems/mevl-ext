@@ -51,9 +51,11 @@ aaaaaaa . n
 timeout = 2.5
 aaaaaaa . nnn
 offset = -12
-aaaaaa . nnn
+aaaaaa . .nn
 drift = -0.25
-aaaaa . nnnnn
+aaaaa . .nnnn
+tier-2 = -1
+aaaaaa . .n
 scale = 1e-3
 aaaaa . nnnn
 big = 1_000_000
@@ -63,11 +65,11 @@ aaaa . nnnn
 ceiling = +inf
 aaaaaaa . .ccc
 floor = -inf
-aaaaa . nnnn
+aaaaa . cccc
 missing = nan
 aaaaaaa . ccc
 released = 1979-05-27T07:32:00Z
-aaaaaaaa . nnnnnnnnnnnnn.nn.nnn
+aaaaaaaa . nnnn.nn.nnnnn.nn.nnn
 daily = 07:32:00.5
 aaaaa . nn.nn.nnnn
 
@@ -95,7 +97,7 @@ sss
 [matrix]
 tttttttt
 point = { x = 1, y = -2 }
-aaaaa . . a . n. a . nn .
+aaaaa . . a . n. a . .n .
 rows = [
 aaaa . .
     [1, 2],

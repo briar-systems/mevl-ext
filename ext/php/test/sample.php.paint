@@ -112,6 +112,16 @@ kkkkk kkkkk ttttttt kkkkkkk tttt kkkkkkkkkk ttttt. tttttttt
     .
 
 
+    public function list(?callable $match = null): array
+    kkkkkk kkkkkkkk ffff..tttttttt aaaaaa . cccc.. ttttt
+    {
+    .
+        return $match ? array_filter($this->sides, $match) : $this->parent->list();
+        kkkkkk aaaaaa . ffffffffffff.aaaaa..     . aaaaaa. . aaaaa..      ..ffff...
+    }
+    .
+
+
     public static function parse(string $json, bool $strict = TRUE): ?static
     kkkkkk kkkkkk kkkkkkkk fffff.tttttt aaaaa. tttt aaaaaaa . cccc.. .kkkkkk
     {
@@ -149,8 +159,10 @@ ccc.
 echo sprintf("%s: %05.2f\n", Polygon::KIND, (new Polygon([1.5, 2]))->area()), PHP_EOL;
 kkkk fffffff.ssssssssssssss. ttttttt..cccc. .kkk ttttttt..nnn. n.....ffff.... ccccccc.
 ?>
-..
+$$
 <p class="note">After the closing tag the page is read as PHP still.</p>
 .  kkkkk.ssssss.ttttt                                  kk ccc      ... .
+<p><?= $text ?></p>
+. .$$$ aaaaa $$.. .
 
 

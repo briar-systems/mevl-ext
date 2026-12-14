@@ -44,8 +44,16 @@ language.add(language.spec{
         ],
         marks: [
             language.mark{lead: "$"},
-            # the <?php that opens a file
+            # the tags that open and close the code: <?php, <?= and ?>
+            language.mark{lead: "<?=", class: "comptime", lone: true},
             language.mark{lead: "<?", class: "comptime"},
+            language.mark{lead: "?>", class: "comptime", lone: true},
+        ],
+        leads: [
+            # a member is no keyword and no builtin, though it is named as one: ->list, ->print()
+            language.lead{mark: "->"},
+            # a function's name where it is made, though it is named as a keyword
+            language.lead{mark: "function ", class: "function", blanks: true},
         ],
         capitals: true,
         shouts: true,

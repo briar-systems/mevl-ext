@@ -31,7 +31,7 @@ language.add(language.spec{
             language.region{open: "u\"", close: "\"", escape: "\\"},
             language.region{open: "U\"", close: "\"", escape: "\\"},
             language.region{open: "L\"", close: "\"", escape: "\\"},
-            # a character is one byte or an escape, so the ' between digits is not one
+            # a character literal is one character or an escape, so the ' between digits is not one
             language.region{open: "'\\'", close: "'", most: 1},
             language.region{open: "'\\", close: "'", most: 9},
             language.region{open: "'", close: "'", most: 1},
@@ -43,9 +43,23 @@ language.add(language.spec{
         marks: [
             language.mark{lead: "#error", class: "comptime", line: true, first: true},
             language.mark{lead: "#warning", class: "comptime", line: true, first: true},
-            language.mark{lead: "#", class: "comptime", first: true},
+            # blanks may stand after the #, as in #  define
+            language.mark{lead: "#", class: "comptime", first: true, blanks: true},
             language.mark{lead: "[["},
         ],
+        leads: [
+            # a member is no constant, though registers are named in capitals
+            language.lead{mark: "."},
+            language.lead{mark: "->"},
+            # the tag a struct, union or enum is named by
+            language.lead{mark: "struct ", class: "type", blanks: true},
+            language.lead{mark: "union ", class: "type", blanks: true},
+            language.lead{mark: "enum ", class: "type", blanks: true},
+            # a label where it is gone to
+            language.lead{mark: "goto ", class: "attribute", blanks: true},
+        ],
+        # a label where it is set
+        follows: [language.follow{mark: ": ", class: "attribute", first: true}],
         shouts: true,
         calls: true,
     },

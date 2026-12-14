@@ -18,6 +18,8 @@ $$$ .$$$$$$$.cccccc. .. $$$$$$$$$$$ .. nnnnnnn
 $$$$$$$ fffff.   .    ..fffffff.      . ssssssssss. cccccccc. cccccccc.    .
 #elif __has_include(<format>)
 $$$$$ $$$$$$$$$$$$$..      ..
+#  define TRACE(msg) ((void)0)
+$$$$$$$$$ fffff.   . ..tttt.n.
 #warning tracing is off, std::println isn't here
 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
 #else
@@ -98,6 +100,30 @@ static const auto kRaws = std::tuple{u8R"(a "b")", uR"(c)", UR"(d)"};
 kkkkkk kkkkk kkkk       .    ..     .ssssssssssss. sssssss. sssssss..
 static const char8_t* kName = u8"caf\xc3\xa9";
 kkkkkk kkkkk ttttttt.       . sssssssssssssss.
+
+
+// a slot of the cache, its members named as the wire format names them
+#######################################################################
+struct slot { slot* Next; int Hits; };
+kkkkkk tttt .     . tttt. ttt tttt. ..
+
+
+slot* Touch(slot* at, const slot& from) {
+    . fffff.    .   . kkkkk     .     . .
+    auto* made = new slot{at->Next, from.Hits + 1};
+    kkkk.      . kkk tttt.  ..    .     .     . n..
+    if (made->Hits > CACHE_LIMIT) goto drop;
+    kk .    ..     . ccccccccccc. kkkk aaaa.
+    return new slot(*made);
+    kkkkkk kkk tttt..    ..
+drop:
+aaaa.
+    delete made;
+    kkkkkk     .
+    return at;
+    kkkkkk   .
+}
+.
 
 
 bool IsSpace(char c) { return c == ' ' || c == '\t' || c == '\'' || c == '\\' || c == '\x0b'; }

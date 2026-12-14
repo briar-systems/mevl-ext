@@ -43,6 +43,13 @@ WITH RECURSIVE tree(id, depth) AS (
 )
 SELECT * FROM tree WHERE depth < $1;
 
+SELECT e.type, e.key, o.user, t.date, s.index AS "a ""quoted"" name"
+FROM events e JOIN orders o ON o.event = e.id
+WHERE e.note = 'it''s a text
+  over two lines, and it''s one text' AND o.count > 0;
+
+SELECT E'it\'s escaped', name FROM users WHERE name LIKE '10\%' ESCAPE '\';
+
 PRAGMA foreign_keys = ON;
 BEGIN; UPDATE users SET balance = balance - 10 WHERE id = 7; COMMIT;
 SELECT 'a text left open

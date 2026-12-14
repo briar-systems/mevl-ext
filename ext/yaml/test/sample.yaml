@@ -13,9 +13,12 @@ env:
   offset: -12
   released: 2024-01-15
   verbose: True
+  ceiling: .inf
   nothing: null
   empty: ~
   answer: yes
+  cache: ~/.cache/sync
+  note: turn it on, no questions asked
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -32,6 +35,11 @@ jobs:
 defaults: &defaults
   image: nginx:1.25-alpine
   restart: always
+labels:
+  app.kubernetes.io/name: sync
+  version: v1.4.0
+  true: enabled
+  null: unknown
 services:
   web:
     <<: *defaults

@@ -49,7 +49,7 @@ node_modules/
 vendor/3rdparty/
 
 3rdparty-cache/
-nnnnnnnn
+
 .venv/
 
 __pycache__/
@@ -75,6 +75,6 @@ kkkkkkkkkkkkk
 \!important.txt
 
 doc/draft #2.md
-          .n
+
 
 

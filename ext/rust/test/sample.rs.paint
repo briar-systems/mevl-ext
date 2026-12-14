@@ -75,7 +75,7 @@ kkkk.aaaa. t. ttttttt . aaaaaaa. ttttt.aaaa. t. .
 
 
     fn longest<'a, 'b: 'a>(a: &'a str, b: &'b str) -> &'a str {
-    kk        .aa. aa. aa.. . .aa ttt.  . .aa ttt. .. .aa ttt .
+    kk fffffff.aa. aa. aa.. . .aa ttt.  . .aa ttt. .. .aa ttt .
         if a.len() >= b.len() { a } else { b }
         kk  .fff.. ..  .fff.. .   . kkkk .   .
     }
@@ -92,6 +92,8 @@ kkkk.aaaa. t. ttttttt . aaaaaaa. ttttt.aaaa. t. .
             sss...sss . sss...sss . sss .. ttttt..tttt.kkkk.    ..
             '\'' | '"' | '\\' | '\n' | '\x7f' | '\u{1F600}' => Token::Quote(c),
             ssss . sss . ssss . ssss . ssssss . sssssssssss .. ttttt..ttttt. ..
+            'é' | '→' => Token::Quote(c),
+            ssss . sssss .. ttttt..ttttt. ..
             _ if c.is_ascii_digit() => Token::Number(1.5e-3 + 2.0_f64 + square!(3) as f64),
               kk  .ffffffffffffff.. .. ttttt..tttttt.nnnnnn . nnnnnnn . $$$$$$..n. kk ttt..
             _ => return None,

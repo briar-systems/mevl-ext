@@ -13,11 +13,13 @@ language.add(language.spec{
         ],
         constants: ["true", "false"],
         functions: [
-            "alias", "bg", "builtin", "cd", "command", "declare", "dirs", "disown", "echo", "eval", "exec", "export",
+            "alias", "bg", "builtin", "cd", "command", "declare", "dirs", "disown", "echo", "eval", "export",
             "fg", "getopts", "hash", "jobs", "kill", "let", "local", "mapfile", "popd", "printf", "pushd", "pwd",
             "read", "readarray", "readonly", "set", "shift", "shopt", "source", "test", "trap", "type", "typeset",
             "ulimit", "umask", "unalias", "unset", "wait",
         ],
+        # exec is the builtin where it starts a line, and after docker or bundle it is a word
+        others: [language.words{class: "function", words: ["exec"], first: true}],
         regions: [
             language.region{open: "#", class: "comment", apart: true},
             language.region{open: "\"", close: "\"", escape: "\\"},
@@ -26,8 +28,18 @@ language.add(language.spec{
             language.region{open: "`", close: "`", escape: "\\"},
             language.region{open: "$\{", close: "}", class: "attribute", nest: true},
         ],
-        marks: [language.mark{lead: "$"}],
+        marks: [
+            # the parameters that are a mark and no name
+            language.mark{lead: "$?", lone: true},
+            language.mark{lead: "$#", lone: true},
+            language.mark{lead: "$@", lone: true},
+            language.mark{lead: "$*", lone: true},
+            language.mark{lead: "$!", lone: true},
+            language.mark{lead: "$$", lone: true},
+            language.mark{lead: "$"},
+        ],
         # the name of a function where it is made
+        leads: [language.lead{mark: "function ", class: "function", blanks: true}],
         follows: [language.follow{mark: "()", blanks: true}],
         # a dash is part of a word, so the set of --set and the exec of -exec are no builtins
         extra: "-",

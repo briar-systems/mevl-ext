@@ -25,5 +25,7 @@ language.add(language.spec{
             language.mark{lead: "###### ", class: "keyword", first: true, line: true},
             language.mark{lead: ">", class: "comment", first: true, line: true},
         ],
+        # a digit in prose is no number
+        numbers: false,
     },
 })

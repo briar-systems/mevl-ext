@@ -11,6 +11,10 @@ language.add(language.spec{
             language.region{open: "//", class: "comment", apart: true},
             language.region{open: "\"", close: "\"", escape: "\\"},
             language.region{open: "'", close: "'", escape: "\\"},
+            # an address, whose dots lead no class. one in quotes ends at its quote, as it may hold a )
+            language.region{open: "url(\"", close: "\"", escape: "\\"},
+            language.region{open: "url('", close: "'", escape: "\\"},
+            language.region{open: "url(", close: ")"},
         ],
         marks: [
             language.mark{lead: "@", class: "keyword"},
@@ -20,6 +24,8 @@ language.add(language.spec{
         ],
         # a property has a blank after its colon, which the a of a:hover has not
         follows: [language.follow{mark: ": ", class: "attribute"}],
+        # a class, as .nav-item and the active of li.active
+        leads: [language.lead{mark: ".", class: "type"}],
         extra: "-",
         calls: true,
     },

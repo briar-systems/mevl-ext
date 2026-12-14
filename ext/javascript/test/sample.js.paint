@@ -100,6 +100,16 @@ const view = <Panel title="Counter" hidden={false}>It's {config.name}</Panel>;
 kkkkk      . .ttttt      .sssssssss       ..ccccc..ttsssssssssssssssssssssssss
 
 
+function Panel({ title }) {
+kkkkkkkk fffff..       .. .
+  const loaded = import(`./panels/${title}.js`).then((mod) => mod.default);
+  kkkkk        . kkkkkk.ssssssssssssssssssssss..ffff..   . ..    .       ..
+  return loaded.catch(console.error).finally(() => cache.delete(title));
+  kkkkkk       .fffff.       .     ..fffffff... ..      .ffffff.     ...
+}
+.
+
+
 try {
 kkk .
   if (!config.items?.length) throw new TypeError(`no items in ${path.basename(".")}`);

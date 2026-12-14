@@ -23,7 +23,7 @@ fffff.. .
     echo "usage: $0 [-v] [--dry-run] <dir>...  it's \"quoted\" and costs \$5" >&2
     ffff ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss ..n
     printf '%s\n' 'single quotes take no escape \' "$#" args, not a comment: a#b $# ${#files[@]}
-    ffffff ssssss ssssssssssssssssssssssssssssssss ssss     .              .  .  .. aaaaaaaaaaaa
+    ffffff ssssss ssssssssssssssssssssssssssssssss ssss     .              .  .  aa aaaaaaaaaaaa
     exit 2
     kkkk n
 }
@@ -31,7 +31,7 @@ fffff.. .
 
 
 function log-line {
-kkkkkkkk          .
+kkkkkkkk ffffffff .
     local level=$1 text=$'tab\there \'quoted\''; shift
     fffff      .aa     .sssssssssssssssssssssss. fffff
     [[ $level == debug && $LOG_LEVEL != debug ]] && return 0
@@ -58,6 +58,12 @@ done
 kkkk
 shift $((OPTIND - 1))
 fffff ...cccccc   n..
+[ $# -gt 0 ] || { usage; exit $?; }
+. aa     n . .. .      . kkkk aa. .
+sleep 30 & echo $! > /tmp/watch.$$
+      nn . ffff aa . .   .     .aa
+docker exec -i cache sh -c 'rm -rf /var/cache/*' || kill $! $@
+                           sssssssssssssssssssss .. ffff aa aa
 
 
 for dir in "$@" /tmp/cache-$USER $dir-old; do

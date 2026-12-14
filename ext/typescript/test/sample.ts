@@ -18,6 +18,8 @@ type Id = string | number | bigint | symbol;
 type Result<T, E = Error> = { ok: true; value: T } | { ok: false; error: E };
 type Unwrap<T> = T extends Promise<infer U> ? U : never;
 type Keys = keyof typeof defaults;
+export type Action = { type: "add"; id: Id } | { type: "drop" };
+declare type Handler = (action: Action) => Promise<void>;
 
 export interface User {
   readonly id: Id;
@@ -66,4 +68,11 @@ export async function main(server: Server, event: { type: string }): Promise<voi
   const unique: unique symbol = Symbol(), same = Object.is(event.type, "close");
   if (event.type === 'close' || Number.isNaN(parseFloat(first))) return;
   setTimeout(() => main(server, { type: "retry" }), 1_000);
+}
+
+function Retry(handle: Handler): Handler {
+  const fallback: Action = {
+    type: "drop", // a key that starts its line is read as the keyword
+  };
+  return (action) => handle(action).catch(() => handle(fallback)).finally(() => console.log(action.type));
 }

@@ -11,13 +11,13 @@ $$$$$$
 using System;
 kkkkk tttttt.
 using System.Collections.Generic;
-kkkkk tttttt.ttttttttttt.ttttttt.
+kkkkk tttttt.           .       .
 using System.Runtime.InteropServices;
-kkkkk tttttt.ttttttt.ttttttttttttttt.
+kkkkk tttttt.       .               .
 
 
 namespace Example.Inventory;
-kkkkkkkkk ttttttt.ttttttttt.
+kkkkkkkkk ttttttt.         .
 
 
 /* a block comment
@@ -31,7 +31,7 @@ kkkkkk kkkk tttt . tttt . tttt . n. ttttttt . nnn. tttt . nnnnnnnnnnn .
 
 
 public record Item(string Name, decimal Price, Kind Kind = Kind.None);
-kkkkkk        ffff.tttttt tttt. ttttttt ttttt. tttt tttt . tttt.tttt..
+kkkkkk        ffff.tttttt tttt. ttttttt ttttt. tttt tttt . tttt.    ..
 
 
 /// <summary>What is on the shelves.</summary>
@@ -39,7 +39,7 @@ kkkkkk        ffff.tttttt tttt. ttttttt ttttt. tttt tttt . tttt.tttt..
 [Serializable]
 aaaaaaaaaaaaa.
 [StructLayout(LayoutKind.Sequential, Pack = 1)]
-aaaaaaaaaaaaa.tttttttttt.tttttttttt. tttt . n..
+aaaaaaaaaaaaa.tttttttttt.          . tttt . n..
 public sealed class Stock<TKey> where TKey : notnull
 kkkkkk kkkkkk kkkkk ttttt.tttt. kkkkk tttt . kkkkkkk
 {
@@ -61,7 +61,7 @@ kkkkkk kkkkkk kkkkk ttttt.tttt. kkkkk tttt . kkkkkkk
 
 
     public int Count => items.Count;
-    kkkkkk ttt ttttt ..      .ttttt.
+    kkkkkk ttt ttttt ..      .     .
     public required string Owner { get; init; }
     kkkkkk kkkkkkkk tttttt ttttt . kkk. kkkk. .
     public event EventHandler<Item>? Added;
@@ -69,7 +69,7 @@ kkkkkk kkkkkk kkkkk ttttt.tttt. kkkkk tttt . kkkkkkk
 
 
     public Item this[TKey key] => items.TryGetValue(key, out var item) ? item : throw new KeyNotFoundException();
-    kkkkkk tttt kkkk.tttt    . ..      .fffffffffff.   . kkk kkk     . .      . kkkkk kkk ffffffffffffffffffff...
+    kkkkkk tttt kkkk.tttt    . ..      .fffffffffff.   . kkk kkk     . .      . kkkkk kkk tttttttttttttttttttt...
 
 
     [Obsolete("use TryAdd", error: false)]
@@ -79,9 +79,9 @@ kkkkkk kkkkkk kkkkk ttttt.tttt. kkkkk tttt . kkkkkkk
     {
     .
         if (items.Count >= MaxItems || item is not { Price: > 0 }) return false;
-        kk .     .ttttt .. tttttttt ..      kk kkk . ttttt. . n .. kkkkkk ccccc.
+        kk .     .      .. tttttttt ..      kk kkk . ttttt. . n .. kkkkkk ccccc.
         items[key] = item with { Name = item.Name.Trim() };
-             .   . .      kkkk . tttt .     .tttt.ffff.. ..
+             .   . .      kkkk . tttt .     .    .ffff.. ..
         Added?.Invoke(this, item);
         ttttt..ffffff.kkkk.     ..
         return true;
@@ -100,6 +100,10 @@ kkkkkk kkkkkk kkkkk ttttt.tttt. kkkkk tttt . kkkkkkk
         tttttt       . ssssssssssssssssssss
             from items where kind = 1";
 ssssssssssssssssssssssssssssssssssssss.
+        string named = @"select ""name"", price
+        tttttt       . ssssssssssssssssssssssss
+            from ""items"" order by ""name""";
+sssssssssssssssssssssssssssssssssssssssssssss.
         string path = @"C:\stock\""new""\list.txt";
         tttttt      . ssssssssssssssssssssssssssss.
         string line = $"{item.Name,-10} costs {item.Price:C2} in \"{@class}\"";
@@ -119,13 +123,13 @@ sssssssssssssssssssssssssssssssss
             """ + $$"""{"price": {{item.Price}}}""" + @$"{key}\";
 sssssssssssssss . sssssssssssssssssssssssssssssssss . ssssssssss.
         return item.Kind switch
-        kkkkkk     .tttt kkkkkk
+        kkkkkk     .     kkkkkk
         {
         .
             Kind.Fragile or Kind.Cold when item.Price > 100m => $@"{path}: {query} {line}",
-            tttt.ttttttt kk tttt.tttt kkkk     .ttttt . nnnn .. ssssssssssssssssssssssssss.
-            _ => nameof(Kind.None) + json + deep + filled,
-              .. kkkkkk.tttt.tttt. .      .      .       .
+            tttt.        kk tttt.     kkkk     .      . nnnn .. ssssssssssssssssssssssssss.
+            _ => nameof(Kind.None) + json + deep + filled + named,
+              .. kkkkkk.tttt.    . .      .      .        .      .
         };
         ..
     }
@@ -138,6 +142,16 @@ sssssssssssssss . sssssssssssssssssssssssssssssssss . ssssssssss.
     .
         int[] more = [.. sizes, 1, 2];
         ttt..      . ...      . n. n..
+        int[][] pairs =
+        ttt....       .
+        [
+        .
+            [1, 2],
+            .n. n..
+            [3, new Random().Next(MaxItems)],
+            .n. kkk tttttt...ffff.tttttttt...
+        ];
+        ..
         foreach (var n in more) { await Task.Delay(n); yield return n * (int)(Mask >> 28); }
         kkkkkkk .kkk   kk     . . kkkkk tttt.fffff. .. kkkkk kkkkkk   . .ttt..tttt .. nn.. .
     }

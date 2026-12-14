@@ -9,7 +9,7 @@ language.add(language.spec{
     syntax: language.syntax{
         keywords: [
             "and", "begin", "break", "builtin", "case", "command", "continue", "else", "end", "exec", "exit", "for",
-            "function", "if", "in", "not", "or", "return", "switch", "time", "while",
+            "function", "if", "in", "not", "or", "return", "time", "while",
         ],
         constants: ["true", "false"],
         functions: [
@@ -18,12 +18,16 @@ language.add(language.spec{
             "jobs", "math", "path", "popd", "printf", "pushd", "pwd", "random", "read", "realpath", "set",
             "set_color", "source", "status", "string", "test", "type", "ulimit", "umask", "wait",
         ],
+        # switch is the keyword where it starts a line, and after git it is a word
+        others: [language.words{class: "keyword", words: ["switch"], first: true}],
         regions: [
             language.region{open: "#", class: "comment", apart: true},
             language.region{open: "\"", close: "\"", escape: "\\"},
             language.region{open: "'", close: "'", escape: "\\"},
         ],
         marks: [language.mark{lead: "$"}],
+        # the name of a function where it is made
+        leads: [language.lead{mark: "function ", class: "function", blanks: true}],
         # a dash is part of a word, so the set of --set and the path of --path are no builtins
         extra: "-",
         shouts: true,

@@ -8,6 +8,8 @@ local long = [[ a long string
 over two lines ]]
 local deep = [==[ with ]] inside ]==]
 local n = 0x1F + 1.5e-3 + 10
+local limit <const> = 3
+local log <close> = io.open("greet.log", "a")
 
 local function greet(name)
   if name == nil then

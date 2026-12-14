@@ -31,13 +31,17 @@ kkkkk cccc. tttttt . nnnnnn . nnnnn . nn.
 
 
 type Id = string | number | bigint | symbol;
-     tt . tttttt . tttttt . tttttt . tttttt.
+kkkk tt . tttttt . tttttt . tttttt . tttttt.
 type Result<T, E = Error> = { ok: true; value: T } | { ok: false; error: E };
-     tttttt.t. t . ttttt. . .   . cccc.      . t . . .   . ccccc.      . t ..
+kkkk tttttt.t. t . ttttt. . .   . cccc.      . t . . .   . ccccc.      . t ..
 type Unwrap<T> = T extends Promise<infer U> ? U : never;
-     tttttt.t. . t kkkkkkk ttttttt.kkkkk t. . t . ttttt.
+kkkk tttttt.t. . t kkkkkkk ttttttt.kkkkk t. . t . ttttt.
 type Keys = keyof typeof defaults;
-     tttt . kkkkk kkkkkk         .
+kkkk tttt . kkkkk kkkkkk         .
+export type Action = { type: "add"; id: Id } | { type: "drop" };
+kkkkkk kkkk tttttt . .     . sssss.   . tt . . .     . ssssss ..
+declare type Handler = (action: Action) => Promise<void>;
+kkkkkkk kkkk ttttttt . .      . tttttt. .. ttttttt.tttt..
 
 
 export interface User {
@@ -134,6 +138,20 @@ kkkkkk kkkkk kkkkkkkk ffff.      . tttttt.      . .     . tttttt ... ttttttt.ttt
   kk .     .     ... sssssss .. tttttt.fffff.ffffffffff.     ... kkkkkk.
   setTimeout(() => main(server, { type: "retry" }), 1_000);
   ffffffffff... .. ffff.      . .     . sssssss ... nnnnn..
+}
+.
+
+
+function Retry(handle: Handler): Handler {
+kkkkkkkk fffff.      . ttttttt.. ttttttt .
+  const fallback: Action = {
+  kkkkk         . tttttt . .
+    type: "drop", // a key that starts its line is read as the keyword
+    kkkk. ssssss. ####################################################
+  };
+  ..
+  return (action) => handle(action).catch(() => handle(fallback)).finally(() => console.log(action.type));
+  kkkkkk .      . .. ffffff.      ..fffff... .. ffffff.        ...fffffff... ..        .fff.      .    ...
 }
 .
 

@@ -7,36 +7,57 @@ language.add(language.spec{
     comment: "#",
     indent: "tabs",
     syntax: language.syntax{
-        keywords: [
-            "include", "-include", "sinclude", "ifeq", "ifneq", "ifdef", "ifndef", "else", "endif", "define", "endef",
-            "export", "unexport", "override", "private", "undefine", "vpath",
-            ".PHONY", ".DEFAULT_GOAL", ".DEFAULT", ".SUFFIXES", ".PRECIOUS", ".SECONDARY", ".INTERMEDIATE",
-            ".SECONDEXPANSION", ".DELETE_ON_ERROR", ".ONESHELL", ".SILENT", ".IGNORE", ".NOTPARALLEL",
-            ".EXPORT_ALL_VARIABLES", ".POSIX",
+        # these stand after an else too
+        keywords: ["ifeq", "ifneq", "ifdef", "ifndef"],
+        others: [
+            # a directive or a special target starts its line, so the else of a recipe's shell is neither
+            language.words{class: "keyword", first: true, words: [
+                "include", "-include", "sinclude", "else", "endif", "define", "endef",
+                "export", "unexport", "override", "private", "undefine", "vpath",
+                ".PHONY", ".DEFAULT_GOAL", ".DEFAULT", ".SUFFIXES", ".PRECIOUS", ".SECONDARY", ".INTERMEDIATE",
+                ".SECONDEXPANSION", ".DELETE_ON_ERROR", ".ONESHELL", ".SILENT", ".IGNORE", ".NOTPARALLEL",
+                ".EXPORT_ALL_VARIABLES", ".POSIX",
+            ]},
         ],
         regions: [
             language.region{open: "#", class: "comment", apart: true},
             language.region{open: "$(", close: ")", class: "constant", nest: true},
             language.region{open: '${', close: "}", class: "constant", nest: true},
-            # an automatic variable is a $ and one byte more, which a mark cannot lead
-            language.region{open: "$", close: "@", class: "constant", most: 1},
-            language.region{open: "$", close: "<", class: "constant", most: 1},
-            language.region{open: "$", close: "^", class: "constant", most: 1},
-            language.region{open: "$", close: "?", class: "constant", most: 1},
-            language.region{open: "$", close: "*", class: "constant", most: 1},
+        ],
+        marks: [
+            # $$ is a $ of the shell, so the $$? of a recipe holds no $?
+            language.mark{lead: "$$", class: "punct", lone: true},
+            language.mark{lead: "$@", class: "constant", lone: true},
+            language.mark{lead: "$<", class: "constant", lone: true},
+            language.mark{lead: "$^", class: "constant", lone: true},
+            language.mark{lead: "$?", class: "constant", lone: true},
+            language.mark{lead: "$*", class: "constant", lone: true},
+            language.mark{lead: "$+", class: "constant", lone: true},
+            language.mark{lead: "$|", class: "constant", lone: true},
+            language.mark{lead: "$%", class: "constant", lone: true},
         ],
         follows: [
-            # no target: an assignment, and a colon before a path, a variable or a port
-            language.follow{mark: ":=", class: "plain"},
-            language.follow{mark: "::=", class: "plain"},
-            language.follow{mark: ":/", class: "plain"},
-            language.follow{mark: ":$", class: "plain"},
-            language.follow{mark: ":0", class: "plain"}, language.follow{mark: ":1", class: "plain"},
-            language.follow{mark: ":2", class: "plain"}, language.follow{mark: ":3", class: "plain"},
-            language.follow{mark: ":4", class: "plain"}, language.follow{mark: ":5", class: "plain"},
-            language.follow{mark: ":6", class: "plain"}, language.follow{mark: ":7", class: "plain"},
-            language.follow{mark: ":8", class: "plain"}, language.follow{mark: ":9", class: "plain"},
-            language.follow{mark: ":", class: "function"},
+            # only the first word of a line is assigned to or made, so the = and : of a recipe make neither
+            # the assignments come first, as := starts with the colon of a target
+            language.follow{mark: ":::=", class: "constant", blanks: true, first: true},
+            language.follow{mark: "::=", class: "constant", blanks: true, first: true},
+            language.follow{mark: ":=", class: "constant", blanks: true, first: true},
+            language.follow{mark: "?=", class: "constant", blanks: true, first: true},
+            language.follow{mark: "+=", class: "constant", blanks: true, first: true},
+            language.follow{mark: "!=", class: "constant", blanks: true, first: true},
+            language.follow{mark: "=", class: "constant", blanks: true, first: true},
+            language.follow{mark: ":", class: "function", blanks: true, first: true},
+        ],
+        # the name of a variable after the word that says what is done with it
+        leads: [
+            language.lead{mark: "export ", class: "constant", blanks: true},
+            language.lead{mark: "unexport ", class: "constant", blanks: true},
+            language.lead{mark: "override ", class: "constant", blanks: true},
+            language.lead{mark: "private ", class: "constant", blanks: true},
+            language.lead{mark: "undefine ", class: "constant", blanks: true},
+            language.lead{mark: "define ", class: "constant", blanks: true},
+            language.lead{mark: "ifdef ", class: "constant", blanks: true},
+            language.lead{mark: "ifndef ", class: "constant", blanks: true},
         ],
         extra: "-./%",
     },

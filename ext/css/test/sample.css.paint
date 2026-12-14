@@ -5,7 +5,7 @@
 @charset "utf-8";
 kkkkkkkk sssssss.
 @import url("theme.css") screen;
-kkkkkkk fff.sssssssssss.       .
+kkkkkkk sssssssssssssss.       .
 
 
 :root {
@@ -19,7 +19,7 @@ kkkkkkk fff.sssssssssss.       .
 
 
 body, .page > main {
-    . .     .      .
+    . .tttt .      .
     margin: 0 auto;
     aaaaaa. n     .
     font-family: "Fira Sans", 'Helvetica Neue', sans-serif;
@@ -31,7 +31,7 @@ body, .page > main {
     color: #333;
     aaaaa. cccc.
     background: url(https://example.com/img/bg.png) no-repeat;
-    aaaaaaaaaa. fff.     ...       .   .   .  .   .          .
+    aaaaaaaaaa. sssssssssssssssssssssssssssssssssss          .
 }
 .
 
@@ -53,13 +53,25 @@ a:hover, li:nth-child(2n + 1)::before, input[type="text"]:focus {
 
 
 #header .nav-item{color:red;z-index:-1}
-ccccccc .        .     .   .       ..n.
+ccccccc .tttttttt.     .   .       ..n.
+
+
+ul.menu > li.active a, .btn.btn-primary:not(.disabled) {
+  .tttt .   .tttttt  . .ttt.ttttttttttt.fff..tttttttt. .
+    padding: 1.5em .25em -.5em;
+    aaaaaaa. nnnnn nnnnn .nnnn.
+    background-image: url(img/sprite.png);
+    aaaaaaaaaaaaaaaa. sssssssssssssssssss.
+    mask: url("data:image/svg+xml,<svg><path transform='rotate(45)'/></svg>");
+    aaaa. ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss..
+}
+.
 
 
 @media (min-width: 600px) and (max-width: 1024px) {
 kkkkkk .aaaaaaaaa. nnnnn.     .aaaaaaaaa. nnnnnn. .
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
-    .     . aaaaaaa.     . aaaaaaaaaaaaaaaaaaaaa. ffffff.n. nnn.. aaa. fff.     .. .
+    .tttt . aaaaaaa.     . aaaaaaaaaaaaaaaaaaaaa. ffffff.n. nnn.. aaa. fff.     .. .
 }
 .
 
@@ -69,7 +81,7 @@ kkkkkkkkkk .
     font-family: "Mono";
     aaaaaaaaaaa. ssssss.
     src: url('mono.woff2') format("woff2");
-    aaa. fff.ssssssssssss. ffffff.sssssss..
+    aaa. ssssssssssssssss. ffffff.sssssss..
 }
 .
 

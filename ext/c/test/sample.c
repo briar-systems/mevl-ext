@@ -36,6 +36,18 @@ _Static_assert(sizeof(uint64_t) == 8, "u64 is 8 bytes");
     return true;
 }
 
+/* the registers of a timer, named as its datasheet names them */
+struct timer { volatile uint32_t CTRL, COUNT; };
+union word { uint32_t u; float f; };
+
+static uint32_t timer_restart(struct timer *t, union word seed)
+{
+    uint32_t was = t->COUNT;
+    t->CTRL |= MODE_ON;
+    t->COUNT = seed.u;
+    return was;
+}
+
 static int classify(int c)
 {
     switch (c) {
