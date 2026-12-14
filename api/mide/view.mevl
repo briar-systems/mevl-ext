@@ -1,0 +1,49 @@
+# views: a panel of rows the extension fills
+#
+# the editor draws the panel, moves the cursor in it, scrolls it and docks it with its other
+# views. the extension says what its rows are, and is told which one was chosen. keys in a
+# panel are commands whose `at` is the panel's name.
+
+# a row
+def row as {
+    id:     str   # what the row is to the extension. a row with none cannot be picked
+    text:   str   # what it says
+    detail: str   # said after it, dimmer
+    mark:   str   # a letter or two before it
+    tone:   str   # how the mark is colored, or the text of a row with no mark: "" for
+                  # plain, "muted", "added", "changed", "removed", "error", "warning", "note"
+    head:   bool  # it is a heading over the rows after it
+    depth:  num   # how far in it is set
+}
+
+# a panel
+def spec as {
+    name:  str             # what settings call it, which begins with the extension's id and a dot
+    title: str             # what its tab says
+    side:  str = "left"    # where it opens: "left" or "bottom"
+    empty: str             # what it says while it has no rows
+    pick:  fun(str) = nil  # called with a row's id when enter or a second press chooses it
+}
+
+# add a panel, or take up again one this extension had before
+fun add(v: spec)
+
+# give a panel its rows, in place of the ones it has. the cursor stays on the row it was on
+# when that is still there
+fun rows(name: str, list: []row)
+
+# change what a panel's tab says
+fun title(name: str, says: str)
+
+# bring a panel on screen. it takes the keyboard when a person asked for what is running,
+# by a key or a press, and `grab` is not false
+fun show(name: str, grab: bool = true)
+
+# whether a panel is on screen now: the tab its pane shows, and the pane not folded away
+fun shown(name: str) bool
+
+# the id of the row the cursor is on, "" when it is on none
+fun picked(name: str) str
+
+# put the cursor on the row of an id
+fun select(name: str, id: str)

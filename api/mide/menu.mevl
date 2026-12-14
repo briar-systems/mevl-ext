@@ -1,0 +1,11 @@
+# menus: the rows a press of the right button offers
+
+# a row
+def spec as {
+    at:      str = "pane"  # whose menu: "tab", "files", "document" or "pane"
+    command: str           # the name of the command it runs
+    label:   str           # what the row says
+}
+
+# add a row to a menu
+fun add(m: spec)

@@ -1,0 +1,68 @@
+# the editor: what is open in it, saying things and asking them
+#
+# asking takes the keyboard, so only something a person just asked for may ask: a command
+# they ran, a row they chose, an answer they gave, or the end of a program one of those
+# started. what happens by itself, as a timer or a file changing does, may say things but
+# not ask them, and what it opens does not take the place of what is being worked on.
+
+# one thing to pick among
+def item as {
+    id:     str  # what it is to the extension, handed back when it is picked
+    label:  str  # what it says
+    detail: str  # said after it, dimmer
+}
+
+# a text shown in a tab that is no file's, to be read and not typed into
+def page as {
+    name:  str  # which page it is, beginning with the extension's id and a dot. showing a
+                # page of a name again puts the new text in the tab the last one has
+    title: str  # what its tab says
+    text:  str  # what it holds
+    like:  str  # a file's name or its ending, as ".diff", that says what language it is in
+    focus: bool # give it the keyboard, when a person asked for what is running
+}
+
+# say something on the status bar
+fun say(what: str)
+
+# say something went wrong
+fun warn(what: str)
+
+# keep a short text at the right of the status bar, as a branch's name is. "" takes it away
+fun status(what: str)
+
+# the folder the editor is open on
+fun folder() str
+
+# the whole path of the document being worked on, "" when it has none
+fun file() str
+
+# the text of the document being worked on
+fun text() str
+
+# the text that is selected in it
+fun selected() str
+
+# the line the cursor is on, counted from 1, and its column, counted from 1 in characters
+fun line() num
+fun column() num
+
+# put text where each cursor is, in place of what is selected, as typing it would
+fun insert(what: str)
+
+# open a file, and go to a line of it when one is given. a path that does not begin at the
+# root of the file system is under the folder
+fun open(path: str, at_line: num = 0, at_column: num = 0)
+
+# show a text in a tab of its own
+fun show(p: page)
+
+# ask for a line of text. the function is given what was typed, and is not called when
+# the person backs out
+fun ask(title: str, start: str, then: fun(str))
+
+# ask for one of a list. the function is given the id of the one picked
+fun pick(title: str, items: []item, then: fun(str))
+
+# ask a question a person answers with yes or no. the function is called on a yes
+fun confirm(question: str, then: fun())

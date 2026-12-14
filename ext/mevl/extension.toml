@@ -1,6 +1,6 @@
 id      = "mevl"
 name    = "mevl"
 version = "0.1.0"
-about   = "mevl: coloring, the language server, check and run"
+about   = "mevl: coloring, the language server, check, run and format"
 api     = 1
 runs    = ["mevl"]

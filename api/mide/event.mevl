@@ -1,0 +1,28 @@
+# events: being told when something happens
+#
+# a function left here is called after the thing has happened, never in the middle of it,
+# and none is called while another function of the extension runs.
+
+# be told of a file: "open" when one is opened, "save" when one is written, "close" when
+# one is closed, and "show" when one becomes the document being worked on. the function is
+# given the file's whole path.
+#
+# "settings" tells when the settings were read: once as the editor starts, after every
+# extension has loaded, and again whenever a settings file changes. a program reads its
+# settings there and not as it loads, when no file has been read yet. the function is
+# given ""
+fun on(what: str, then: fun(str))
+
+# call a function again and again, every so many seconds. gives the timer's number
+fun every(seconds: num, then: fun()) num
+
+# call a function once, so many seconds from now. gives the timer's number
+fun after(seconds: num, then: fun()) num
+
+# end a timer before it is next due
+fun stop(timer: num)
+
+# be told when a file or a folder changes on disk. a path that does not begin at the root
+# of the file system is under the folder the editor is open on. the function is given the
+# path as it was given here
+fun watch(path: str, then: fun(str))

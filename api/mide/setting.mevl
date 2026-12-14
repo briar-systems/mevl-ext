@@ -1,0 +1,24 @@
+# settings: what a person can set for this extension
+#
+# an extension's settings are in the table of the settings file named by the extension's
+# id, as [git] is for the extension git, and show in the settings view with the editor's own.
+
+# a setting
+def spec as {
+    key:    str             # its name in the extension's table
+    kind:   str = "text"    # "text", "number", "flag" or "list", a list of texts
+    about:  str             # what it does, in a line
+    text:   str             # what a text holds until it is set
+    number: num             # what a number holds until it is set
+    flag:   bool            # what a flag holds until it is set
+    list:   []str           # what a list holds until it is set
+    least:  num             # the least a number may be
+    most:   num = 1000000   # the most a number may be
+    mine:   bool            # only a person's own settings file sets it, never a folder's
+}
+
+# declare a setting, or put one this extension declared before back as it is now
+fun add(s: spec)
+
+# what a setting of this extension holds now: a str, a num, a bool or a []str
+fun get(key: str) any

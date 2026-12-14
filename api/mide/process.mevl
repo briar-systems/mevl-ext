@@ -1,0 +1,22 @@
+# processes: running the programs the extension's manifest lists
+#
+# a program runs apart from the editor, which goes on meanwhile. what it wrote is handed
+# to a function when it ends, or line by line as it comes. no shell stands between: the
+# words are the program and its arguments as they are.
+
+# a program to run
+def spec as {
+    run:    []str   # the program and its arguments. the program is one the manifest's `runs` lists
+    folder: str     # where it runs: the folder the editor is open on when empty, and a path
+                    # that does not begin at the root is under that
+    input:  str     # what it reads as its input, which is closed after it
+    done:   fun(num, str, str) = nil  # called when it ends with its exit code, what it wrote
+                                      # and what it wrote to its error stream
+    line:   fun(str) = nil            # called with each line it writes, as it comes
+}
+
+# start a program. gives the number it is known by
+fun run(p: spec) num
+
+# end a program this extension started that is still running
+fun stop(id: num)

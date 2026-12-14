@@ -1,0 +1,38 @@
+name: CI
+
+# every pull request and merge queue entry has the entries it changes checked: named as
+# their folders are, no links, a new version, and a program mevl accepts.
+
+on:
+  pull_request:
+  merge_group:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # the mevl release the entries are checked with, which has check --use
+  MEVL_VERSION: 0.3.0
+
+jobs:
+  entries:
+    name: entries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: mevl
+        run: |
+          curl -fsSL -o mevl.tar.gz "https://github.com/briar-systems/mevl/releases/download/v${MEVL_VERSION}/mevl-${MEVL_VERSION}-linux-x86_64.tar.gz"
+          curl -fsSL -o SHA256SUMS "https://github.com/briar-systems/mevl/releases/download/v${MEVL_VERSION}/SHA256SUMS"
+          grep " mevl-${MEVL_VERSION}-linux-x86_64.tar.gz\$" SHA256SUMS | sed 's/ .*/  mevl.tar.gz/' | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/mevl" && tar -xzf mevl.tar.gz -C "$RUNNER_TEMP/mevl"
+          echo "MEVL=$(find "$RUNNER_TEMP/mevl" -type f -name mevl | head -n 1)" >> "$GITHUB_ENV"
+          rm mevl.tar.gz SHA256SUMS
+      - name: check
+        run: ./entries.sh "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}"

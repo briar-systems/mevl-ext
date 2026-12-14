@@ -1,0 +1,176 @@
+# languages: what the editor knows of each kind of file
+
+# text between two marks: a comment or a string
+def region as {
+    open:   str             # the mark it starts at
+    close:  str             # the mark it ends at. left out, it ends with its line
+    class:  str = "string"  # what its text is colored as
+    escape: str             # the byte that takes the one after it as it stands
+    lines:  bool            # it runs on past the end of a line until its close
+    nest:   bool            # its open inside it opens another, which its close ends first
+    level:  str             # a byte that stands any number of times where open and close
+                            # have a %, the close taking as many as the open had
+    most:   num             # the most characters there may be between its marks, 0 for any
+    apart:  bool            # it opens only at the start of a line or after a blank
+    first:  bool            # it opens only as the first thing on its line
+    flush:  bool            # it opens only where its line starts, with no blank before it
+    twice:  bool            # its close written twice is not its close, as '' in sql's quotes
+}
+
+# a mark that starts something of another kind: a decorator, a directive, a heading
+def mark as {
+    lead:  str                 # the mark
+    class: str = "attribute"   # what it and what it leads are colored as
+    line:   bool               # it leads the rest of its line, and not only the word after it
+    lone:   bool               # it is colored alone, whatever follows it, as a shell's $?
+    first:  bool               # only as the first thing on its line
+    flush:  bool               # only where its line starts, with no blank before it
+    apart:  bool               # only at the start of a line or after a blank
+    blanks: bool               # blanks may stand between it and the word it leads
+    named:  bool               # the word it leads starts as a name does, not with a digit
+}
+
+# what a word is when a mark follows it, as a rust macro is a word before !(
+def follow as {
+    mark:   str                # the mark. a blank at its end stands for the line's end too
+    class:  str = "function"  # what the word is colored as
+    blanks: bool               # blanks may stand between the word and the mark
+    first:  bool               # only for a word that is the first thing on its line
+    over:   bool               # it holds for a word the language lists too
+}
+
+# what a word is when a mark comes before it, as a name is after "def " and a field after "."
+#
+# leads are tried before the words a language lists, so a field named as a keyword is is
+# a field. with class "plain" the word is only kept from being a listed word or a type by
+# its shape, and is still a function before a ( where the language has calls.
+def lead as {
+    mark:   str                # the mark, as "." or "def ". a word mark is not the end of a longer word,
+                               # and a mark that is no word is not the end of itself twice, as in a..b
+    class:  str = "plain"     # what the word is colored as
+    blanks: bool               # blanks may stand between the mark and the word
+    shapes: bool               # a plain one still lets the word be a constant or a type by its shape
+    under:  bool               # a word the language lists stays what the list says
+}
+
+# words colored as one class
+def words as {
+    class: str
+    words: []str
+    first: bool                # they are that only as the first thing on their line
+}
+
+# how a language is colored
+def syntax as {
+    keywords:  []str
+    types:     []str
+    constants: []str
+    functions: []str
+    others:    []words   # words of any other class
+    regions:   []region  # tried in order. of two that open at one place the longer mark wins
+    marks:     []mark
+    follows:   []follow  # tried before the shape of a word is
+    leads:     []lead    # tried before the words above
+    numbers:   bool = true  # a word that starts with a digit is a number
+    fold:      bool      # its words are the same in capitals and small letters. write them small
+    extra:     str       # bytes that are part of a word beside letters, digits and _
+    capitals:  bool      # a Capitalized word is a type
+    shouts:    bool      # an UPPER_CASE word is a constant
+    calls:     bool      # a word followed by ( is a function
+}
+
+# a command line: the words a program is started with, the program first
+#
+# a word may have holes, each a name in braces, filled when the program is started:
+#   {file}   the document being worked on
+#   {root}   the project's folder, which the program is started in
+#   {out}    the program the build wrote, or run.program when that is set
+#   {tty}    for a debug adapter, the terminal the debugged program is given
+#   {api}    the folder the editor's script modules are declared in, as mide/view.mevl,
+#            for a tool that reads the scripts of extensions
+#   {name}   the setting of that name, which this extension declared with mide.setting
+#            before the language was added. a flag fills its hole with nothing, so a
+#            word that is only the flag's hole is a switch for the group it is in. a
+#            word that is only a list's hole becomes the list's words, each its own, and
+#            {file}, {root}, {out} and {tty} in those words are filled as in any other
+# {tty} is for debug alone. in run a word that is only {args} becomes the words of
+# run.args, as many as there are. a hole of any other name is refused. a word
+# with a hole that comes out empty is left out, and a list among the words is a group left
+# out whole when a hole in any word of it comes out empty, as ["--target", "{target}"]. write
+# words with holes in raw text, '{file}', since "{file}" reads file as a name of the script.
+#
+# the program is a plain word the manifest's runs lists, or one hole alone: a text or a
+# list setting declared with mine, whose first value (for a list its first word) the
+# manifest's runs lists, or for run {out}. a command line whose program comes out empty
+# is not run, so a person turns a tool off by setting it to "" or []. no folder's
+# settings choose a tool, and what Run starts beside a tool is the project's own program.
+
+# how the lines a build writes are read for problems
+#
+# lines holds patterns, tried in order, each a whole line with holes for what it reports,
+# as '{file}:{line}:{column}: {level}: {message}'. the holes are {file}, {line}, {column},
+# {level}, {message}, {code} and {} for text that is passed over. a hole takes as little
+# as lets the rest of the line fit, and the last takes what is left.
+#
+# with json set each line is a json record instead, and the rest are paths into it: names
+# joined by dots, [n] for an item of a list, as "spans[0].line_start", and [name=text] for
+# the first item that holds that text under that name, as "spans[is_primary=true]". lines and columns
+# are counted from 1. a level starting err or fat is an error, war a warning, and any
+# other a note. the build failed when the program ended with a status other than 0.
+def reader as {
+    lines:      []str
+    json:       bool
+    when:       str    # a path, =, and the text there that makes a record a problem. left out, every record
+    file:       str
+    line:       str
+    column:     str
+    end_line:   str
+    end_column: str
+    level:      str
+    message:    str
+    code:       str
+    help:       str    # a list of texts said after the message
+    manifest:   str    # the file a problem that names none is about, as "Cargo.toml"
+    built_when: str    # as when, for the record that says what was built
+    built:      str    # where in that record the program it built is
+}
+
+# a program run on a project
+def tool as {
+    run:      []any    # its command line
+    problems: reader   # for a build, how what it writes is read
+}
+
+# a language server: a program that knows a language's code and speaks the language
+# server protocol on its input and output
+def server as {
+    run:     []any   # its command line
+    id:      str     # what it calls the language. left out, the language's id
+    options: str     # what it is handed as it starts, as json
+    colors:  []str   # what the kinds of name it tells of are colored as, each a kind, any
+                     # modifiers after dots, = and a class, as "variable.readonly=constant".
+                     # the first that fits a name colors it, these before the editor's own
+                     # for the kinds every server has. a kind none fits keeps its color
+}
+
+# a language
+def spec as {
+    id:      str        # what settings and other extensions call it
+    name:    str        # what the status bar calls it. left out, its id
+    files:   []str      # an ending with its dot, as ".rs", or a whole name, as "Makefile"
+    firsts:  []str      # text the first line of a file in it holds, as "python" after #!
+    comment: str        # what starts a comment that runs to the end of a line
+    tab:     num        # the width of a tab and of one indent, 0 for the editor's own
+    indent:  str        # "spaces" or "tabs". left out, as the editor is set
+    syntax:  syntax
+    roots:   []str      # files that mark the top folder of a project in it, as "Cargo.toml"
+    server:  server
+    build:   tool       # builds a project, its problems listed. run and debug build first
+    run:     tool       # runs one in the run terminal. left out, what the build wrote is run
+    test:    tool       # runs its tests there
+    format:  tool       # reads a document on its input and writes it formatted on its output
+    debug:   tool       # the debug adapter for it. left out, the one tools.debugger names
+}
+
+# add a language, or put one this extension added before back as it is now
+fun add(l: spec)

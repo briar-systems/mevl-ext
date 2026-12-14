@@ -1,0 +1,23 @@
+# commands: things the editor does by name, from a key, the palette or a menu
+#
+# a command an extension adds is the editor's like any other: a person binds its keys in
+# the settings file, finds it in the palette, and sees it on the key bar where it applies.
+
+# a command
+def spec as {
+    name:  str          # what settings call it, which begins with the extension's id and a dot
+    title: str          # what the palette calls it
+    keys:  str          # the keys it starts on, parted by blanks, as "ctrl+shift+g"
+    at:    str = "app"  # where it applies: "app" for anywhere but a terminal, "always", "editor"
+                        # for a document, "files" for the file tree, or the name of a view of
+                        # this extension, where its keys can be plain letters
+    hint:  str          # a word or two the key bar says of it where it applies
+    run:   fun() = nil  # what it does
+}
+
+# add a command, or put one this extension added before back as it is now
+fun add(c: spec)
+
+# have any command run by its name, the editor's own or another extension's, as a key
+# bound to it would run it. it runs once the function that asked has given back
+fun run(name: str)

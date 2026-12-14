@@ -31,10 +31,12 @@ language.add(language.spec{
         shouts: true,
         calls: true,
     },
-    server: language.server{run: ['{mevl}', "lsp"]},
+    # a script of an extension uses the editor's own modules, which the editor declares in {api}
+    server: language.server{run: ['{mevl}', "lsp", "--use", '{api}']},
     build: language.tool{
-        run: ['{mevl}', "check", '{file}'],
+        run: ['{mevl}', "check", "--use", '{api}', '{file}'],
         problems: language.reader{lines: ['{file}:{line}:{column}: {message}']},
     },
     run: language.tool{run: ['{mevl}', "run", '{file}', '{args}']},
+    format: language.tool{run: ['{mevl}', "fmt", "-"]},
 })
