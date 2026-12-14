@@ -36,6 +36,11 @@ What a program can use is declared in `api/mide/`, one file for each module, wri
 ./entries.sh main       only what changed since main, each with a new version
 ./check.sh              loads every entry in the editor and compares the coloring of its samples
 ./check.sh -w lua       writes the coloring of samples that have none yet
+./scope.sh main         whether the change since main may merge by itself
 ```
 
-`entries.sh` needs `mevl` on the PATH, or `MEVL` naming it. `check.sh` needs the editor, as `mide` or `MIDE`. A pull request is held to `entries.sh`.
+`entries.sh` needs `mevl` on the PATH, or `MEVL` naming it. `check.sh` needs the editor, as `mide` or `MIDE`.
+
+## Pull requests
+
+A pull request is held to `entries.sh`, run from the main branch's own copy over the pull request's files, so a pull request cannot change what it is held to. `scope.sh` then says whether it may merge with no person reading it: it changes one entry and nothing else, and the entry lists no program it did not list before. With the repository variable `AUTO_MERGE` set to `true` such a pull request merges itself once it passes. A new program in `runs`, a change to more than one entry, and anything outside `ext/` wait for a person.

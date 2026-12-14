@@ -1,31 +1,47 @@
 name: CI
 
-# every pull request and merge queue entry has the entries it changes checked: named as
-# their folders are, no links, a new version, and a program mevl accepts.
+# every pull request has the entries it changes checked: named as their folders are, no
+# links, a new version, and a program mevl accepts against what the editor declares.
+#
+# the checks are this branch's own and never the pull request's: the scripts and api/ come
+# from the base, and the pull request's files are only read. nothing of a pull request is
+# run, as mevl check compiles a program and does not start it. so a pull request cannot
+# change what it is held to, and this may run with the rights to merge one.
 
 on:
-  pull_request:
-  merge_group:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 env:
-  # the mevl release the entries are checked with, which has check --use
+  # the mevl release the entries are checked with, the first that has check --use
   MEVL_VERSION: 0.3.0
 
 jobs:
   entries:
     name: entries
     runs-on: ubuntu-latest
+    outputs:
+      scope: ${{ steps.scope.outputs.scope }}
     steps:
-      - uses: actions/checkout@v4
+      - name: the base, whose checks these are
+        uses: actions/checkout@v4
         with:
+          path: base
+          persist-credentials: false
+      - name: the pull request, to be read
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: change
           fetch-depth: 0
+          persist-credentials: false
       - name: mevl
         run: |
           curl -fsSL -o mevl.tar.gz "https://github.com/briar-systems/mevl/releases/download/v${MEVL_VERSION}/mevl-${MEVL_VERSION}-linux-x86_64.tar.gz"
@@ -33,6 +49,36 @@ jobs:
           grep " mevl-${MEVL_VERSION}-linux-x86_64.tar.gz\$" SHA256SUMS | sed 's/ .*/  mevl.tar.gz/' | sha256sum -c -
           mkdir -p "$RUNNER_TEMP/mevl" && tar -xzf mevl.tar.gz -C "$RUNNER_TEMP/mevl"
           echo "MEVL=$(find "$RUNNER_TEMP/mevl" -type f -name mevl | head -n 1)" >> "$GITHUB_ENV"
-          rm mevl.tar.gz SHA256SUMS
       - name: check
-        run: ./entries.sh "${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}"
+        working-directory: change
+        env:
+          API: ${{ github.workspace }}/base/api
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: sh "$GITHUB_WORKSPACE/base/entries.sh" "$BASE"
+      - name: scope
+        id: scope
+        working-directory: change
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          scope=$(sh "$GITHUB_WORKSPACE/base/scope.sh" "$BASE")
+          echo "$scope"
+          echo "scope=$scope" >> "$GITHUB_OUTPUT"
+
+  # a change to one entry that starts nothing new merges itself once it passes, when the
+  # repository variable AUTO_MERGE is true. anything else waits for a person
+  merge:
+    name: merge
+    needs: entries
+    if: needs.entries.outputs.scope == 'auto' && vars.AUTO_MERGE == 'true' && !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --match-head-commit "$HEAD"
