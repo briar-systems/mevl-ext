@@ -29,6 +29,14 @@ fun git(args: []str, then: fun(num, str, str), input: str = "") do
     process.run(process.spec{run: line, input: input, done: then})
 end
 
+# read the folder's state with git, which then neither writes the index nor takes its lock,
+# so a git command run beside the editor never finds the lock held by a look
+fun look(args: []str, then: fun(num, str, str)) do
+    var line: []str = ["--no-optional-locks"]
+    for a in args do line.push(a) end
+    git(line, then)
+end
+
 # how a letter of git's status colors a file
 fun tone(letter: str) str do
     if letter == "A" or letter == "?" do ret "added" end
@@ -118,7 +126,7 @@ fun refresh() do
         ret
     end
     busy = true
-    git(["status", "--porcelain=v1", "--branch"], fun(code: num, out: str, said: str) do
+    look(["status", "--porcelain=v1", "--branch"], fun(code: num, out: str, said: str) do
         busy = false
         if code == 0 do
             shown(out)
@@ -184,7 +192,7 @@ fun commit() do
 end
 
 fun amend() do
-    git(["log", "-1", "--format=%B"], fun(code: num, out: str, said: str) do
+    look(["log", "-1", "--format=%B"], fun(code: num, out: str, said: str) do
         if code != 0 do
             editor.warn(text.trim(said))
             ret
@@ -196,7 +204,7 @@ fun amend() do
 end
 
 fun switch() do
-    git(["branch", "--format=%(refname:short)"], fun(code: num, out: str, said: str) do
+    look(["branch", "--format=%(refname:short)"], fun(code: num, out: str, said: str) do
         var items: []editor.item = []
         for b in text.split(out, "\n") do
             if b != "" and b != branch do items.push(editor.item{id: b, label: b}) end
@@ -223,7 +231,7 @@ fun open(id: str) do
     end
     var args: []str = ["diff", "--", r[2]]
     if r[1] == "staged" do args = ["diff", "--cached", "--", r[2]] end
-    git(args, fun(code: num, out: str, said: str) do
+    look(args, fun(code: num, out: str, said: str) do
         if code != 0 do
             editor.warn(text.trim(said))
             ret

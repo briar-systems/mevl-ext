@@ -1,6 +1,6 @@
 id      = "git"
 name    = "Git"
-version = "0.1.0"
+version = "0.1.1"
 about   = "a panel of what changed in the folder: stage, unstage, discard, commit, switch branch, push and pull"
 api     = 1
 runs    = ["git"]
