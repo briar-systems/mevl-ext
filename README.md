@@ -1,4 +1,4 @@
-# mevl-ext
+# mide-ext
 
 The extensions the editor installs from. Each is a folder under `ext/`, named by its id, holding an `extension.toml` and a `main.mevl`.
 
