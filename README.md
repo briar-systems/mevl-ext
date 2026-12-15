@@ -33,14 +33,19 @@ What a program can use is declared in `api/mide/`, one file for each module, wri
 
 ```
 ./entries.sh            every entry: its name, no links, and mevl check against api/
-./entries.sh main       only what changed since main, each with a new version
+./entries.sh main       what changed since main, each with a new version, or every entry when
+                        the change reaches past ext/
 ./check.sh              loads every entry in the editor and compares the coloring of its samples
 ./check.sh -w lua       writes the coloring of samples that have none yet
-./scope.sh main         whether the change since main may merge by itself
+./scope.sh main ann     whether the change since main, by the account ann, may merge by itself
 ```
 
 `entries.sh` needs `mevl` on the PATH, or `MEVL` naming it. `check.sh` needs the editor, as `mide` or `MIDE`.
 
 ## Pull requests
 
-A pull request is held to `entries.sh`, run from the main branch's own copy over the pull request's files, so a pull request cannot change what it is held to. `scope.sh` then says whether it may merge with no person reading it: it changes one entry and nothing else, and the entry lists no program it did not list before. With the repository variable `AUTO_MERGE` set to `true` such a pull request merges itself once it passes. A new program in `runs`, a change to more than one entry, and anything outside `ext/` wait for a person.
+A pull request is held to `entries.sh`, run from the main branch's own copy over the pull request's files, and the pull request's files are only read. A manifest is written one plain way, which `entries.sh` says when it is not: one of `id`, `name`, `version`, `about`, `api` and `runs` at the start of a line, each once, texts in double quotes with no backslash, and `runs` on one line.
+
+An entry's program does what its author likes with the programs the entry lists and with the files open in the editor, so a change is read by a person unless it is by someone the entry is trusted to. `owners` names them: a line is an entry's name and then the accounts that own it. `scope.sh` says a pull request may merge with no person reading it when it is by one of the entry's owners, changes that one entry and nothing else, and lists no program the entry did not list before. The check says so on each pull request. A new entry, an entry with no owner, a new program in `runs`, a change to more than one entry, and anything outside `ext/` wait for a person. So does a change to `owners`.
+
+Nothing merges by itself yet. That takes a workflow with the right to merge, started by the `pull_request_target` event, which GitHub blocks on a public repository until a policy of the organization allows it. Until then `scope.sh` only tells a maintainer which changes need no close reading.
