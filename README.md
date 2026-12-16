@@ -1,84 +1,51 @@
 # mide-ext
 
-**Moving.** Each extension now lives in a repository of its own, `briar-systems/mide-ext-<name>`, and this repository is becoming an index that points at them (briar-systems/mide#8). Until a release of mide reads the index, the editor still installs from `ext/` here, so it stays, but it is frozen: CI refuses any change under it. Make a change in the extension's own repository:
-
-- [c](https://github.com/briar-systems/mide-ext-c)
-- [cpp](https://github.com/briar-systems/mide-ext-cpp)
-- [csharp](https://github.com/briar-systems/mide-ext-csharp)
-- [css](https://github.com/briar-systems/mide-ext-css)
-- [diff](https://github.com/briar-systems/mide-ext-diff)
-- [dockerfile](https://github.com/briar-systems/mide-ext-dockerfile)
-- [fish](https://github.com/briar-systems/mide-ext-fish)
-- [git](https://github.com/briar-systems/mide-ext-git)
-- [gitignore](https://github.com/briar-systems/mide-ext-gitignore)
-- [go](https://github.com/briar-systems/mide-ext-go)
-- [html](https://github.com/briar-systems/mide-ext-html)
-- [ini](https://github.com/briar-systems/mide-ext-ini)
-- [java](https://github.com/briar-systems/mide-ext-java)
-- [javascript](https://github.com/briar-systems/mide-ext-javascript)
-- [json](https://github.com/briar-systems/mide-ext-json)
-- [lua](https://github.com/briar-systems/mide-ext-lua)
-- [mach](https://github.com/briar-systems/mide-ext-mach)
-- [make](https://github.com/briar-systems/mide-ext-make)
-- [markdown](https://github.com/briar-systems/mide-ext-markdown)
-- [mevl](https://github.com/briar-systems/mide-ext-mevl)
-- [php](https://github.com/briar-systems/mide-ext-php)
-- [python](https://github.com/briar-systems/mide-ext-python)
-- [ruby](https://github.com/briar-systems/mide-ext-ruby)
-- [rust](https://github.com/briar-systems/mide-ext-rust)
-- [shell](https://github.com/briar-systems/mide-ext-shell)
-- [sql](https://github.com/briar-systems/mide-ext-sql)
-- [toml](https://github.com/briar-systems/mide-ext-toml)
-- [typescript](https://github.com/briar-systems/mide-ext-typescript)
-- [yaml](https://github.com/briar-systems/mide-ext-yaml)
-- [zig](https://github.com/briar-systems/mide-ext-zig)
-
-The extensions the editor installs from. Each is a folder under `ext/`, named by its id, holding an `extension.toml` and a `main.mevl`.
+The index of extensions for [mide](https://github.com/briar-systems/mide). It holds no extension's code: each lives in its author's own repository, and an entry here pins one release of it, which the editor fetches, verifies and installs.
 
 ```
-ext/lua/
-    extension.toml    what it is, and the programs it may start
-    main.mevl         the program that adds what it adds
-    test/             samples, and beside each how it is colored
+index/briar-systems/lua.toml
+
+source = "https://github.com/briar-systems/mide-ext-lua"
+tag    = "v0.1.0"
+commit = "5bbc1299171ce77b2d382ed225fcd3b70a953f02"
+hash   = "sha256:c2ff6765101bce12fcb3032b30d643aa73fe95ec4ffa07fd73118e548dc01b48"
+api    = "1.0"
+runs   = ["lua", "lua-language-server", "stylua"]
 ```
 
-The editor keeps a clone of this repository and reads `ext/*/extension.toml` from it. Installing copies one folder, without its `test/`, after a question that names the programs in its `runs`. Bringing extensions up to date compares versions, and asks again when a newer version lists a program the installed one does not.
+- The path is `index/<owner>/<name>.toml`. The owner is the account the source belongs to, and the name is the id in its `extension.toml`. Together they are the extension's id, `briar-systems/lua`.
+- `tag` is a release of the source, `v` and the version its `extension.toml` gives, and `commit` is what that tag names.
+- `hash` is what an install takes from the source at that commit: every file the commit tracks but `.github/`, `test/`, `.gitignore` and `.gitattributes`. It is the sha256 of the lines `sha256sum` writes for those files, in byte order of their paths. A source holding a link or a submodule is refused.
+- `api` is the least version of the editor's modules the extension needs, as `major.minor`. A manifest's whole-number `api = 1` is `1.0`.
+- `runs` lists every program the extension may start, as its manifest does. The editor names them when it asks before installing.
 
-## An entry
+Each entry is written one plain way: each key once at a line's start, texts in double quotes with no backslash, `runs` on one line.
 
-```toml
-id      = "lua"
-name    = "Lua"
-version = "0.1.0"
-about   = "Lua: coloring, the language server, run and format"
-api     = 1
-runs    = ["lua-language-server", "stylua", "lua"]
+## Releasing
+
+Push a tag, `v` and the version in your `extension.toml`. Every hour the index looks for a later release tag of every entry and opens a pull request that pins it. Only someone who can write to a source can tag it, so a later release of an entry the index has merges by itself once CI passes, as long as it comes from the same source and lists no program the entry did not list before. One that adds a program waits for a maintainer.
+
+## Adding an extension
+
+```
+tool/add.sh https://github.com/you/mide-ext-thing        at its newest release tag
+tool/add.sh https://github.com/you/mide-ext-thing v0.2.0
 ```
 
-- `id` is the folder's name: lowercase letters, digits and dashes.
-- `version` changes whenever anything in the folder does. It is how an installed copy is known to be behind.
-- `runs` lists every program the extension may start. A command line whose program is not listed is refused as the extension loads.
-- An entry holds no links.
-
-What a program can use is declared in `api/mide/`, one file for each module, written by the editor itself with `mide ext api api`. `doc/coloring.md` is the guide to a language's syntax.
+writes `index/you/thing.toml`. Open a pull request with it. A maintainer reads every new entry, and every change to an entry's source.
 
 ## Checking
 
 ```
-./entries.sh            every entry: its name, no links, and mevl check against api/
-./entries.sh main       what changed since main, each with a new version, or every entry when
-                        the change reaches past ext/
-./check.sh              loads every entry in the editor and compares the coloring of its samples
-./check.sh -w lua       writes the coloring of samples that have none yet
-./scope.sh main ann     whether the change since main, by the account ann, may merge by itself
+API=<folder> tool/check.sh          every entry, against its source
+API=<folder> tool/check.sh main     the entries changed since main, each a later release than it was
+tool/scope.sh main                  whether the change since main may merge with no person reading it
 ```
 
-`entries.sh` needs `mevl` on the PATH, or `MEVL` naming it. `check.sh` needs the editor, as `mide` or `MIDE`.
+`API` names the folder `mide ext api <folder>` writes the editor's declarations to. `check.sh` needs `mevl` on the PATH, or `MEVL` naming it, and git.
 
-## Pull requests
+CI runs `check.sh` from the main branch's copy over a pull request's files, which it only reads. Nothing of a source is run: `mevl check` compiles a program and does not start it. Each extension's own repository runs it in the editor.
 
-A pull request is held to `entries.sh`, run from the main branch's own copy over the pull request's files, and the pull request's files are only read. A manifest is written one plain way, which `entries.sh` says when it is not: one of `id`, `name`, `version`, `about`, `api` and `runs` at the start of a line, each once, texts in double quotes with no backslash, and `runs` on one line.
+## ext/
 
-An entry's program does what its author likes with the programs the entry lists and with the files open in the editor, so a change is read by a person unless it is by someone the entry is trusted to. `owners` names them: a line is an entry's name and then the accounts that own it. `scope.sh` says a pull request may merge with no person reading it when it is by one of the entry's owners, changes that one entry and nothing else, and lists no program the entry did not list before. The check says so on each pull request. A new entry, an entry with no owner, a new program in `runs`, a change to more than one entry, and anything outside `ext/` wait for a person. So does a change to `owners`.
-
-Nothing merges by itself yet. That takes a workflow with the right to merge, started by the `pull_request_target` event, which GitHub blocks on a public repository until a policy of the organization allows it. Until then `scope.sh` only tells a maintainer which changes need no close reading.
+Editors up to 0.1.0 install from `ext/` rather than the index, so it stays, frozen, until a release of mide reads the index (briar-systems/mide#10). CI refuses any change under it. Each extension now lives in `briar-systems/mide-ext-<name>`, and a change belongs there.

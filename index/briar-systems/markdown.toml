@@ -1,0 +1,6 @@
+source = "https://github.com/briar-systems/mide-ext-markdown"
+tag    = "v0.1.0"
+commit = "ee1e447d014e67725f0468b18817053c73e197f2"
+hash   = "sha256:dbb317d6cda6463090d784eb74a47dab610a1f5894a9edd2302a7ca44c560622"
+api    = "1.0"
+runs   = ["marksman", "prettier"]

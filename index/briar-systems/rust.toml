@@ -1,0 +1,6 @@
+source = "https://github.com/briar-systems/mide-ext-rust"
+tag    = "v0.1.0"
+commit = "fbc63a64a55a8a5fb428f3c11a6b43e78779e32b"
+hash   = "sha256:3a283eb3a0286ab9a008d50fd347d208c5f0338d2a0a6ea95b594496ff5ea2b0"
+api    = "1.0"
+runs   = ["cargo", "rust-analyzer", "rustfmt"]

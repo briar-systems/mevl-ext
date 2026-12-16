@@ -1,0 +1,6 @@
+source = "https://github.com/briar-systems/mide-ext-yaml"
+tag    = "v0.1.0"
+commit = "150f722152b81ddb2333e0351e36d0b168d8321b"
+hash   = "sha256:d76fb7b84efda177eab0d6168e7c8a106dbb957e299ab67d1a8100470c2c38a9"
+api    = "1.0"
+runs   = ["prettier", "yaml-language-server"]

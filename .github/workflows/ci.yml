@@ -1,20 +1,18 @@
 name: CI
 
-# every pull request has the entries it changes checked: named as their folders are, a
-# manifest in the one plain form, no links, a new version, and a program mevl accepts
-# against what the editor declares. a merge group is checked the same way before it lands.
+# every change has the entries it changes checked against their sources: the tag names the
+# commit, the hash is what an install takes, the manifest agrees, and mevl accepts the
+# program against what a mide release declares. the scripts are the base's, and the change's
+# files are only read. nothing of a source is run, as mevl check compiles and does not start.
 #
-# the scripts and api/ are the base's and the change's files are only read. nothing of a
-# change is run, as mevl check compiles a program and does not start it.
-#
-# this runs with no rights to write, so it only says whether a change could merge with no
-# person reading it. merging one by itself needs the pull_request_target event, which
-# GitHub blocks on a public repository until a policy of the organization allows it.
+# the poll in cd.yml starts this by hand on the pull requests it makes, whose token starts
+# no workflow by itself.
 
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   merge_group:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,18 +22,68 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # the mevl release the entries are checked with. 0.3.0 is the first that has check --use
-  MEVL_VERSION: 0.3.0
+  # the releases entries are checked with
+  MIDE_VERSION: 0.1.0
+  MEVL_VERSION: 0.3.2
 
 jobs:
-  # ext/ moved to a repository for each extension and stays here, unchanged, until the
-  # editor reads the index. a change to it would be lost, so none is taken
+  index:
+    name: index
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: the base, whose checks these are
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || 'main' }}
+          path: base
+          persist-credentials: false
+      - name: the change, to be read
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha || github.sha }}
+          path: change
+          fetch-depth: 0
+          persist-credentials: false
+      - name: mide and mevl
+        run: |
+          fetch() {
+            repo=$1 version=$2
+            base="https://github.com/briar-systems/$repo/releases/download/v$version"
+            curl -fsSL -o "$repo.tar.gz" "$base/$repo-$version-linux-x86_64.tar.gz"
+            curl -fsSL -o "$repo.sums" "$base/SHA256SUMS"
+            grep " $repo-$version-linux-x86_64.tar.gz\$" "$repo.sums" | sed "s/ .*/  $repo.tar.gz/" | sha256sum -c -
+            mkdir -p "$RUNNER_TEMP/$repo" && tar -xzf "$repo.tar.gz" -C "$RUNNER_TEMP/$repo"
+            dirname "$(find "$RUNNER_TEMP/$repo" -type f -name "$repo" | head -n 1)" >> "$GITHUB_PATH"
+          }
+          fetch mide "$MIDE_VERSION"
+          fetch mevl "$MEVL_VERSION"
+      - name: the editor's declarations
+        run: mide ext api "$RUNNER_TEMP/api"
+      - name: check
+        working-directory: change
+        env:
+          API: ${{ runner.temp }}/api
+        run: |
+          # main checked by hand checks every entry, and anything else what it changed
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$GITHUB_REF_NAME" = main ]; then
+            sh "$GITHUB_WORKSPACE/base/tool/check.sh"
+          else
+            sh "$GITHUB_WORKSPACE/base/tool/check.sh" "$(git -C "$GITHUB_WORKSPACE/base" rev-parse HEAD)"
+          fi
+      - name: scope
+        if: github.event_name != 'merge_group'
+        working-directory: change
+        run: sh "$GITHUB_WORKSPACE/base/tool/scope.sh" "$(git -C "$GITHUB_WORKSPACE/base" rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  # ext/ stays, unchanged, for editors that install from it until one reads the index.
+  # a change to it would be lost, so none is taken
   frozen:
     name: frozen
     runs-on: ubuntu-latest
     if: github.event_name == 'pull_request'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -51,48 +99,10 @@ jobs:
             exit 1
           fi
 
-  entries:
-    name: entries
-    runs-on: ubuntu-latest
-    steps:
-      - name: the base, whose checks these are
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-          path: base
-          persist-credentials: false
-      - name: the change, to be read
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
-          path: change
-          fetch-depth: 0
-          persist-credentials: false
-      - name: mevl
-        run: |
-          curl -fsSL -o mevl.tar.gz "https://github.com/briar-systems/mevl/releases/download/v${MEVL_VERSION}/mevl-${MEVL_VERSION}-linux-x86_64.tar.gz"
-          curl -fsSL -o SHA256SUMS "https://github.com/briar-systems/mevl/releases/download/v${MEVL_VERSION}/SHA256SUMS"
-          grep " mevl-${MEVL_VERSION}-linux-x86_64.tar.gz\$" SHA256SUMS | sed 's/ .*/  mevl.tar.gz/' | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/mevl" && tar -xzf mevl.tar.gz -C "$RUNNER_TEMP/mevl"
-          echo "MEVL=$(find "$RUNNER_TEMP/mevl" -type f -name mevl | head -n 1)" >> "$GITHUB_ENV"
-      - name: check
-        working-directory: change
-        env:
-          API: ${{ github.workspace }}/base/api
-          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-        run: sh "$GITHUB_WORKSPACE/base/entries.sh" "$BASE"
-      - name: scope
-        if: github.event_name == 'pull_request'
-        working-directory: change
-        env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
-          AUTHOR: ${{ github.event.pull_request.user.login }}
-        run: sh "$GITHUB_WORKSPACE/base/scope.sh" "$BASE" "$AUTHOR" "$GITHUB_WORKSPACE/base/owners" | tee -a "$GITHUB_STEP_SUMMARY"
-
   # the one check the main branch requires
   gate:
     if: always()
-    needs: [entries, frozen]
+    needs: [index, frozen]
     runs-on: ubuntu-latest
     steps:
       - run: exit ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 1 || 0 }}

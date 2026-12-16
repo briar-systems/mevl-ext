@@ -1,0 +1,37 @@
+name: Poll
+
+# the index takes its extensions' releases: every hour it looks for a later release tag of
+# every entry and opens a pull request that pins it. one that only moves an entry to a later
+# release, from the same source and starting nothing new, merges once CI passes. the rest
+# wait for a person. see tool/poll.sh.
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: poll
+  cancel-in-progress: false
+
+jobs:
+  poll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: poll
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          sh tool/poll.sh | tee -a "$GITHUB_STEP_SUMMARY"
