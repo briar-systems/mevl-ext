@@ -1,0 +1,6 @@
+source = "https://github.com/briar-systems/mide-ext-css"
+tag    = "v0.1.0"
+commit = "183436c572a570a3439e5a8e1622a05c780c575f"
+hash   = "sha256:9e07409d5c5fb994ddd98bc392f159715a5860ebc38c03c26af4d56f2eedc467"
+api    = "1.0"
+runs   = ["prettier", "vscode-css-language-server"]

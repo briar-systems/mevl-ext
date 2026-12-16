@@ -1,0 +1,6 @@
+source = "https://github.com/briar-systems/mide-ext-javascript"
+tag    = "v0.1.0"
+commit = "3fe36d0d54a78467a71b08312a79f3276b26e8fc"
+hash   = "sha256:b4a432c712888ca7e69cd75e5c69aeb1686bc18bde0549cc06c845c730b4405f"
+api    = "1.0"
+runs   = ["node", "prettier", "typescript-language-server"]

@@ -1,0 +1,6 @@
+source = "https://github.com/briar-systems/mide-ext-php"
+tag    = "v0.1.0"
+commit = "e62a692670aaad57045e1fb9aba4b69f7ff53fd0"
+hash   = "sha256:a0e9019d62a53570f58713f8bc386a04a507609b4a1bb86aefc9dc2874ebb16f"
+api    = "1.0"
+runs   = ["php", "phpactor"]
