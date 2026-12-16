@@ -1,5 +1,38 @@
 # mide-ext
 
+**Moving.** Each extension now lives in a repository of its own, `briar-systems/mide-ext-<name>`, and this repository is becoming an index that points at them (briar-systems/mide#8). Until a release of mide reads the index, the editor still installs from `ext/` here, so it stays, but it is frozen: CI refuses any change under it. Make a change in the extension's own repository:
+
+- [c](https://github.com/briar-systems/mide-ext-c)
+- [cpp](https://github.com/briar-systems/mide-ext-cpp)
+- [csharp](https://github.com/briar-systems/mide-ext-csharp)
+- [css](https://github.com/briar-systems/mide-ext-css)
+- [diff](https://github.com/briar-systems/mide-ext-diff)
+- [dockerfile](https://github.com/briar-systems/mide-ext-dockerfile)
+- [fish](https://github.com/briar-systems/mide-ext-fish)
+- [git](https://github.com/briar-systems/mide-ext-git)
+- [gitignore](https://github.com/briar-systems/mide-ext-gitignore)
+- [go](https://github.com/briar-systems/mide-ext-go)
+- [html](https://github.com/briar-systems/mide-ext-html)
+- [ini](https://github.com/briar-systems/mide-ext-ini)
+- [java](https://github.com/briar-systems/mide-ext-java)
+- [javascript](https://github.com/briar-systems/mide-ext-javascript)
+- [json](https://github.com/briar-systems/mide-ext-json)
+- [lua](https://github.com/briar-systems/mide-ext-lua)
+- [mach](https://github.com/briar-systems/mide-ext-mach)
+- [make](https://github.com/briar-systems/mide-ext-make)
+- [markdown](https://github.com/briar-systems/mide-ext-markdown)
+- [mevl](https://github.com/briar-systems/mide-ext-mevl)
+- [php](https://github.com/briar-systems/mide-ext-php)
+- [python](https://github.com/briar-systems/mide-ext-python)
+- [ruby](https://github.com/briar-systems/mide-ext-ruby)
+- [rust](https://github.com/briar-systems/mide-ext-rust)
+- [shell](https://github.com/briar-systems/mide-ext-shell)
+- [sql](https://github.com/briar-systems/mide-ext-sql)
+- [toml](https://github.com/briar-systems/mide-ext-toml)
+- [typescript](https://github.com/briar-systems/mide-ext-typescript)
+- [yaml](https://github.com/briar-systems/mide-ext-yaml)
+- [zig](https://github.com/briar-systems/mide-ext-zig)
+
 The extensions the editor installs from. Each is a folder under `ext/`, named by its id, holding an `extension.toml` and a `main.mevl`.
 
 ```
