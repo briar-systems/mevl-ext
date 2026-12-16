@@ -28,6 +28,29 @@ env:
   MEVL_VERSION: 0.3.0
 
 jobs:
+  # ext/ moved to a repository for each extension and stays here, unchanged, until the
+  # editor reads the index. a change to it would be lost, so none is taken
+  frozen:
+    name: frozen
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: nothing under ext/ changes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE" "$HEAD" -- ext/)
+          if [ -n "$changed" ]; then
+            echo "ext/ is frozen: each extension lives in briar-systems/mide-ext-<name> now, and a change belongs there"
+            echo "$changed"
+            exit 1
+          fi
+
   entries:
     name: entries
     runs-on: ubuntu-latest
@@ -69,7 +92,7 @@ jobs:
   # the one check the main branch requires
   gate:
     if: always()
-    needs: [entries]
+    needs: [entries, frozen]
     runs-on: ubuntu-latest
     steps:
       - run: exit ${{ (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) && 1 || 0 }}
