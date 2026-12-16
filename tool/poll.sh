@@ -2,30 +2,49 @@
 # look for a later release of every entry, and open a pull request for each that moves its
 # pin. one scope.sh finds needs no person merges once CI passes, one at a time, each from
 # main as the last left it, so the main branch's rule that a change be up to date holds.
-# the rest wait, with why.
+# the rest wait, with why. a pull request of the poll's own still open is taken up again.
 #
-# pull requests made with the workflow's token start no workflow, so CI is started on each
-# by hand, which the token may do.
+# a pull request the workflow's token opens has its CI run held for approval, which the
+# token gives, as only the poll's own pull requests are approved here.
 # needs gh, with GH_TOKEN, and a clone of the index on main with origin to push to.
 # usage: tool/poll.sh
 here=$(cd "$(dirname "$0")" && pwd)
 . "$here/lib.sh"
-moved=0
-held=0
+pinned=0
+waiting=0
 
-# CI's run on a commit, once it shows, then how it ended
+# the id of the pull request run CI made on a commit, once it shows, or nothing
 # ---
-# $1: the branch it was started on
+# $1: the branch
 # $2: the commit
-ci_on() {
+ci_run() {
     tries=0
-    until id=$(gh run list --workflow ci.yml --branch "$1" --event workflow_dispatch --json databaseId,headSha \
-        --jq "map(select(.headSha == \"$2\"))[0].databaseId // empty") && [ -n "$id" ]; do
+    while [ $tries -lt 60 ]; do
+        id=$(gh run list --workflow ci.yml --branch "$1" --event pull_request --json databaseId,headSha \
+            --jq "map(select(.headSha == \"$2\"))[0].databaseId // empty")
+        [ -z "$id" ] || { echo "$id"; return; }
         tries=$((tries + 1))
-        [ $tries -lt 60 ] || return 1
         sleep 5
     done
-    gh run watch "$id" --exit-status > /dev/null
+}
+
+# approve CI on a branch's pull request, wait for it, and merge
+# ---
+# $1: the branch
+# ret: 0 when it merged, else 1, having said why
+land() {
+    head=$(gh pr view "$1" --json headRefOid --jq .headRefOid)
+    id=$(ci_run "$1" "$head")
+    [ -n "$id" ] || { echo "no CI run showed on $1"; return 1; }
+
+    # a run held for approval is approved, and one already run is waited for all the same
+    held=$(gh run view "$id" --json status,conclusion --jq '.status == "waiting" or .conclusion == "action_required"')
+    if [ "$held" = true ]; then
+        gh api --method POST "repos/{owner}/{repo}/actions/runs/$id/approve" > /dev/null || { echo "CI on $1 could not be approved"; return 1; }
+    fi
+    gh run watch "$id" --exit-status > /dev/null || { echo "CI did not pass on $1"; return 1; }
+
+    gh pr merge "$1" --squash --delete-branch > /dev/null 2>&1 || { echo "$1 could not be merged"; return 1; }
 }
 
 for file in index/*/*.toml; do
@@ -37,33 +56,37 @@ for file in index/*/*.toml; do
     name=${name%.toml}
     branch=update/$name/$tag
 
-    # a release already offered is left to the pull request it has
-    if [ -n "$(gh pr list --head "$branch" --state all --json number --jq '.[].number')" ]; then
+    # a release offered before is left to its pull request: one still open is taken up again
+    # from where it is, and one a person closed stays closed
+    state=$(gh pr list --head "$branch" --state all --json state --jq '.[0].state // empty')
+    if [ -n "$state" ]; then
         git checkout -q -- "$file"
-        continue
+        [ "$state" = OPEN ] || continue
+        git fetch -q origin "$branch"
+        git checkout -q -B "$branch" FETCH_HEAD
+    else
+        git checkout -q -b "$branch"
+        git commit -q -am "chore: $name is pinned to $tag"
+        git push -q -u origin "$branch"
     fi
 
-    git checkout -q -b "$branch"
-    git commit -q -am "chore: $name is pinned to $tag"
-    git push -q -u origin "$branch"
     scope=$(sh "$here/scope.sh" origin/main)
-    gh pr create --head "$branch" --title "chore: $name is pinned to $tag" \
-        --body "$name released $tag. This pins it, found by the index's poll. $scope" > /dev/null
-    gh workflow run ci.yml --ref "$branch"
-
+    if [ -z "$state" ]; then
+        gh pr create --head "$branch" --title "chore: $name is pinned to $tag" \
+            --body "$name released $tag. This pins it, found by the index's poll. $scope" > /dev/null
+    fi
     if [ "$scope" != auto ]; then
         echo "$name $tag waits for a person: ${scope#review: }"
-        held=$((held + 1))
+        waiting=$((waiting + 1))
         continue
     fi
-    if ! ci_on "$branch" "$(git rev-parse HEAD)"; then
-        gh pr comment "$branch" --body "CI did not pass, so this waits for a person." > /dev/null
-        echo "$name $tag waits for a person: CI did not pass"
-        held=$((held + 1))
-        continue
+    if why=$(land "$branch"); then
+        echo "$name is pinned to $tag"
+        pinned=$((pinned + 1))
+    else
+        [ -n "$state" ] || gh pr comment "$branch" --body "$why, so this waits for a person." > /dev/null
+        echo "$name $tag waits for a person: $why"
+        waiting=$((waiting + 1))
     fi
-    gh pr merge "$branch" --squash --delete-branch > /dev/null
-    echo "$name is pinned to $tag"
-    moved=$((moved + 1))
 done
-echo "$moved pinned, $held waiting"
+echo "$pinned pinned, $waiting waiting"

@@ -5,8 +5,8 @@ name: CI
 # program against what a mide release declares. the scripts are the base's, and the change's
 # files are only read. nothing of a source is run, as mevl check compiles and does not start.
 #
-# the poll in cd.yml starts this by hand on the pull requests it makes, whose token starts
-# no workflow by itself.
+# the pull requests the poll in cd.yml opens have this held for approval, which the poll
+# gives. run by hand on main, it checks every entry.
 
 on:
   pull_request:
