@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-ruby"
-tag    = "v0.1.0"
-commit = "3f5430adfd6b82ab4c3553844e9091b746d11669"
-hash   = "sha256:b99ac25c6dc7e5069d05d7c68fde75e6c083e21ba44969e281d7a8d077ba607e"
+tag    = "v0.2.0"
+commit = "fa5788405075b96654973de8990c91897c3d8120"
+hash   = "sha256:c8af156c61577971a9dcefd4b2afe428faa7fbfdbce6dc659bb60ebbf1b3475e"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["ruby", "ruby-lsp"]
