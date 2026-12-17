@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-lua"
-tag    = "v0.1.1"
-commit = "baa67d922bf3e8940c96a5d698b6d0eda1067fe0"
-hash   = "sha256:3ee30ecd2c7aa4378c765c49854b6a8f8298457bcf6f325c367afda4a2930b04"
+tag    = "v0.2.0"
+commit = "75544e1bd606d32bac19157fef1ef144a18d6736"
+hash   = "sha256:73e4d6ff22b7918309d9382e68977a47a83d4a13be357dc3ebc5bb606f12daa4"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["lua", "lua-language-server", "stylua"]
