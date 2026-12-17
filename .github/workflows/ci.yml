@@ -24,7 +24,7 @@ concurrency:
 
 env:
   # the release entries are checked with
-  MIDE_VERSION: 0.4.0
+  MIDE_VERSION: 0.5.0
 
 jobs:
   index:
