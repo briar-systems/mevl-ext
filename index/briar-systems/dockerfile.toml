@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-dockerfile"
-tag    = "v0.1.0"
-commit = "66499848cdab0a81fa9066c8c54300558e4c2d2e"
-hash   = "sha256:5e439621e0f33c38dd5f8692a7f66314a7b1ede1cbf07387135cb8bdb65e6ac2"
+tag    = "v0.2.0"
+commit = "d4b79e4fab343b5b303408b6784c4b15ca1198e7"
+hash   = "sha256:ffe47d109b574d234dddbcc4d3a0644a82a79160f5c41533c392b1c2402f5f38"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["docker-langserver"]
