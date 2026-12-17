@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-java"
-tag    = "v0.1.0"
-commit = "f08438af1952d917b8e40d2eb2a6998e215d517f"
-hash   = "sha256:bcb667cb07c4526b4cc91385a26e3c15fc4c838b36839bcb45ea6ba8089ecb43"
+tag    = "v0.2.0"
+commit = "5b014185cd6c163340d9755a768a5a7cf1778853"
+hash   = "sha256:e6627ffcc13bbaa35cb411037ed43adfed52a09d7b71503b0d20e26306a58edb"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["jdtls"]
