@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-sql"
-tag    = "v0.1.0"
-commit = "e2be9d0f9c687a07d7c98ee4468248ae8493604b"
-hash   = "sha256:25f42d9ca805cc7bee8545bfe643698d21e0e47f7df0244eafe782bf602e9d7c"
+tag    = "v0.2.0"
+commit = "8df458e4ffb9c1e345c386f13ede402567953744"
+hash   = "sha256:295992f7717c5f76918d3a92b2836f4935a45473ef2e69ee3050fafb827fc8f0"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["sqlfluff"]
