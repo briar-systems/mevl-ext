@@ -23,8 +23,8 @@ concurrency:
 
 env:
   # the releases entries are checked with
-  MIDE_VERSION: 0.1.0
-  MEVL_VERSION: 0.3.2
+  MIDE_VERSION: 0.2.1
+  MEVL_VERSION: 0.4.0
 
 jobs:
   index:
