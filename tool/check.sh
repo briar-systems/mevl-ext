@@ -1,15 +1,12 @@
 #!/bin/sh
 # check entries against their sources: the tag names the commit, the hash is what an install
-# takes from it, the manifest there agrees with the entry, and its program is one mevl
-# accepts against what the editor declares. nothing of a source is run: mevl check compiles
-# a program and does not start it.
-# API names the folder of declarations, which `mide ext api` writes, and MEVL names mevl.
+# takes from it, the manifest there agrees with the entry, and its program compiles against
+# the mide on the PATH, using nothing an extension is held from. nothing of a source is run:
+# mide ext compile compiles a program and does not start it.
 # usage: tool/check.sh [base]   with a base commit, only the entries changed since it, each
 #                               of which must also have a later release than the base's
 here=$(dirname "$0")
 . "$here/lib.sh"
-mevl=${MEVL:-mevl}
-api=${API:?API names the folder of the declarations mide ext api writes}
 base=$1
 bad=0
 fail() { echo "$1"; bad=1; }
@@ -49,9 +46,14 @@ for file in $files; do
     [ -z "$why" ] || { fail "$file: extension.toml: $why"; continue; }
     [ "$(field "$manifest" id)" = "$name" ] || fail "$file: the source's id is $(field "$manifest" id)"
     [ "v$(field "$manifest" version)" = "$tag" ] || fail "$file: the source's version at $tag is $(field "$manifest" version)"
-    [ "$(api_of "$manifest")" = "$(field "$file" api)" ] || fail "$file: the source's api is $(api_of "$manifest")"
+    # mide and api are each recorded as the manifest says them, and it says at least one
+    mide=$(field "$manifest" mide)
+    api=$(api_of "$manifest")
+    [ -n "$mide$api" ] || fail "$file: the source's manifest says no mide it needs"
+    [ "$mide" = "$(field "$file" mide)" ] || fail "$file: the source's mide is ${mide:-not given}"
+    [ "$api" = "$(field "$file" api)" ] || fail "$file: the source's api is ${api:-not given}"
     [ "$(runs_of "$manifest")" = "$(runs_of "$file")" ] || fail "$file: the source's runs are $(runs_of "$manifest" | paste -sd' ' -)"
-    "$mevl" check --use "$api" "$dir/main.mevl" || fail "$file: mevl does not accept its program"
+    mide ext compile "$dir" || fail "$file: its program does not compile"
 
     # a changed entry is a later release than it was
     if [ -n "$base" ] && git cat-file -e "$base:$file" 2>/dev/null; then

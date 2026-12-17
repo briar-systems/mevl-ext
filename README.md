@@ -16,7 +16,8 @@ runs   = ["lua", "lua-language-server", "stylua"]
 - The path is `index/<owner>/<name>.toml`. The owner is the account the source belongs to, and the name is the id in its `extension.toml`. Together they are the extension's id, `briar-systems/lua`.
 - `tag` is a release of the source, `v` and the version its `extension.toml` gives, and `commit` is what that tag names.
 - `hash` is what an install takes from the source at that commit: every file the commit tracks but `.github/`, `test/`, `.gitignore` and `.gitattributes`. It is the sha256 of the lines `sha256sum` writes for those files, in byte order of their paths. A source holding a link or a submodule is refused.
-- `api` is the least version of the editor's modules the extension needs, as `major.minor`. A manifest's whole-number `api = 1` is `1.0`.
+- `mide` is the least release of mide the extension needs, as `major.minor.patch`, copied from its `extension.toml`. The editor reads it first.
+- `api` is how manifests said the same before there was `mide`, as `major.minor`: `1.0` is what mide 0.1.0 gave and `1.1` what 0.2.0 did. A manifest's whole-number `api = 1` is `1.0`. It is recorded when the manifest has it, so editors that read only `api` can still install the entry, and an entry may carry both. An entry has whichever of the two its manifest has, and its manifest has at least one.
 - `runs` lists every program the extension may start, as its manifest does. The editor names them when it asks before installing.
 
 Each entry is written one plain way: each key once at a line's start, texts in double quotes with no backslash, `runs` on one line.
@@ -37,14 +38,14 @@ writes `index/you/thing.toml`. Open a pull request with it. A maintainer reads e
 ## Checking
 
 ```
-API=<folder> tool/check.sh          every entry, against its source
-API=<folder> tool/check.sh main     the entries changed since main, each a later release than it was
-tool/scope.sh main                  whether the change since main may merge with no person reading it
+tool/check.sh          every entry, against its source
+tool/check.sh main     the entries changed since main, each a later release than it was
+tool/scope.sh main     whether the change since main may merge with no person reading it
 ```
 
-`API` names the folder `mide ext api <folder>` writes the editor's declarations to. `check.sh` needs `mevl` on the PATH, or `MEVL` naming it, and git.
+`check.sh` needs `mide` 0.4.0 or later on the PATH, and git. It compiles each program with `mide ext compile`, against the `mide.*` that release gives, and refuses one that uses what an extension is held from, such as `std.file`.
 
-CI runs `check.sh` from the main branch's copy over a pull request's files, which it only reads. Nothing of a source is run: `mevl check` compiles a program and does not start it. Each extension's own repository runs it in the editor.
+CI runs `check.sh` from the main branch's copy over a pull request's files, which it only reads. Nothing of a source is run: `mide ext compile` compiles a program and does not start it. Each extension's own repository runs it in the editor.
 
 ## ext/
 
