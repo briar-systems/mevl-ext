@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-diff"
-tag    = "v0.1.0"
-commit = "b78af81a23065c9935e403db756f0cf936dfdf38"
-hash   = "sha256:bc76348b346de5fafa2342b3588085ed8598c3f74fa9038353eb367af7044459"
+tag    = "v0.2.0"
+commit = "c48630979593ed5c79d085e11bfd77da72ce8c3f"
+hash   = "sha256:2fb55ad10b10bf854dc49ac6fa20dcad89ee836955e64ea7c72effee431ce8ab"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = []
