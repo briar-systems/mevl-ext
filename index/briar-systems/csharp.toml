@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-csharp"
-tag    = "v0.1.0"
-commit = "f08b3cd1ecbfff63651a9470865e9fce9f408339"
-hash   = "sha256:32346a42dfdfed65c46790a2ab0c4655c157274ea26e800802c04f645ffba220"
+tag    = "v0.2.0"
+commit = "613c0083c3a4bfc4e6d94de2989959cdf3aff0a2"
+hash   = "sha256:b93141513105d94ec49ee65a42ee5ff4a2047c81e9732b3eb8513429d118cd0f"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["csharp-ls", "dotnet"]
