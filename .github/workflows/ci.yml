@@ -1,10 +1,9 @@
 name: CI
 
 # every change has the entries it changes checked against their sources: the tag names the
-# commit, the hash is what an install takes, the manifest agrees, and a mide release compiles
-# the program, using nothing an extension is held from. the scripts are the base's, and the
-# change's files are only read. nothing of a source is run, as mide ext compile does not start
-# what it compiles.
+# commit, the hash is what an install takes, the manifest agrees, and mevl accepts the
+# program against what a mide release declares. the scripts are the base's, and the change's
+# files are only read. nothing of a source is run, as mevl check compiles and does not start.
 #
 # the pull requests the poll in cd.yml opens have this held for approval, which the poll
 # gives. run by hand on main, it checks every entry.
@@ -23,8 +22,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # the release entries are checked with
-  MIDE_VERSION: 0.4.0
+  # the releases entries are checked with
+  MIDE_VERSION: 0.2.1
+  MEVL_VERSION: 0.4.0
 
 jobs:
   index:
@@ -45,16 +45,25 @@ jobs:
           path: change
           fetch-depth: 0
           persist-credentials: false
-      - name: mide
+      - name: mide and mevl
         run: |
-          base="https://github.com/briar-systems/mide/releases/download/v$MIDE_VERSION"
-          curl -fsSL -o mide.tar.gz "$base/mide-$MIDE_VERSION-linux-x86_64.tar.gz"
-          curl -fsSL -o mide.sums "$base/SHA256SUMS"
-          grep " mide-$MIDE_VERSION-linux-x86_64.tar.gz\$" mide.sums | sed "s/ .*/  mide.tar.gz/" | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/mide" && tar -xzf mide.tar.gz -C "$RUNNER_TEMP/mide"
-          dirname "$(find "$RUNNER_TEMP/mide" -type f -name mide | head -n 1)" >> "$GITHUB_PATH"
+          fetch() {
+            repo=$1 version=$2
+            base="https://github.com/briar-systems/$repo/releases/download/v$version"
+            curl -fsSL -o "$repo.tar.gz" "$base/$repo-$version-linux-x86_64.tar.gz"
+            curl -fsSL -o "$repo.sums" "$base/SHA256SUMS"
+            grep " $repo-$version-linux-x86_64.tar.gz\$" "$repo.sums" | sed "s/ .*/  $repo.tar.gz/" | sha256sum -c -
+            mkdir -p "$RUNNER_TEMP/$repo" && tar -xzf "$repo.tar.gz" -C "$RUNNER_TEMP/$repo"
+            dirname "$(find "$RUNNER_TEMP/$repo" -type f -name "$repo" | head -n 1)" >> "$GITHUB_PATH"
+          }
+          fetch mide "$MIDE_VERSION"
+          fetch mevl "$MEVL_VERSION"
+      - name: the editor's declarations
+        run: mide ext api "$RUNNER_TEMP/api"
       - name: check
         working-directory: change
+        env:
+          API: ${{ runner.temp }}/api
         run: |
           # main checked by hand checks every entry, and anything else what it changed
           if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$GITHUB_REF_NAME" = main ]; then
