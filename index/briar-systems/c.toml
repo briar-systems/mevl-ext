@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-c"
-tag    = "v0.1.0"
-commit = "91952250687570c1039e78aff0ab90a222e9389c"
-hash   = "sha256:ac0cb4d23aa0451af9407fbfc6fda1b8196b63cd1f98b8a6af60c7925dd22053"
+tag    = "v0.2.0"
+commit = "d61549e3375b1a6cb451411e8b5bc05fac7e8f76"
+hash   = "sha256:cdb161bb40b3738e2cb48143eb017be37890c7fa5a3474b0111d6811692b1868"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["clang-format", "clangd"]
