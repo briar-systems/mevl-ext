@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-json"
-tag    = "v0.1.0"
-commit = "f1362269dc31cce6cb09c35e0ab01b124ce24e08"
-hash   = "sha256:a8b83be795896a5be73c2aeef426bd3f5081103d4d018f730985d5a7b2bf6d1f"
+tag    = "v0.2.0"
+commit = "2717d9b2539e8ca6c8097a97f7d74e25db4d0bbf"
+hash   = "sha256:ae5822379ae046925ae9e29e7dd44b2a808165659adb5acb90128e8509db58eb"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["prettier", "vscode-json-language-server"]
