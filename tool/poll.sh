@@ -28,6 +28,33 @@ ci_run() {
     done
 }
 
+# wait for a run to end, approving it each time it is held, as a run is not held the moment
+# it shows but a while after
+# ---
+# $1: the run
+# ret: 0 when it passed, else 1, having said why
+settle() {
+    approved=0
+    tries=0
+    while [ $tries -lt 360 ]; do
+        state=$(gh run view "$1" --json status,conclusion --jq '"\(.status) \(.conclusion)"')
+        case "$state" in
+            "completed success") return 0 ;;
+            "completed action_required" | "waiting "*)
+                if [ $approved = 0 ]; then
+                    gh api --method POST "repos/{owner}/{repo}/actions/runs/$1/approve" > /dev/null || { echo "CI run $1 could not be approved"; return 1; }
+                    approved=1
+                fi
+                ;;
+            "completed "*) echo "CI did not pass: run $1 ended ${state#completed }"; return 1 ;;
+        esac
+        tries=$((tries + 1))
+        sleep 10
+    done
+    echo "CI run $1 did not end within an hour"
+    return 1
+}
+
 # approve CI on a branch's pull request, wait for it, and merge
 # ---
 # $1: the branch
@@ -38,20 +65,19 @@ land() {
     id=$(ci_run "$1" "$head")
     [ -n "$id" ] || { echo "no CI run showed on $1"; return 1; }
 
-    # a failure may have been the network's or the runner's, and is tried once more each poll
+    # a failure may have been the network's or the runner's, and is tried once more each poll.
+    # the run is waited on only once it has left the failure, so its old outcome is not read
     failed=$(gh run view "$id" --json conclusion --jq '.conclusion == "failure"')
     if [ "$2" = 1 ] && [ "$failed" = true ]; then
         gh run rerun "$id" --failed > /dev/null || { echo "CI on $1 could not be run again"; return 1; }
-        sleep 10
+        tries=0
+        while [ $tries -lt 30 ] && [ "$(gh run view "$id" --json status --jq .status)" = completed ]; do
+            tries=$((tries + 1))
+            sleep 5
+        done
     fi
 
-    # a run held for approval is approved, and one already run is waited for all the same
-    held=$(gh run view "$id" --json status,conclusion --jq '.status == "waiting" or .conclusion == "action_required"')
-    if [ "$held" = true ]; then
-        gh api --method POST "repos/{owner}/{repo}/actions/runs/$id/approve" > /dev/null || { echo "CI on $1 could not be approved"; return 1; }
-    fi
-    gh run watch "$id" --exit-status > /dev/null || { echo "CI did not pass on $1"; return 1; }
-
+    settle "$id" || return 1
     gh pr merge "$1" --squash --delete-branch > /dev/null 2>&1 || { echo "$1 could not be merged"; return 1; }
 }
 
