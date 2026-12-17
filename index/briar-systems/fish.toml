@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-fish"
-tag    = "v0.1.0"
-commit = "d6049741c6d92ff712260affda7caccd096386b7"
-hash   = "sha256:dbfaf39b22003e911cfcabe623c32ea08040d2e015c8d3c6762ab21bde7411d0"
+tag    = "v0.2.0"
+commit = "4dd48617f43fb308b65caddf3cda1f4961d613e2"
+hash   = "sha256:9bcdd3a46665232adaa474c18d8a61faceeb840ff240fa17d7dfb0249b9dc459"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["fish", "fish-lsp", "fish_indent"]
