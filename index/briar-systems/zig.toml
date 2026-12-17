@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-zig"
-tag    = "v0.1.0"
-commit = "7ae7327a1f1dc93c5c6d7355f55331e7f7e64a2e"
-hash   = "sha256:cfe8fded75331847506dce9f0534ce53a604fa9782fd491d1362f09675e095fb"
+tag    = "v0.2.0"
+commit = "dfb6deb3e9bf6151f05f83d46466b9acda14dcfc"
+hash   = "sha256:a42044356562215ff14667ce3951fdf74cce0896f6a557be196609d8676af79e"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["zig", "zls"]
