@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-python"
-tag    = "v0.1.0"
-commit = "33eb577ae1c7e149761a0deb0d044897817113af"
-hash   = "sha256:1cd411dacfa8c39618e465d99d8c14c12b6da385e4cc1fe81b9b2797f4f51050"
+tag    = "v0.2.0"
+commit = "20cb2513593d0e5ebe697e6c4d314cc3dca94d91"
+hash   = "sha256:689e81e3ad12aa88edbceef2ff875016b02d3c231faa4b10f33b851aac46a576"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["pyright-langserver", "python3", "ruff"]
