@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-shell"
-tag    = "v0.1.0"
-commit = "7e7ff6bc97f2e8f959190e6d8c7402bb881e05d7"
-hash   = "sha256:324ab756d79c3464c4a95113f840cea59ba6cd033c3402ea12f1f80172d19b1d"
+tag    = "v0.2.0"
+commit = "b156ce3ed6db9f5d53be0922c3352cd3517a9700"
+hash   = "sha256:9495cbd124a678b810d402d5f4026078dac948119da263b67633bb0768771931"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["bash", "bash-language-server", "shfmt"]
