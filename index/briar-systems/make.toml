@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-make"
-tag    = "v0.1.0"
-commit = "d53334f2f24e7ce7d4dd8303a6d024bca530cbc5"
-hash   = "sha256:cc3b44e6adf0cfc0c94dadb2ed63772a8e96039bb367609e208ab6bf5c26ce94"
+tag    = "v0.2.0"
+commit = "92e15ae6381358ef8ff9898ea095e0b73706532c"
+hash   = "sha256:6ea610ede9a32d5948e1824c262747d9cc62850552b51ba4cb663af082d5ef5d"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = []
