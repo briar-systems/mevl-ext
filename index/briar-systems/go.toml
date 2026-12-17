@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-go"
-tag    = "v0.1.0"
-commit = "345ac019926a13512c4d7ce030e8100d866c9751"
-hash   = "sha256:b1a538d64722ca134d3b29e861c1558c9ee30641bd62503b52aca37e39f56063"
+tag    = "v0.2.0"
+commit = "0ec41e5e5a6da9b6a84d1066de8af9f8a8f959ea"
+hash   = "sha256:4e5d36d608d79956577ff720ffc6feca6c6c826a42be630ad1219d0cfd8ba9a2"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["go", "gofmt", "gopls"]
