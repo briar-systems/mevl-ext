@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-toml"
-tag    = "v0.1.1"
-commit = "28962424aef10d5405f92a229285587aa4d72cc2"
-hash   = "sha256:ccd4340de75f67aa241cfe09b2c12d5ef2a32e49f87d1354c0d3927747bfd7fe"
+tag    = "v0.2.0"
+commit = "8d24ae22bb242150624f8c984c868fa68643a6c5"
+hash   = "sha256:9d5f13c7bac13d0ae23d274ee83c92ac130ba7840cafe8338649a64b7db2752c"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["taplo"]
