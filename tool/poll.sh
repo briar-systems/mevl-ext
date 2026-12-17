@@ -31,11 +31,19 @@ ci_run() {
 # approve CI on a branch's pull request, wait for it, and merge
 # ---
 # $1: the branch
+# $2: 1 to run CI again when its last run failed, as for a pull request taken up again
 # ret: 0 when it merged, else 1, having said why
 land() {
     head=$(gh pr view "$1" --json headRefOid --jq .headRefOid)
     id=$(ci_run "$1" "$head")
     [ -n "$id" ] || { echo "no CI run showed on $1"; return 1; }
+
+    # a failure may have been the network's or the runner's, and is tried once more each poll
+    failed=$(gh run view "$id" --json conclusion --jq '.conclusion == "failure"')
+    if [ "$2" = 1 ] && [ "$failed" = true ]; then
+        gh run rerun "$id" --failed > /dev/null || { echo "CI on $1 could not be run again"; return 1; }
+        sleep 10
+    fi
 
     # a run held for approval is approved, and one already run is waited for all the same
     held=$(gh run view "$id" --json status,conclusion --jq '.status == "waiting" or .conclusion == "action_required"')
@@ -56,14 +64,26 @@ for file in index/*/*.toml; do
     name=${name%.toml}
     branch=update/$name/$tag
 
-    # a release offered before is left to its pull request: one still open is taken up again
-    # from where it is, and one a person closed stays closed
+    # a release offered before is left to its pull request: one a person closed stays closed,
+    # and one still open is taken up again. made on a main that has moved since, it is made
+    # again on main as it is, so its CI runs with main's checks. on main as it is, a run of
+    # its CI that failed is run again
     state=$(gh pr list --head "$branch" --state all --json state --jq '.[0].state // empty')
-    if [ -n "$state" ]; then
-        git checkout -q -- "$file"
-        [ "$state" = OPEN ] || continue
+    again=0
+    if [ "$state" = OPEN ]; then
         git fetch -q origin "$branch"
-        git checkout -q -B "$branch" FETCH_HEAD
+        if [ "$(git rev-parse FETCH_HEAD^)" = "$(git rev-parse origin/main)" ]; then
+            git checkout -q -- "$file"
+            git checkout -q -B "$branch" FETCH_HEAD
+            again=1
+        else
+            git checkout -q -B "$branch"
+            git commit -q -am "chore: $name is pinned to $tag"
+            git push -q -f -u origin "$branch"
+        fi
+    elif [ -n "$state" ]; then
+        git checkout -q -- "$file"
+        continue
     else
         git checkout -q -b "$branch"
         git commit -q -am "chore: $name is pinned to $tag"
@@ -80,7 +100,7 @@ for file in index/*/*.toml; do
         waiting=$((waiting + 1))
         continue
     fi
-    if why=$(land "$branch"); then
+    if why=$(land "$branch" "$again"); then
         echo "$name is pinned to $tag"
         pinned=$((pinned + 1))
     else
