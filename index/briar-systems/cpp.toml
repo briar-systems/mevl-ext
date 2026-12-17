@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-cpp"
-tag    = "v0.1.0"
-commit = "60896621b59e47325ca9b2fc1ddcb71450a5118b"
-hash   = "sha256:7d20c67043e822d7c21bf0ea0072e97e71f59c4b11f2b6eb47d842ceb75402d1"
+tag    = "v0.2.0"
+commit = "dcbfbd1f85489c4598cda49648428754932b2d04"
+hash   = "sha256:37de8d9b825bd8ac1eba220fdb280904668dbec9bac5e5fe69115671b747d8a0"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["clang-format", "clangd"]
