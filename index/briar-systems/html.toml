@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-html"
-tag    = "v0.1.0"
-commit = "6b1bbbd4557fcd1d76688ee7e568ec42b25c61a0"
-hash   = "sha256:e946b7e8b0d6e070169409af2ba825f1bf003fdfabd97c2d7cbdd3c4f32878b1"
+tag    = "v0.2.0"
+commit = "2b8b3d2161e09564ac942f284993da98a8ca6301"
+hash   = "sha256:5687a03c5344a11c14dea9146d6f1270a61ed4ec42ddc793dd6c895b88b201a2"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["prettier", "vscode-html-language-server"]
