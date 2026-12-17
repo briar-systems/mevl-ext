@@ -7,15 +7,19 @@
 #     tag    = "v0.1.0"
 #     commit = "5bbc129..."
 #     hash   = "sha256:..."
+#     mide   = "0.3.0"
 #     api    = "1.0"
 #     runs   = ["lua-language-server", "stylua", "lua"]
 #
 # each key once, at a line's start, a text in double quotes with no backslash, runs on one
-# line. owner is the source's account, name its manifest's id. everything but the path is
-# checked against the source at commit.
+# line. owner is the source's account, name its manifest's id. mide and api are each there
+# when the manifest has them. everything but the path is checked against the source at commit.
 
 # a text with no quote or backslash in it, as both an entry and a manifest write one
 TEXT='"[^"\\]*"'
+
+# a release of mide, major.minor.patch, as both an entry and a manifest write mide
+RELEASE='"[0-9]+\.[0-9]+\.[0-9]+"'
 
 # the line that keeps a file from being in the plain form, or nothing when it is
 # ---
@@ -25,6 +29,7 @@ TEXT='"[^"\\]*"'
 plain_odd() {
     odd=$(grep -Ev -e '^[[:space:]]*(#.*)?$' \
         -e "^($2)[[:space:]]*=[[:space:]]*$TEXT[[:space:]]*\$" \
+        -e "^mide[[:space:]]*=[[:space:]]*$RELEASE[[:space:]]*\$" \
         -e "^api[[:space:]]*=[[:space:]]*$3[[:space:]]*\$" \
         -e "^runs[[:space:]]*=[[:space:]]*\\[[[:space:]]*($TEXT([[:space:]]*,[[:space:]]*$TEXT)*)?[[:space:]]*\\][[:space:]]*\$" "$1" | head -n 1)
     [ -z "$odd" ] || { echo "a line the index does not take: $odd"; return; }
@@ -35,8 +40,8 @@ plain_odd() {
 # why an entry is not in the plain form, or nothing
 entry_odd() { plain_odd "$1" 'source|tag|commit|hash' '"[0-9]+\.[0-9]+"'; }
 
-# why a manifest is not in the plain form, or nothing. api is a whole number until the
-# editor reads major.minor, and either is taken
+# why a manifest is not in the plain form, or nothing. the first manifests wrote api as a
+# whole number or major.minor in place of mide, and either is taken
 manifest_odd() { plain_odd "$1" 'id|name|version|about' '([0-9]+|"[0-9]+\.[0-9]+")'; }
 
 # a key's value in a plain file, without its quotes
@@ -48,10 +53,10 @@ field() { sed -n "s/^$2[[:space:]]*=[[:space:]]*\"\{0,1\}\([^\"]*\)\"\{0,1\}[[:s
 # the programs in a plain file's runs, one a line, sorted
 runs_of() { sed -n 's/^runs[[:space:]]*=[[:space:]]*\[\(.*\)\]/\1/p' "$1" | tr ',' '\n' | tr -d ' "' | sed '/^$/d' | LC_ALL=C sort -u; }
 
-# a manifest's api as major.minor, a whole number n being n.0
+# a manifest's api as major.minor, a whole number n being n.0, or nothing when it has none
 api_of() {
     v=$(field "$1" api)
-    case "$v" in *.*) echo "$v" ;; *) echo "$v.0" ;; esac
+    case "$v" in '') ;; *.*) echo "$v" ;; *) echo "$v.0" ;; esac
 }
 
 # the account a source belongs to: https://<host>/<owner>/<repository>, or nothing
@@ -113,6 +118,8 @@ hash_of() {
 # $5: the folder fetch_at made
 write_entry() {
     hash=$(hash_of "$5") || return 1
+    mide=$(field "$5/extension.toml" mide)
+    api=$(api_of "$5/extension.toml")
     runs=$(runs_of "$5/extension.toml" | sed 's/.*/"&"/' | paste -sd, - | sed 's/,/, /g')
     mkdir -p "$(dirname "$1")"
     {
@@ -120,7 +127,8 @@ write_entry() {
         echo "tag    = \"$3\""
         echo "commit = \"$4\""
         echo "hash   = \"$hash\""
-        echo "api    = \"$(api_of "$5/extension.toml")\""
+        [ -z "$mide" ] || echo "mide   = \"$mide\""
+        [ -z "$api" ] || echo "api    = \"$api\""
         echo "runs   = [$runs]"
     } > "$1"
 }
