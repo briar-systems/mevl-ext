@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-gitignore"
-tag    = "v0.1.0"
-commit = "c0a2ecb47da231b610c005b4b4819c72f98930c1"
-hash   = "sha256:ac5fb1236ef6dabfbf166b1639868c6bbb21f9dc67d5be962154b9592300b2a8"
+tag    = "v0.2.0"
+commit = "30bd76c87dd0cc99ca08ab094e92b746785b3d18"
+hash   = "sha256:8ef70927b2552624d81b8cd4877d914cbf3c383a70ced80647eec61d87887190"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = []
