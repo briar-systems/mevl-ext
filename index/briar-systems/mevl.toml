@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-mevl"
-tag    = "v0.1.0"
-commit = "4c83e8d9e65d4ab461919d81c41abcca56580378"
-hash   = "sha256:acd3a4f2e0b178200bcde3bae261422f07e45d86c85791572257de37a33c9876"
+tag    = "v0.2.0"
+commit = "d657fdd90d471ccf0b1347af72c4bdf20030307d"
+hash   = "sha256:b5626101b52e0027e9346b212f50e9b36f9ad4991ac30fd4414f3407f0e2fbb9"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["mevl"]
