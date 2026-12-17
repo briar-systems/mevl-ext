@@ -1,6 +1,7 @@
 source = "https://github.com/briar-systems/mide-ext-typescript"
-tag    = "v0.1.0"
-commit = "efac16208da84696c29e88cbc03203fa6f6119c3"
-hash   = "sha256:1436268b05f40450b8b34997e378bed644f11c5861948894549ed4e54862c359"
+tag    = "v0.2.0"
+commit = "09d8d45b42dc14ffffabaa6260bc39a9815316bb"
+hash   = "sha256:919072de65ba79b7d37980adac1564bc92abd56331acd02f884f5fcf69adbd3b"
+mide   = "0.3.0"
 api    = "1.0"
 runs   = ["prettier", "typescript-language-server"]
